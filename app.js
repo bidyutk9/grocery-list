@@ -244,6 +244,109 @@ const quantityPresets = {
     Bottles:[1,2,3,5,6,12]
 };
 
+/* ===================== SUGGESTED GROCERY PRICES ===================== */
+
+// Approximate reference prices in INR.
+// kg = price per kilogram
+// L = price per litre
+// each = price per piece / packet / bottle
+
+const suggestedPriceRates = {
+    atta:          { kg: 52 },
+    "arhar-dal":   { kg: 180 },
+    apple:         { kg: 160 },
+    banana:        { kg: 60 },
+    besan:         { kg: 100 },
+    beans:         { kg: 80 },
+    bread:         { each: 40 },
+    butter:        { kg: 630 },
+    cabbage:       { kg: 40 },
+    carrot:        { kg: 60 },
+    cauliflower:   { kg: 50 },
+    "chana-dal":   { kg: 110 },
+    chilli:        { kg: 80 },
+    coconut:       { each: 40 },
+    curd:          { kg: 90 },
+    dates:         { kg: 220 },
+    detergent:     { kg: 160 },
+    egg:           { each: 8 },
+    fish:          { kg: 250 },
+    flour:         { kg: 45 },
+    garlic:        { kg: 200 },
+    ginger:        { kg: 100 },
+    ghee:          { kg: 720, L: 750 },
+    "green-peas":  { kg: 80 },
+    honey:         { kg: 350 },
+    "idli-rice":   { kg: 60 },
+    jaggery:       { kg: 80 },
+    "kidney-beans":{ kg: 140 },
+    lemon:         { kg: 100 },
+    lentils:       { kg: 100 },
+    milk:          { kg: 62, L: 62 },
+    "moong-dal":   { kg: 130 },
+    "mustard-oil": { kg: 221, L: 242 },
+    noodles:       { each: 15 },
+    namkeen:       { kg: 180 },
+    onion:         { kg: 60 },
+    orange:        { kg: 80 },
+    oil:           { kg: 190, L: 190 },
+    potato:        { kg: 25 },
+    paneer:        { kg: 400 },
+    papaya:        { kg: 40 },
+    peas:          { kg: 80 },
+    peanuts:       { kg: 140 },
+    poha:          { kg: 80 },
+    rice:          { kg: 42 },
+    rajma:         { kg: 140 },
+    salt:          { kg: 30 },
+    sugar:         { kg: 65 },
+    semolina:      { kg: 55 },
+    spinach:       { kg: 40 },
+    soybean:       { kg: 120 },
+    soap:          { each: 35 },
+    shampoo:       { each: 180 },
+    tea:           { kg: 300 },
+    tomato:        { kg: 40 },
+    turmeric:      { kg: 400 },
+    "toor-dal":    { kg: 180 },
+    vermicelli:    { kg: 80 },
+    wheat:         { kg: 40 },
+    "water-bottle":{ each: 20 },
+    yogurt:        { kg: 100 }
+};
+
+function calculateSuggestedPrice(itemId, quantity, unit) {
+    const rates = suggestedPriceRates[itemId];
+
+    if (!rates) return null;
+
+    let rate;
+    let multiplier;
+
+    if (unit === "kg") {
+        rate = rates.kg;
+        multiplier = quantity;
+    } else if (unit === "g") {
+        rate = rates.kg;
+        multiplier = quantity / 1000;
+    } else if (unit === "L") {
+        rate = rates.L ?? rates.kg;
+        multiplier = quantity;
+    } else if (unit === "ml") {
+        rate = rates.L ?? rates.kg;
+        multiplier = quantity / 1000;
+    } else {
+        rate = rates.each;
+        multiplier = unit === "Dozen"
+            ? quantity * 12
+            : quantity;
+    }
+
+    if (rate === undefined) return null;
+
+    return Math.round(rate * multiplier * 100) / 100;
+}
+
 
 /* ===================== 5. APPLICATION STATE ===================== */
 
