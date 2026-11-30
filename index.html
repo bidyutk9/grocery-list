@@ -1,1 +1,87 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#176b45">
+
+    <title>Smart Grocery List | BIDYUTSCREATIONS</title>
+
+    <meta name="description" content="A multilingual smart grocery list and price tracker for everyday shopping.">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="header">
+    <div class="brand">BIDYUTSCREATIONS</div>
+    <h1>Smart Grocery List</h1>
+    <p>Organise your shopping. Track your expenses.</p>
+</header>
+
+<main class="container">
+
+    <section class="language-section">
+        <label for="language">Language</label>
+        <select id="language">
+            <option value="en">English</option>
+            <option value="as">অসমীয়া</option>
+            <option value="hi">हिन्दी</option>
+        </select>
+    </section>
+
+    <section class="card">
+        <h2 id="selectHeading">Select Grocery Items</h2>
+
+        <div id="alphabet" class="alphabet"></div>
+
+        <div id="groceryItems" class="grocery-grid"></div>
+
+        <div class="custom-item">
+            <input
+                type="text"
+                id="customItem"
+                placeholder="Enter a custom grocery item"
+            >
+            <button id="addCustomItem">+ Add Item</button>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2 id="listHeading">My Grocery List</h2>
+
+        <div id="groceryList">
+            <p class="empty-message">Your grocery list is empty.</p>
+        </div>
+
+        <div class="total-section">
+            <span>Estimated Total</span>
+            <strong id="grandTotal">₹0.00</strong>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>Shopping Summary</h2>
+
+        <p>Total Items: <strong id="totalItems">0</strong></p>
+        <p>Purchased: <strong id="purchasedItems">0</strong></p>
+
+        <button id="clearList" class="danger-button">
+            Clear Grocery List
+        </button>
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 BIDYUTSCREATIONS</p>
+    <p>Create • Inspire • Grow</p>
+</footer>
+
+<script src="app.js"></script>
+
+</body>
+</html>
+
