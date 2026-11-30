@@ -608,17 +608,6 @@ function openItemForm(databaseItem = null, existingItem = null) {
 
             <div class="quantity-presets" id="quantityPresets"></div>
 
-            <label>${escapeHTML(t("previousPrice"))}</label>
-
-            <input
-                type="number"
-                id="previousPrice"
-                min="0"
-                step="0.01"
-                placeholder="0.00"
-                value="${existingItem?.previousPrice ?? ""}"
-            >
-
             <label>${escapeHTML(t("currentPrice"))}</label>
 
             <input
