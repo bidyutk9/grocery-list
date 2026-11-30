@@ -1072,7 +1072,9 @@ if (voiceInputButton) {
 /* ===================== 17. PRICE CALCULATIONS ===================== */
 
 function getPriceMultiplier(unit) {
-    return (unit === "g" || unit === "ml") ? 0.001 : 1;
+    if (unit === "g" || unit === "ml") return 0.001;
+    if (unit === "Dozen") return 12;
+    return 1;
 }
 
 function calculateItemTotal(item) {
