@@ -1,8 +1,9 @@
 
-/* =========================================
-   SMART GROCERY LIST & PRICE TRACKER
+/* =====================================================
+   SMART GROCERY LIST
    BIDYUTSCREATIONS
-========================================= */
+   Create • Inspire • Grow
+===================================================== */
 
 :root {
     --primary: #176b45;
@@ -14,6 +15,7 @@
     --muted: #718078;
     --border: #e1e9e3;
     --danger: #dc4444;
+    --danger-light: #fff0f0;
     --shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
 }
 
@@ -23,27 +25,54 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
-    font-family: Arial, sans-serif;
+    font-family: Arial, Helvetica, sans-serif;
     background: var(--background);
     color: var(--text);
     line-height: 1.6;
+    min-height: 100vh;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid rgba(23, 107, 69, 0.25);
+    outline-offset: 2px;
 }
 
 /* HEADER */
 
 .header {
-    background: linear-gradient(135deg, #176b45, #249866);
-    color: white;
+    background: linear-gradient(
+        135deg,
+        var(--primary),
+        var(--primary-dark)
+    );
+    color: var(--white);
     text-align: center;
-    padding: 35px 15px;
+    padding: 30px 15px;
 }
 
 .brand {
-    font-size: 13px;
+    font-size: 14px;
     font-weight: bold;
     letter-spacing: 2px;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
 }
 
 .header h1 {
@@ -52,115 +81,111 @@ body {
 }
 
 .header p {
-    font-size: 14px;
+    font-size: 15px;
     opacity: 0.9;
 }
 
 /* MAIN CONTAINER */
 
 .container {
+    width: 100%;
     max-width: 1000px;
     margin: 25px auto;
     padding: 0 15px;
 }
 
-/* LANGUAGE */
+/* LANGUAGE SECTION */
 
 .language-section {
     display: flex;
-    justify-content: flex-end;
     align-items: center;
+    justify-content: flex-end;
     gap: 10px;
     margin-bottom: 18px;
 }
 
 .language-section label {
-    font-weight: bold;
-    font-size: 14px;
-}
-
-select,
-input {
-    font: inherit;
+    font-weight: 600;
 }
 
 .language-section select {
     padding: 9px 12px;
     border: 1px solid var(--border);
     border-radius: 8px;
-    background: white;
+    background: var(--white);
+    color: var(--text);
+    min-width: 130px;
 }
 
 /* CARDS */
 
 .card {
     background: var(--white);
-    border: 1px solid var(--border);
     border-radius: 14px;
     padding: 22px;
-    margin-bottom: 20px;
+    margin-bottom: 22px;
     box-shadow: var(--shadow);
+    border: 1px solid var(--border);
 }
 
 .card h2 {
-    font-size: 20px;
-    margin-bottom: 18px;
     color: var(--primary-dark);
+    font-size: 21px;
+    margin-bottom: 18px;
 }
 
-/* ALPHABET BUTTONS */
+/* ALPHABET */
 
 .alphabet {
-    display: grid;
-    grid-template-columns: repeat(13, 1fr);
-    gap: 7px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
     margin-bottom: 22px;
 }
 
-.letter-button {
-    background: var(--primary-light);
-    color: var(--primary);
-    border: 1px solid transparent;
-    padding: 9px 2px;
-    border-radius: 7px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.2s;
-}
-
-.letter-button:hover,
-.letter-button.active {
-    background: var(--primary);
-    color: white;
-}
-
-/* GROCERY GRID */
-
-.grocery-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-    min-height: 45px;
-}
-
-.grocery-button {
-    background: white;
+.alphabet button {
+    min-width: 38px;
+    height: 38px;
+    padding: 0 9px;
     border: 1px solid var(--border);
-    border-radius: 9px;
-    padding: 12px;
-    text-align: left;
-    color: var(--text);
-    cursor: pointer;
-    font-size: 14px;
+    border-radius: 8px;
+    background: var(--white);
+    color: var(--primary-dark);
+    font-weight: bold;
     transition: 0.2s;
 }
 
-.grocery-button:hover {
+.alphabet button:hover {
     background: var(--primary-light);
+}
+
+.alphabet button.active,
+.alphabet button.selected {
+    background: var(--primary);
+    color: var(--white);
     border-color: var(--primary);
 }
 
-.grocery-button.selected {
+/* GROCERY ITEM GRID */
+
+.grocery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.grocery-grid button {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 13px 10px;
+    color: var(--text);
+    font-weight: 600;
+    text-align: center;
+    transition: 0.2s;
+}
+
+.grocery-grid button:hover {
     background: var(--primary-light);
     border-color: var(--primary);
     color: var(--primary-dark);
@@ -180,161 +205,422 @@ input {
     padding: 12px;
     border: 1px solid var(--border);
     border-radius: 8px;
-    outline: none;
+    background: var(--white);
 }
 
-.custom-item input:focus {
-    border-color: var(--primary);
-}
-
-button {
-    font-family: inherit;
-}
-
-.custom-item button,
-.primary-button {
-    background: var(--primary);
-    color: white;
+.custom-item button {
+    padding: 12px 18px;
     border: none;
     border-radius: 8px;
-    padding: 11px 16px;
-    cursor: pointer;
+    background: var(--primary);
+    color: var(--white);
     font-weight: bold;
 }
 
-.custom-item button:hover,
-.primary-button:hover {
+.custom-item button:hover {
     background: var(--primary-dark);
 }
 
 /* GROCERY LIST */
 
-.grocery-row {
+#groceryList {
+    width: 100%;
+}
+
+.grocery-list-item {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    gap: 14px;
     padding: 14px 0;
     border-bottom: 1px solid var(--border);
 }
 
-.grocery-row:last-child {
-    border-bottom: none;
-}
-
-.grocery-info {
+.grocery-item-main {
+    display: flex;
     flex: 1;
     min-width: 0;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
 }
 
-.grocery-info strong {
-    display: block;
-}
-
-.grocery-info small {
-    color: var(--muted);
-}
-
-.grocery-actions {
+.grocery-item-check {
     display: flex;
     align-items: center;
     gap: 8px;
-}
-
-.grocery-actions button {
-    border: none;
-    padding: 7px 10px;
-    border-radius: 6px;
     cursor: pointer;
-    background: var(--primary-light);
-    color: var(--primary);
+    font-weight: 600;
 }
 
-.grocery-actions .delete-button {
-    background: #fff0f0;
+.purchase-checkbox {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--primary);
+    cursor: pointer;
+}
+
+.grocery-item-details {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.grocery-item-total {
+    font-weight: bold;
+    color: var(--primary);
+    margin-left: auto;
+}
+
+.grocery-item-actions {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.edit-item,
+.delete-item {
+    border: none;
+    border-radius: 7px;
+    padding: 7px 11px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.edit-item {
+    background: var(--primary-light);
+    color: var(--primary-dark);
+}
+
+.delete-item {
+    background: var(--danger-light);
     color: var(--danger);
 }
 
-.grocery-row.purchased .grocery-info strong {
+.edit-item:hover {
+    background: #d6eddf;
+}
+
+.delete-item:hover {
+    background: #ffdddd;
+}
+
+.purchased-text {
     text-decoration: line-through;
     color: var(--muted);
 }
 
-.empty-message {
+.empty-list,
+.empty-message,
+.no-items {
     color: var(--muted);
     text-align: center;
-    padding: 25px 5px;
+    padding: 22px 10px;
 }
 
-/* TOTAL */
+/* TOTAL SECTION */
 
 .total-section {
-    border-top: 2px solid var(--border);
-    margin-top: 15px;
-    padding-top: 18px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-size: 17px;
+    margin-top: 20px;
+    padding: 17px;
+    background: var(--primary-light);
+    border-radius: 10px;
+    font-weight: bold;
 }
 
 .total-section strong {
-    font-size: 23px;
-    color: var(--primary);
+    color: var(--primary-dark);
+    font-size: 22px;
+}
+
+/* SHARE BUTTONS */
+
+.sharing-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.share-button {
+    flex: 1;
+    min-width: 150px;
+    padding: 12px 15px;
+    border: none;
+    border-radius: 8px;
+    background: var(--primary);
+    color: var(--white);
+    font-weight: bold;
+}
+
+.share-button:hover {
+    background: var(--primary-dark);
+}
+
+.print-button {
+    background: #455a64;
+}
+
+.print-button:hover {
+    background: #263238;
+}
+
+.whatsapp-button {
+    background: #168b50;
+}
+
+.whatsapp-button:hover {
+    background: #106b3c;
 }
 
 /* SUMMARY */
 
-#clearList {
-    margin-top: 15px;
+#totalItems,
+#purchasedItems {
+    color: var(--primary);
 }
 
 .danger-button {
-    background: #fff0f0;
-    color: var(--danger);
-    border: 1px solid #ffdada;
-    padding: 10px 16px;
+    margin-top: 12px;
+    padding: 11px 16px;
+    border: none;
     border-radius: 8px;
+    background: var(--danger);
+    color: var(--white);
     font-weight: bold;
-    cursor: pointer;
 }
 
 .danger-button:hover {
-    background: #ffe1e1;
+    background: #b92f2f;
+}
+
+/* MODAL */
+
+.grocery-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    overflow-y: auto;
+    background: rgba(0, 0, 0, 0.55);
+    pointer-events: auto;
+}
+
+.grocery-modal-content {
+    position: relative;
+    z-index: 100000;
+    width: 100%;
+    max-width: 450px;
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+    padding: 24px;
+    background: var(--white);
+    border-radius: 14px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    pointer-events: auto;
+}
+
+.grocery-modal-content h2 {
+    color: var(--primary-dark);
+    margin-bottom: 18px;
+    font-size: 21px;
+}
+
+.grocery-modal-content label {
+    display: block;
+    margin-bottom: 7px;
+    font-weight: 600;
+}
+
+.grocery-modal-content input,
+.grocery-modal-content select {
+    width: 100%;
+    padding: 11px;
+    margin-bottom: 15px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--white);
+    color: var(--text);
+}
+
+.grocery-modal button {
+    position: relative;
+    z-index: 1;
+    pointer-events: auto;
+    touch-action: manipulation;
+    cursor: pointer;
+}
+
+/* UNIT BUTTONS */
+
+.unit-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 17px;
+}
+
+.unit-options button,
+.unit-button {
+    padding: 9px 13px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--white);
+    color: var(--text);
+}
+
+.unit-options button.active,
+.unit-options button.selected,
+.unit-button.active,
+.unit-button.selected {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--white);
+}
+
+/* QUANTITY PRESETS */
+
+.quantity-presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 5px 0 17px;
+}
+
+.quantity-presets button,
+.quantity-button {
+    min-width: 48px;
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--white);
+    color: var(--primary-dark);
+    font-weight: 600;
+}
+
+.quantity-presets button.active,
+.quantity-presets button.selected,
+.quantity-button.active,
+.quantity-button.selected {
+    background: var(--primary);
+    color: var(--white);
+    border-color: var(--primary);
+}
+
+.quantity-presets button:hover,
+.unit-options button:hover {
+    border-color: var(--primary);
+}
+
+/* MODAL ACTIONS */
+
+.modal-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.modal-actions button {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background: var(--primary);
+    color: var(--white);
+    font-weight: bold;
+}
+
+.modal-actions button:hover {
+    background: var(--primary-dark);
+}
+
+.modal-actions .cancel-button,
+.modal-actions button.cancel,
+.cancel-button {
+    background: #e8ece9;
+    color: var(--text);
+}
+
+.modal-actions .cancel-button:hover,
+.modal-actions button.cancel:hover,
+.cancel-button:hover {
+    background: #d9dfdb;
 }
 
 /* FOOTER */
 
 footer {
+    margin-top: 35px;
+    padding: 22px 15px;
+    background: var(--primary-dark);
+    color: var(--white);
     text-align: center;
-    padding: 25px 15px;
-    color: var(--muted);
-    font-size: 13px;
+    font-size: 14px;
 }
 
-/* MOBILE RESPONSIVE */
+footer p + p {
+    opacity: 0.8;
+    margin-top: 4px;
+}
 
-@media (max-width: 650px) {
+/* RESPONSIVE DESIGN */
 
+@media (max-width: 700px) {
     .header {
-        padding: 28px 12px;
+        padding: 24px 12px;
     }
 
     .header h1 {
-        font-size: 24px;
+        font-size: 25px;
+    }
+
+    .container {
+        margin: 18px auto;
+        padding: 0 12px;
     }
 
     .card {
-        padding: 16px;
-    }
-
-    .alphabet {
-        grid-template-columns: repeat(7, 1fr);
-        gap: 6px;
+        padding: 17px;
     }
 
     .grocery-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .grocery-list-item {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .grocery-item-main {
+        width: 100%;
+    }
+
+    .grocery-item-actions {
+        margin-left: auto;
+    }
+
+    .sharing-actions {
+        flex-direction: column;
+    }
+
+    .share-button {
+        width: 100%;
+    }
+}
+
+@media (max-width: 420px) {
+    .header h1 {
+        font-size: 22px;
+    }
+
+    .card h2 {
+        font-size: 19px;
     }
 
     .custom-item {
@@ -345,68 +631,22 @@ footer {
         width: 100%;
     }
 
-    .grocery-row {
-        align-items: flex-start;
-        flex-wrap: wrap;
+    .language-section {
+        justify-content: space-between;
     }
 
-    .grocery-actions {
-        flex-wrap: wrap;
+    .grocery-modal-content {
+        padding: 18px;
     }
 
-    .total-section {
-        font-size: 15px;
-    }
-}
-
-@media (max-width: 360px) {
-    .grocery-grid {
-        grid-template-columns: 1fr;
+    .total-section strong {
+        font-size: 19px;
     }
 }
 
-/* PRINT AND SHARE BUTTONS */
-
-.sharing-actions {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-    margin-top: 20px;
-}
-
-.share-button {
-    padding: 13px 10px;
-    border: none;
-    border-radius: 9px;
-    background: #176b45;
-    color: white;
-    font-weight: bold;
-    font-size: 13px;
-    cursor: pointer;
-}
-
-.share-button:hover {
-    opacity: 0.85;
-}
-
-.print-button {
-    background: #455a64;
-}
-
-.whatsapp-button {
-    background: #168c50;
-}
-
-@media(max-width: 600px) {
-    .sharing-actions {
-        grid-template-columns: 1fr;
-    }
-}
-
-/* PRINT LAYOUT */
+/* PRINT / SAVE PDF */
 
 @media print {
-
     body {
         background: white;
         color: black;
@@ -415,218 +655,44 @@ footer {
     .header {
         background: white !important;
         color: black !important;
-        padding: 15px;
+        border-bottom: 2px solid #176b45;
     }
 
     .container {
         max-width: 100%;
         margin: 0;
+        padding: 10px;
     }
 
     .language-section,
-    .alphabet,
+    #alphabet,
     #groceryItems,
     .custom-item,
     .sharing-actions,
     #clearList,
-    footer {
+    footer,
+    .grocery-item-actions {
         display: none !important;
     }
 
     .card {
         box-shadow: none;
-        border: none;
-        page-break-inside: avoid;
+        border: 1px solid #ddd;
+        break-inside: avoid;
     }
 
-    .grocery-row {
+    .grocery-list-item {
+        break-inside: avoid;
         border-bottom: 1px solid #ddd;
     }
 
     .total-section {
-        border-top: 2px solid black;
+        border: 1px solid #176b45;
+        background: white !important;
+        color: black !important;
     }
-}
 
-/* Unit selection buttons */
-.unit-choice-container {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 8px;
-    margin: 10px 0 15px;
-}
-
-.unit-choice {
-    padding: 12px 5px;
-    border: 1px solid #cce6d5;
-    border-radius: 8px;
-    background: #e8f5ed;
-    color: #176b45;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.unit-choice:hover {
-    background: #d0ebda;
-}
-
-.unit-choice.active {
-    background: #176b45;
-    color: white;
-    border-color: #176b45;
-}
-
-/* Quantity preset buttons */
-.quantity-presets {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 8px;
-    margin: 10px 0 14px;
-}
-
-.quantity-option {
-    padding: 12px 5px;
-    border: 1px solid #cce6d5;
-    border-radius: 8px;
-    background: #e8f5ed;
-    color: #176b45;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.quantity-option:hover {
-    background: #d0ebda;
-}
-
-.quantity-option.active {
-    background: #176b45;
-    color: white;
-    border-color: #176b45;
-}
-
-.unit-choice:focus-visible,
-.quantity-option:focus-visible {
-    outline: 3px solid #91c9a7;
-    outline-offset: 2px;
-}
-
-@media (max-width: 380px) {
-    .unit-choice-container {
-        grid-template-columns: repeat(2, 1fr);
+    .total-section strong {
+        color: black !important;
     }
-}
-#alphabet {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 7px;
-}
-
-.letter-button {
-    min-width: 38px;
-    min-height: 38px;
-    padding: 7px;
-    font-size: 16px;
-    font-weight: bold;
-    border-radius: 7px;
-}
-
-.grocery-button {
-    font-size: 15px;
-}
-
-/* GROCERY ITEM POPUP */
-
-.grocery-modal {
-    position: fixed;
-    inset: 0;
-    z-index: 99999;
-    background: rgba(0, 0, 0, 0.65);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 15px;
-    overflow-y: auto;
-}
-
-.grocery-modal-content {
-    width: 100%;
-    max-width: 450px;
-    max-height: 90vh;
-    overflow-y: auto;
-    background: white;
-    color: #222;
-    border-radius: 15px;
-    padding: 22px;
-    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.25);
-}
-
-.grocery-modal-content h2 {
-    margin: 0 0 20px;
-    text-align: center;
-}
-
-.grocery-modal-content label {
-    display: block;
-    margin: 12px 0 7px;
-    font-weight: 600;
-}
-
-.grocery-modal-content input {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid #ccc;
-    border-radius: 8px;
-    font-size: 16px;
-    box-sizing: border-box;
-}
-
-.modal-actions {
-    display: flex;
-    gap: 10px;
-    margin-top: 20px;
-}
-
-.modal-actions button {
-    flex: 1;
-    padding: 13px;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    font-size: 15px;
-    font-weight: bold;
-    background: #176b45;
-    color: white;
-}
-
-.modal-actions button:last-child {
-    background: #777;
-}
-
-.grocery-modal button {
-    cursor: pointer;
-}
-
-.grocery-modal .unit-choice-container,
-.grocery-modal .quantity-presets {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 8px;
-    margin: 10px 0 15px;
-}
-
-.grocery-modal .unit-choice,
-.grocery-modal .quantity-option {
-    padding: 12px 5px;
-    border: 1px solid #cce6d5;
-    border-radius: 8px;
-    background: #e8f5ed;
-    color: #176b45;
-    font-weight: bold;
-}
-
-.grocery-modal .unit-choice.active,
-.grocery-modal .quantity-option.active {
-    background: #176b45;
-    color: white;
-    border-color: #176b45;
 }
