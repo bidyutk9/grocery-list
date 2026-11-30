@@ -811,8 +811,8 @@ function renderGroceryList() {
 
                 <div>
                     <strong style="${item.purchased ? "text-decoration:line-through;color:#888;" : ""}">
-                        ${escapeHTML(item.name)}
-                    </strong>
+    ${escapeHTML(item.names ? getItemName(item) : item.name)}
+</strong>
 
                     <div style="font-size:13px;color:#777;margin-top:4px;">
                         ${item.quantity} ${escapeHTML(item.unit)}
