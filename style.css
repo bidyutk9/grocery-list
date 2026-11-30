@@ -447,3 +447,71 @@ footer {
         border-top: 2px solid black;
     }
 }
+
+/* Unit selection buttons */
+.unit-choice-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 10px 0 15px;
+}
+
+.unit-choice {
+    padding: 12px 5px;
+    border: 1px solid #cce6d5;
+    border-radius: 8px;
+    background: #e8f5ed;
+    color: #176b45;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.unit-choice:hover {
+    background: #d0ebda;
+}
+
+.unit-choice.active {
+    background: #176b45;
+    color: white;
+    border-color: #176b45;
+}
+
+/* Quantity preset buttons */
+.quantity-presets {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 10px 0 14px;
+}
+
+.quantity-option {
+    padding: 12px 5px;
+    border: 1px solid #cce6d5;
+    border-radius: 8px;
+    background: #e8f5ed;
+    color: #176b45;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.quantity-option:hover {
+    background: #d0ebda;
+}
+
+.quantity-option.active {
+    background: #176b45;
+    color: white;
+    border-color: #176b45;
+}
+
+.unit-choice:focus-visible,
+.quantity-option:focus-visible {
+    outline: 3px solid #91c9a7;
+    outline-offset: 2px;
+}
+
+@media (max-width: 380px) {
+    .unit-choice-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
