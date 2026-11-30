@@ -3,7 +3,7 @@
    SMART GROCERY LIST & PRICE TRACKER
    BIDYUTSCREATIONS
    English | Assamese | Hindi
-   Personal Database + Backup & Restore
+   Voice Input
 ============================================================ */
 
 
@@ -78,8 +78,7 @@ const builtInGroceryDatabase = [
     isCustom: false
 }));
 
-let groceryDatabase = [...builtInGroceryDatabase];
-let personalDatabase = [];
+const groceryDatabase = [...builtInGroceryDatabase];
 
 
 /* ===================== 2. TRANSLATIONS ===================== */
@@ -253,8 +252,6 @@ let selectedLetter = "A";
 let groceryList = [];
 
 const STORAGE_KEY = "bidyutGroceryList";
-const DATABASE_KEY = "bidyutGroceryDatabase";
-const BACKUP_VERSION = 1;
 
 
 /* ===================== 6. ELEMENT REFERENCES ===================== */
@@ -276,17 +273,8 @@ const printButton = document.getElementById("printList");
 const shareButton = document.getElementById("shareList");
 const whatsappButton = document.getElementById("whatsappList");
 
-const databaseItemEn = document.getElementById("databaseItemEn");
-const databaseItemAs = document.getElementById("databaseItemAs");
-const databaseItemHi = document.getElementById("databaseItemHi");
-const databaseItemUnit = document.getElementById("databaseItemUnit");
-const saveDatabaseItemButton = document.getElementById("saveDatabaseItem");
-const personalDatabaseList = document.getElementById("personalDatabaseList");
-
-const exportBackupButton = document.getElementById("exportBackup");
-const importBackupButton = document.getElementById("importBackup");
-const backupFileInput = document.getElementById("backupFileInput");
-const restoreModeSelect = document.getElementById("restoreMode");
+const voiceInputButton = document.getElementById("voiceInput");
+const voiceStatus = document.getElementById("voiceStatus");
 
 
 /* ===================== 7. HELPERS ===================== */
@@ -359,17 +347,6 @@ function saveData() {
     }
 }
 
-function saveDatabase() {
-    try {
-        localStorage.setItem(DATABASE_KEY, JSON.stringify(personalDatabase));
-        return true;
-    } catch (error) {
-        console.error("Database storage error:", error);
-        alert("Unable to save your personal database in this browser.");
-        return false;
-    }
-}
-
 function loadData() {
     try {
         const savedList = localStorage.getItem(STORAGE_KEY);
@@ -385,38 +362,10 @@ function loadData() {
                 purchased: Boolean(item.purchased)
             }))
             : [];
-
     } catch (error) {
         console.error("Grocery list loading error:", error);
         groceryList = [];
     }
-
-    try {
-        const savedDatabase = localStorage.getItem(DATABASE_KEY);
-        const parsedDatabase = savedDatabase ? JSON.parse(savedDatabase) : [];
-
-        personalDatabase = Array.isArray(parsedDatabase)
-            ? parsedDatabase.map(item => ({
-                id: item.id || generateId(),
-                names: getDefaultNames(item),
-                defaultUnit: item.defaultUnit || "kg",
-                isCustom: true
-            })).filter(item => item.names.en.trim())
-            : [];
-
-    } catch (error) {
-        console.error("Personal database loading error:", error);
-        personalDatabase = [];
-    }
-
-    rebuildGroceryDatabase();
-}
-
-function rebuildGroceryDatabase() {
-    groceryDatabase = [
-        ...builtInGroceryDatabase,
-        ...personalDatabase
-    ];
 }
 
 
@@ -449,7 +398,6 @@ function updatePageLanguage() {
     renderAlphabet();
     renderGroceryItems();
     renderGroceryList();
-    renderPersonalDatabase();
 }
 
 
@@ -513,138 +461,6 @@ function renderGroceryItems() {
         });
 
         groceryItemsContainer.appendChild(button);
-    });
-}
-
-
-/* ===================== 12. PERSONAL DATABASE ===================== */
-
-function saveNewDatabaseItem() {
-    if (!databaseItemEn || !databaseItemUnit) return;
-
-    const en = databaseItemEn.value.trim();
-    const as = databaseItemAs?.value.trim() || "";
-    const hi = databaseItemHi?.value.trim() || "";
-    const defaultUnit = databaseItemUnit.value || "kg";
-
-    if (!en) {
-        alert("Please enter the English item name.");
-        databaseItemEn.focus();
-        return;
-    }
-
-    const duplicate = groceryDatabase.some(item =>
-        normalizeName(item.names?.en || item.name) === normalizeName(en)
-    );
-
-    if (duplicate) {
-        alert("This item is already available in your grocery database.");
-        return;
-    }
-
-    const newItem = {
-        id: generateId(),
-        names: {en, as, hi},
-        defaultUnit,
-        isCustom: true
-    };
-
-    personalDatabase.push(newItem);
-
-    if (!saveDatabase()) {
-        personalDatabase.pop();
-        return;
-    }
-
-    rebuildGroceryDatabase();
-
-    databaseItemEn.value = "";
-    if (databaseItemAs) databaseItemAs.value = "";
-    if (databaseItemHi) databaseItemHi.value = "";
-    databaseItemUnit.value = "kg";
-
-    selectedLetter = getItemName(newItem).charAt(0);
-
-    renderAlphabet();
-    renderGroceryItems();
-    renderPersonalDatabase();
-
-    alert("Item saved to your personal grocery database.");
-}
-
-if (saveDatabaseItemButton) {
-    saveDatabaseItemButton.addEventListener("click", saveNewDatabaseItem);
-}
-
-
-/* ===================== 13. SHOW PERSONAL DATABASE ===================== */
-
-function renderPersonalDatabase() {
-    if (!personalDatabaseList) return;
-
-    personalDatabaseList.innerHTML = "";
-
-    if (!personalDatabase.length) {
-        personalDatabaseList.innerHTML =
-            '<p class="empty-list">No personal items saved yet.</p>';
-        return;
-    }
-
-    const heading = document.createElement("h3");
-    heading.textContent = "Saved Personal Items";
-    personalDatabaseList.appendChild(heading);
-
-    personalDatabase.forEach(item => {
-        const row = document.createElement("div");
-        row.className = "personal-database-item";
-
-        const names = item.names || {};
-
-        const details = document.createElement("div");
-        details.className = "personal-database-details";
-
-        const name = document.createElement("strong");
-        name.textContent = names[selectedLanguage] || names.en || "";
-
-        const translationsText = document.createElement("small");
-        translationsText.textContent =
-            [names.en, names.as, names.hi].filter(Boolean).join(" • ");
-
-        const unit = document.createElement("small");
-        unit.textContent = "Default unit: " + item.defaultUnit;
-
-        details.append(name, translationsText, unit);
-
-        const actions = document.createElement("div");
-        actions.className = "personal-database-actions";
-
-        const useButton = document.createElement("button");
-        useButton.type = "button";
-        useButton.textContent = "Add to List";
-        useButton.addEventListener("click", () => openItemForm(item));
-
-        const deleteButton = document.createElement("button");
-        deleteButton.type = "button";
-        deleteButton.textContent = "Delete";
-        deleteButton.addEventListener("click", () => {
-            if (!confirm("Delete this item from your personal database?")) {
-                return;
-            }
-
-            personalDatabase = personalDatabase.filter(
-                entry => entry.id !== item.id
-            );
-
-            if (saveDatabase()) {
-                rebuildGroceryDatabase();
-                renderPersonalDatabase();
-                renderGroceryItems();
-            }
-        });
-
-        actions.append(useButton, deleteButton);
-        row.append(details, actions);
-        personalDatabaseList.appendChild(row);
     });
 }
 
@@ -889,7 +705,103 @@ if (customItemInput) {
 }
 
 
-/* ===================== 16. PRICE CALCULATIONS ===================== */
+/* ===================== 16. VOICE INPUT ===================== */
+
+const SpeechRecognition =
+    window.SpeechRecognition || window.webkitSpeechRecognition;
+
+let speechRecognition = null;
+let isListening = false;
+
+const speechLanguages = {
+    en: "en-IN",
+    as: "as-IN",
+    hi: "hi-IN"
+};
+
+function setVoiceStatus(message) {
+    if (voiceStatus) {
+        voiceStatus.textContent = message;
+    }
+}
+
+function startVoiceInput() {
+    if (!SpeechRecognition) {
+        setVoiceStatus(
+            "Voice input is not supported in this browser. Please use Google Chrome."
+        );
+        return;
+    }
+
+    if (isListening && speechRecognition) {
+        speechRecognition.stop();
+        return;
+    }
+
+    speechRecognition = new SpeechRecognition();
+    speechRecognition.lang = speechLanguages[selectedLanguage] || "en-IN";
+    speechRecognition.continuous = false;
+    speechRecognition.interimResults = false;
+    speechRecognition.maxAlternatives = 1;
+
+    speechRecognition.onstart = () => {
+        isListening = true;
+        if (voiceInputButton) {
+            voiceInputButton.classList.add("listening");
+            voiceInputButton.textContent = "🔴 Listening...";
+        }
+        setVoiceStatus("Listening... Please speak the grocery item.");
+    };
+
+    speechRecognition.onresult = event => {
+        const transcript = event.results?.[0]?.[0]?.transcript?.trim();
+
+        if (transcript && customItemInput) {
+            customItemInput.value = transcript;
+            customItemInput.focus();
+            setVoiceStatus("Recognised: " + transcript + ". Press Add to List.");
+        } else {
+            setVoiceStatus("Sorry, no item was recognised. Please try again.");
+        }
+    };
+
+    speechRecognition.onerror = event => {
+        const messages = {
+            "not-allowed": "Microphone permission was denied. Please allow microphone access.",
+            "service-not-allowed": "Speech recognition service is unavailable.",
+            "no-speech": "No speech detected. Please try again.",
+            "audio-capture": "No microphone was detected.",
+            "network": "A network error occurred during voice recognition."
+        };
+
+        setVoiceStatus(
+            messages[event.error] || "Voice input failed. Please try again."
+        );
+    };
+
+    speechRecognition.onend = () => {
+        isListening = false;
+        if (voiceInputButton) {
+            voiceInputButton.classList.remove("listening");
+            voiceInputButton.textContent = "🎤 Voice";
+        }
+    };
+
+    try {
+        speechRecognition.start();
+    } catch (error) {
+        isListening = false;
+        setVoiceStatus("Unable to start voice input. Please try again.");
+        console.error("Voice recognition error:", error);
+    }
+}
+
+if (voiceInputButton) {
+    voiceInputButton.addEventListener("click", startVoiceInput);
+}
+
+
+/* ===================== 17. PRICE CALCULATIONS ===================== */
 
 function getPriceMultiplier(unit) {
     return (unit === "g" || unit === "ml") ? 0.001 : 1;
@@ -904,7 +816,7 @@ function calculateItemTotal(item) {
 }
 
 
-/* ===================== 17. RENDER SHOPPING LIST ===================== */
+/* ===================== 18. RENDER SHOPPING LIST ===================== */
 
 function renderGroceryList() {
     if (!groceryListContainer) return;
@@ -977,7 +889,7 @@ function renderGroceryList() {
 }
 
 
-/* ===================== 18. LIST EVENTS ===================== */
+/* ===================== 19. LIST EVENTS ===================== */
 
 function attachListEvents() {
     groceryListContainer
@@ -1023,7 +935,7 @@ function attachListEvents() {
 }
 
 
-/* ===================== 19. TOTALS ===================== */
+/* ===================== 20. TOTALS ===================== */
 
 function updateTotals() {
     const total = groceryList.reduce(
@@ -1049,7 +961,7 @@ function updateTotals() {
 }
 
 
-/* ===================== 20. CLEAR LIST ===================== */
+/* ===================== 21. CLEAR LIST ===================== */
 
 if (clearListButton) {
     clearListButton.addEventListener("click", () => {
@@ -1064,7 +976,7 @@ if (clearListButton) {
 }
 
 
-/* ===================== 21. SHARE TEXT ===================== */
+/* ===================== 22. SHARE TEXT ===================== */
 
 function generateShareText() {
     const lines = [];
@@ -1096,7 +1008,7 @@ function generateShareText() {
 }
 
 
-/* ===================== 22. MOBILE SHARE ===================== */
+/* ===================== 23. MOBILE SHARE ===================== */
 
 if (shareButton) {
     shareButton.addEventListener("click", async () => {
@@ -1130,7 +1042,7 @@ if (shareButton) {
 }
 
 
-/* ===================== 23. WHATSAPP ===================== */
+/* ===================== 24. WHATSAPP ===================== */
 
 if (whatsappButton) {
     whatsappButton.addEventListener("click", () => {
@@ -1150,7 +1062,7 @@ if (whatsappButton) {
 }
 
 
-/* ===================== 24. PRINT / PDF ===================== */
+/* ===================== 25. PRINT / PDF ===================== */
 
 if (printButton) {
     printButton.addEventListener("click", () => {
@@ -1164,231 +1076,7 @@ if (printButton) {
 }
 
 
-/* ===================== 25. BACKUP EXPORT ===================== */
-
-function exportBackup() {
-    const backup = {
-        app: "BIDYUTSCREATIONS Smart Grocery List",
-        backupVersion: BACKUP_VERSION,
-        exportedAt: new Date().toISOString(),
-        personalDatabase,
-        groceryList
-    };
-
-    const json = JSON.stringify(backup, null, 2);
-    const blob = new Blob([json], {
-        type: "application/json"
-    });
-
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-
-    const date = new Date().toISOString().slice(0,10);
-
-    link.href = url;
-    link.download = `bidyut-grocery-backup-${date}.json`;
-
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-
-    URL.revokeObjectURL(url);
-}
-
-if (exportBackupButton) {
-    exportBackupButton.addEventListener("click", exportBackup);
-}
-
-
-/* ===================== 26. BACKUP VALIDATION ===================== */
-
-function validateBackup(data) {
-    if (!data || typeof data !== "object") {
-        throw new Error("Invalid backup file.");
-    }
-
-    if (!Array.isArray(data.personalDatabase)) {
-        throw new Error("The backup does not contain a valid personal database.");
-    }
-
-    if (!Array.isArray(data.groceryList)) {
-        throw new Error("The backup does not contain a valid grocery list.");
-    }
-
-    const validDatabase = data.personalDatabase.every(item =>
-        item &&
-        typeof item === "object" &&
-        item.names &&
-        typeof item.names === "object" &&
-        typeof item.names.en === "string" &&
-        item.names.en.trim()
-    );
-
-    if (!validDatabase) {
-        throw new Error("The backup contains an invalid database item.");
-    }
-
-    const validList = data.groceryList.every(item =>
-        item &&
-        typeof item === "object" &&
-        typeof item.quantity !== "undefined" &&
-        typeof item.currentPrice !== "undefined"
-    );
-
-    if (!validList) {
-        throw new Error("The backup contains an invalid shopping-list item.");
-    }
-
-    return true;
-}
-
-
-/* ===================== 27. BACKUP RESTORE ===================== */
-
-function mergeDatabaseItems(existing, imported) {
-    const result = [...existing];
-
-    imported.forEach(item => {
-        const importedName = normalizeName(item.names.en);
-
-        const alreadyExists = result.some(existingItem =>
-            normalizeName(existingItem.names?.en) === importedName
-        );
-
-        if (!alreadyExists) {
-            result.push({
-                id: item.id || generateId(),
-                names: {
-                    en: item.names.en || "",
-                    as: item.names.as || "",
-                    hi: item.names.hi || ""
-                },
-                defaultUnit: item.defaultUnit || "kg",
-                isCustom: true
-            });
-        }
-    });
-
-    return result;
-}
-
-function mergeGroceryItems(existing, imported) {
-    const result = [...existing];
-    const existingIds = new Set(result.map(item => item.id));
-
-    imported.forEach(item => {
-        // Skip an item already present in the current list.
-        if (item.id && existingIds.has(item.id)) {
-            return;
-        }
-
-        const copy = {
-            ...item,
-            id: item.id || generateId()
-        };
-
-        result.push(copy);
-        existingIds.add(copy.id);
-    });
-
-    return result;
-}
-
-async function restoreBackupFile(file) {
-    if (!file) return;
-
-    try {
-        const text = await file.text();
-        const backup = JSON.parse(text);
-
-        validateBackup(backup);
-
-        const mode = restoreModeSelect?.value || "merge";
-
-        if (mode === "replace") {
-            const confirmed = confirm(
-                "Replace mode will replace your current personal database and grocery list with the backup. Continue?"
-            );
-
-            if (!confirmed) return;
-
-            personalDatabase = backup.personalDatabase.map(item => ({
-                id: item.id || generateId(),
-                names: {
-                    en: item.names.en || "",
-                    as: item.names.as || "",
-                    hi: item.names.hi || ""
-                },
-                defaultUnit: item.defaultUnit || "kg",
-                isCustom: true
-            }));
-
-            groceryList = backup.groceryList.map(item => ({
-                ...item,
-                id: generateId(),
-                quantity: Number(item.quantity) || 1,
-                unit: item.unit || "kg",
-                currentPrice: Number(item.currentPrice) || 0,
-                purchased: Boolean(item.purchased)
-            }));
-
-        } else {
-            personalDatabase = mergeDatabaseItems(
-                personalDatabase,
-                backup.personalDatabase
-            );
-
-            groceryList = mergeGroceryItems(
-                groceryList,
-                backup.groceryList
-            );
-        }
-
-        const databaseSaved = saveDatabase();
-
-        if (!databaseSaved) {
-            alert("The personal database could not be saved. Restore was stopped.");
-            return;
-        }
-
-        saveData();
-        rebuildGroceryDatabase();
-
-        renderAlphabet();
-        renderGroceryItems();
-        renderGroceryList();
-        renderPersonalDatabase();
-
-        alert(
-            mode === "replace"
-                ? "Backup restored. Your previous personal data was replaced."
-                : "Backup restored and merged with your existing data."
-        );
-
-    } catch (error) {
-        console.error("Backup restore error:", error);
-        alert("Unable to restore backup: " + error.message);
-    } finally {
-        if (backupFileInput) backupFileInput.value = "";
-    }
-}
-
-if (importBackupButton && backupFileInput) {
-    importBackupButton.addEventListener("click", () => {
-        backupFileInput.click();
-    });
-
-    backupFileInput.addEventListener("change", event => {
-        const file = event.target.files?.[0];
-
-        if (file) {
-            restoreBackupFile(file);
-        }
-    });
-}
-
-
-/* ===================== 28. LANGUAGE SELECTOR ===================== */
+/* ===================== 26. LANGUAGE SELECTOR ===================== */
 
 if (languageSelect) {
     languageSelect.addEventListener("change", function() {
@@ -1403,7 +1091,7 @@ if (languageSelect) {
 }
 
 
-/* ===================== 29. INITIALIZE ===================== */
+/* ===================== 27. INITIALIZE ===================== */
 
 function initializeApp() {
     loadData();
