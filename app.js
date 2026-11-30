@@ -1,222 +1,286 @@
 
-/* =========================================================
+/* ============================================================
    SMART GROCERY LIST & PRICE TRACKER
    BIDYUTSCREATIONS
    English | Assamese | Hindi
-   ========================================================= */
+   ============================================================ */
 
 
-/* ===================== 1. DATABASE ===================== */
+/* ------------------------------------------------------------
+   1. GROCERY DATABASE
+   ------------------------------------------------------------ */
 
 const groceryDatabase = [
+    // A
     ["atta", "Atta", "আটা", "आटा"],
-    ["arhar", "Arhar Dal", "অৰহৰ দাইল", "अरहर दाल"],
+    ["arhar-dal", "Arhar Dal", "অৰহৰ দাইল", "अरहर दाल"],
     ["apple", "Apple", "আপেল", "सेब"],
-    ["almond", "Almond", "বাদাম", "बादाम"],
+
+    // B
     ["banana", "Banana", "কল", "केला"],
     ["besan", "Besan", "বেচন", "बेसन"],
+    ["beans", "Beans", "বীন", "बीन्स"],
     ["bread", "Bread", "পাউৰুটি", "ब्रेड"],
     ["butter", "Butter", "মাখন", "मक्खन"],
-    ["biscuit", "Biscuit", "বিস্কুট", "बिस्कुट"],
-    ["beans", "Beans", "বীন", "बीन्स"],
+
+    // C
     ["cabbage", "Cabbage", "বন্ধাকবি", "पत्तागोभी"],
     ["carrot", "Carrot", "গাজৰ", "गाजर"],
     ["cauliflower", "Cauliflower", "ফুলকবি", "फूलगोभी"],
-    ["chana", "Chana Dal", "বুটৰ দাইল", "चना दाल"],
+    ["chana-dal", "Chana Dal", "বুটৰ দাইল", "चना दाल"],
     ["chilli", "Green Chilli", "কেঁচা জলকীয়া", "हरी मिर्च"],
-    ["coriander", "Coriander", "ধনীয়া", "धनिया"],
-    ["cucumber", "Cucumber", "তিয়ঁহ", "खीरा"],
-    ["coffee", "Coffee", "কফি", "कॉफी"],
+    ["coconut", "Coconut", "নাৰিকল", "नारियल"],
     ["curd", "Curd", "দৈ", "दही"],
+
+    // D
     ["dates", "Dates", "খেজুৰ", "खजूर"],
     ["detergent", "Detergent", "ডিটাৰজেণ্ট", "डिटर्जेंट"],
-    ["dishwash", "Dishwash Liquid", "বাচন ধোৱা তৰল", "बर्तन धोने का लिक्विड"],
-    ["eggs", "Eggs", "কণী", "अंडे"],
-    ["elaichi", "Cardamom", "ইলাচি", "इलायची"],
+
+    // E
+    ["egg", "Egg", "কণী", "अंडा"],
+
+    // F
     ["fish", "Fish", "মাছ", "मछली"],
     ["flour", "Maida", "ময়দা", "मैदा"],
+
+    // G
     ["garlic", "Garlic", "নহৰু", "लहसुन"],
     ["ginger", "Ginger", "আদা", "अदरक"],
     ["ghee", "Ghee", "ঘিউ", "घी"],
-    ["greenpeas", "Green Peas", "সেউজীয়া মটৰ", "हरी मटर"],
+    ["green-peas", "Green Peas", "সেউজীয়া মটৰ", "हरी मटर"],
+
+    // H
     ["honey", "Honey", "মৌ", "शहद"],
-    ["horlicks", "Health Drink", "হেল্থ ড্ৰিংক", "हेल्थ ड्रिंक"],
-    ["icecream", "Ice Cream", "আইচক্ৰীম", "आइसक्रीम"],
-    ["jam", "Jam", "জাম", "जैम"],
-    ["jaggery", "Jaggery", "গুড়", "गुड़"],
-    ["juice", "Fruit Juice", "ফলৰ ৰস", "फलों का जूस"],
-    ["ketchup", "Tomato Ketchup", "টমেটো কেচাপ", "टोमैटो केचप"],
-    ["kitchen", "Kitchen Tissue", "কিচেন টিছু", "किचन टिश्यू"],
-    ["ladyfinger", "Lady Finger", "ভেন্দি", "भिंडी"],
+
+    // I
+    ["idli-rice", "Idli Rice", "ইডলি চাউল", "इडली चावल"],
+
+    // J
+    ["jaggery", "Jaggery", "গুৰ", "गुड़"],
+
+    // K
+    ["kidney-beans", "Kidney Beans", "ৰাজমাহ", "राजमा"],
+
+    // L
     ["lemon", "Lemon", "নেমু", "नींबू"],
-    ["lentils", "Lentils", "দাইল", "दाल"],
+    ["lentils", "Masoor Dal", "মচুৰ দাইল", "मसूर दाल"],
+
+    // M
     ["milk", "Milk", "গাখীৰ", "दूध"],
-    ["masoor", "Masoor Dal", "মচুৰ দাইল", "मसूर दाल"],
-    ["moong", "Moong Dal", "মগু দাইল", "मूंग दाल"],
-    ["mustard", "Mustard Oil", "সৰিয়হৰ তেল", "सरसों का तेल"],
-    ["matar", "Matar", "মটৰ", "मटर"],
-    ["mushroom", "Mushroom", "ভেঁকুৰ", "मशरूम"],
+    ["moong-dal", "Moong Dal", "মগু দাইল", "मूंग दाल"],
+    ["mustard-oil", "Mustard Oil", "সৰিয়হৰ তেল", "सरसों का तेल"],
+
+    // N
     ["noodles", "Noodles", "নুডলছ", "नूडल्स"],
     ["namkeen", "Namkeen", "নমকিন", "नमकीन"],
+
+    // O
     ["onion", "Onion", "পিয়াঁজ", "प्याज"],
-    ["oil", "Cooking Oil", "ৰন্ধন তেল", "खाने का तेल"],
-    ["oats", "Oats", "ওটছ", "ओट्स"],
     ["orange", "Orange", "কমলা", "संतरा"],
+    ["oil", "Cooking Oil", "ৰন্ধন তেল", "खाने का तेल"],
+
+    // P
     ["potato", "Potato", "আলু", "आलू"],
     ["paneer", "Paneer", "পনীৰ", "पनीर"],
-    ["poha", "Poha", "চিৰা", "पोहा"],
-    ["peas", "Peas", "মটৰ", "मटर"],
     ["papaya", "Papaya", "অমিতা", "पपीता"],
+    ["peas", "Peas", "মটৰ", "मटर"],
+    ["peanuts", "Peanuts", "বাদাম", "मूंगफली"],
+    ["poha", "Poha", "চিৰা", "पोहा"],
+
+    // R
     ["rice", "Rice", "চাউল", "चावल"],
-    ["redchilli", "Red Chilli", "শুকান জলকীয়া", "लाल मिर्च"],
-    ["rava", "Rava / Suji", "চুজি", "सूजी"],
+    ["rajma", "Rajma", "ৰাজমাহ", "राजमा"],
+
+    // S
     ["salt", "Salt", "নিমখ", "नमक"],
     ["sugar", "Sugar", "চেনি", "चीनी"],
-    ["soap", "Bathing Soap", "গা ধোৱা চাবোন", "नहाने का साबुन"],
-    ["shampoo", "Shampoo", "ছেম্পু", "शैम्पू"],
+    ["semolina", "Suji", "চুজি", "सूजी"],
     ["spinach", "Spinach", "পালেং শাক", "पालक"],
+    ["soybean", "Soybean", "ছয়াবিন", "सोयाबीन"],
+    ["soap", "Bath Soap", "গা ধোৱা চাবোন", "नहाने का साबुन"],
+    ["shampoo", "Shampoo", "চেম্পু", "शैम्पू"],
+
+    // T
     ["tea", "Tea", "চাহ", "चाय"],
     ["tomato", "Tomato", "বিলাহী", "टमाटर"],
-    ["turmeric", "Turmeric Powder", "হালধিৰ গুড়ি", "हल्दी पाउडर"],
-    ["toothpaste", "Toothpaste", "দাঁত মজা পেষ্ট", "टूथपेस्ट"],
-    ["urad", "Urad Dal", "মাটিমাহ", "उड़द दाल"],
-    ["vermicelli", "Vermicelli", "চেৱাই", "सेवई"],
-    ["vegetables", "Mixed Vegetables", "মিশ্ৰিত পাচলি", "मिक्स सब्जियां"],
-    ["washing", "Washing Powder", "কাপোৰ ধোৱা পাউডাৰ", "कपड़े धोने का पाउडर"],
+    ["turmeric", "Turmeric", "হালধি", "हल्दी"],
+    ["toor-dal", "Toor Dal", "তুৰ দাইল", "तूर दाल"],
+
+    // V
+    ["vermicelli", "Vermicelli", "চেৱৈ", "सेवई"],
+
+    // W
     ["wheat", "Wheat", "ঘেঁহু", "गेहूं"],
-    ["yoghurt", "Yoghurt", "দৈ", "दही"],
-    ["yeast", "Yeast", "ইষ্ট", "यीस्ट"],
-    ["zucchini", "Zucchini", "জুকিনি", "ज़ुकीनी"]
+    ["water-bottle", "Water Bottle", "পানীৰ বটল", "पानी की बोतल"],
+
+    // Y
+    ["yogurt", "Yogurt", "যোগাৰ্ট", "योगर्ट"]
 ].map(([id, en, as, hi]) => ({
     id,
     names: { en, as, hi }
 }));
 
 
-/* ===================== 2. TRANSLATIONS ===================== */
+/* ------------------------------------------------------------
+   2. LANGUAGE TRANSLATIONS
+   ------------------------------------------------------------ */
 
 const translations = {
     en: {
-        title: "Smart Grocery List",
-        subtitle: "Plan your shopping and track prices",
-        selectLetter: "Select a letter",
-        selectItems: "Select grocery items",
-        customItem: "Add your own item",
+        appTitle: "Smart Grocery List",
+        appSubtitle: "Plan your shopping. Track your prices.",
+        selectLetter: "Browse Grocery Items",
+        selectItems: "Select an item",
+        customLabel: "Add your own item",
         customPlaceholder: "Enter item name",
-        add: "Add Item",
-        myList: "My Grocery List",
-        quantity: "Quantity",
-        unit: "Choose Unit",
-        previousPrice: "Previous Price",
-        currentPrice: "Current Price",
-        priceHelp: "Enter price per kg, litre or selected unit.",
-        save: "Save Item",
-        cancel: "Cancel",
-        edit: "Edit",
-        delete: "Delete",
+        addCustom: "Add Item",
+        myListTitle: "My Grocery List",
+        emptyList: "Your grocery list is empty.",
         total: "Estimated Total",
         totalItems: "Total Items",
         purchased: "Purchased",
         clear: "Clear List",
-        empty: "Your grocery list is empty.",
         print: "Print / Save PDF",
         share: "Share Grocery List",
         whatsapp: "Send via WhatsApp",
-        enterName: "Enter an item name.",
-        enterQuantity: "Enter a valid quantity.",
-        enterPrice: "Enter a valid current price.",
-        confirmClear: "Are you sure you want to clear the list?",
-        previous: "Previous",
-        current: "Current",
-        amount: "Amount",
-        pending: "Pending",
-        units: ["kg", "g", "L", "ml", "Pieces", "Packets", "Dozen", "Bottles"],
-        unitNames: ["Kilogram", "Gram", "Litre", "Millilitre", "Pieces", "Packets", "Dozen", "Bottles"]
+        quantity: "Quantity",
+        unit: "Unit",
+        previousPrice: "Previous Price",
+        currentPrice: "Current Price",
+        save: "Add to List",
+        update: "Update Item",
+        cancel: "Cancel",
+        edit: "Edit",
+        delete: "Delete",
+        noItems: "No items found for this letter.",
+        added: "Item added successfully.",
+        enterName: "Please enter an item name.",
+        confirmClear: "Are you sure you want to clear the entire list?",
+        priceDifference: "Price Difference",
+        increase: "Increase",
+        decrease: "Decrease",
+        same: "No Change",
+        selectQuantity: "Choose quantity",
+        selectUnit: "Choose unit",
+        item: "Item",
+        status: "Status",
+        kg: "Kilogram",
+        g: "Gram",
+        L: "Litre",
+        ml: "Millilitre",
+        Pieces: "Pieces",
+        Packets: "Packets",
+        Dozen: "Dozen",
+        Bottles: "Bottles",
+        bought: "Bought",
+        pending: "Pending"
     },
 
     as: {
-        title: "স্মাৰ্ট গেলামালৰ তালিকা",
-        subtitle: "বজাৰৰ পৰিকল্পনা কৰক আৰু মূল্যৰ হিচাপ ৰাখক",
-        selectLetter: "এটা আখৰ বাছনি কৰক",
+        appTitle: "স্মাৰ্ট গ্ৰোচাৰী লিষ্ট",
+        appSubtitle: "বজাৰৰ তালিকা প্ৰস্তুত কৰক আৰু মূল্যৰ হিচাপ ৰাখক।",
+        selectLetter: "সামগ্ৰীৰ আখৰ বাছনি কৰক",
         selectItems: "সামগ্ৰী বাছনি কৰক",
-        customItem: "নিজৰ সামগ্ৰী যোগ কৰক",
+        customLabel: "নিজৰ সামগ্ৰী যোগ কৰক",
         customPlaceholder: "সামগ্ৰীৰ নাম লিখক",
-        add: "যোগ কৰক",
-        myList: "মোৰ বজাৰৰ তালিকা",
-        quantity: "পৰিমাণ",
-        unit: "একক বাছনি কৰক",
-        previousPrice: "পূৰ্বৰ মূল্য",
-        currentPrice: "বৰ্তমানৰ মূল্য",
-        priceHelp: "প্ৰতি কেজি, লিটাৰ বা নিৰ্বাচিত এককৰ মূল্য লিখক।",
-        save: "সংৰক্ষণ কৰক",
-        cancel: "বাতিল",
-        edit: "সম্পাদনা",
-        delete: "মচি পেলাওক",
-        total: "আনুমানিক মুঠ",
+        addCustom: "যোগ কৰক",
+        myListTitle: "মোৰ বজাৰৰ তালিকা",
+        emptyList: "আপোনাৰ বজাৰৰ তালিকা খালী।",
+        total: "মুঠ আনুমানিক মূল্য",
         totalItems: "মুঠ সামগ্ৰী",
-        purchased: "কিনা হ'ল",
+        purchased: "ক্ৰয় কৰা হৈছে",
         clear: "তালিকা খালী কৰক",
-        empty: "আপোনাৰ তালিকা খালী।",
         print: "প্ৰিণ্ট / PDF সংৰক্ষণ",
         share: "তালিকা শ্বেয়াৰ কৰক",
         whatsapp: "WhatsApp-ত পঠিয়াওক",
-        enterName: "সামগ্ৰীৰ নাম লিখক।",
-        enterQuantity: "শুদ্ধ পৰিমাণ লিখক।",
-        enterPrice: "শুদ্ধ মূল্য লিখক।",
-        confirmClear: "তালিকাখন খালী কৰিব বিচাৰে নেকি?",
-        previous: "পূৰ্বৰ",
-        current: "বৰ্তমান",
-        amount: "মূল্য",
-        pending: "বাকী",
-        units: ["কেজি", "গ্ৰাম", "লিটাৰ", "মিলিলিটাৰ", "পিছ", "পেকেট", "ডজন", "বটল"],
-        unitNames: ["কিলোগ্ৰাম", "গ্ৰাম", "লিটাৰ", "মিলিলিটাৰ", "পিছ", "পেকেট", "ডজন", "বটল"]
+        quantity: "পৰিমাণ",
+        unit: "একক",
+        previousPrice: "পূৰ্বৰ মূল্য",
+        currentPrice: "বৰ্তমানৰ মূল্য",
+        save: "তালিকাত যোগ কৰক",
+        update: "সংশোধন কৰক",
+        cancel: "বাতিল",
+        edit: "সম্পাদনা",
+        delete: "মচি পেলাওক",
+        noItems: "এই আখৰেৰে কোনো সামগ্ৰী পোৱা নগ'ল।",
+        added: "সামগ্ৰী সফলভাৱে যোগ কৰা হ'ল।",
+        enterName: "অনুগ্ৰহ কৰি সামগ্ৰীৰ নাম লিখক।",
+        confirmClear: "আপুনি সম্পূৰ্ণ তালিকাখন খালী কৰিব বিচাৰেনে?",
+        priceDifference: "মূল্যৰ পাৰ্থক্য",
+        increase: "বৃদ্ধি",
+        decrease: "হ্ৰাস",
+        same: "পৰিৱৰ্তন নাই",
+        selectQuantity: "পৰিমাণ বাছনি কৰক",
+        selectUnit: "একক বাছনি কৰক",
+        item: "সামগ্ৰী",
+        status: "স্থিতি",
+        kg: "কিলোগ্ৰাম",
+        g: "গ্ৰাম",
+        L: "লিটাৰ",
+        ml: "মিলিলিটাৰ",
+        Pieces: "টা",
+        Packets: "পেকেট",
+        Dozen: "ডজন",
+        Bottles: "বটল",
+        bought: "ক্ৰয় কৰা হৈছে",
+        pending: "বাকী আছে"
     },
 
     hi: {
-        title: "स्मार्ट किराना सूची",
-        subtitle: "खरीदारी की योजना बनाएं और कीमतों पर नज़र रखें",
-        selectLetter: "एक अक्षर चुनें",
-        selectItems: "किराने का सामान चुनें",
-        customItem: "अपना सामान जोड़ें",
+        appTitle: "स्मार्ट किराना सूची",
+        appSubtitle: "खरीदारी की योजना बनाएं और कीमतों पर नज़र रखें।",
+        selectLetter: "अक्षर चुनकर सामान देखें",
+        selectItems: "सामान चुनें",
+        customLabel: "अपना सामान जोड़ें",
         customPlaceholder: "सामान का नाम लिखें",
-        add: "सामान जोड़ें",
-        myList: "मेरी किराना सूची",
-        quantity: "मात्रा",
-        unit: "इकाई चुनें",
-        previousPrice: "पिछली कीमत",
-        currentPrice: "वर्तमान कीमत",
-        priceHelp: "प्रति किलो, लीटर या चुनी गई इकाई की कीमत लिखें।",
-        save: "सहेजें",
-        cancel: "रद्द करें",
-        edit: "बदलें",
-        delete: "हटाएं",
-        total: "अनुमानित कुल",
+        addCustom: "जोड़ें",
+        myListTitle: "मेरी किराना सूची",
+        emptyList: "आपकी किराना सूची खाली है।",
+        total: "अनुमानित कुल राशि",
         totalItems: "कुल सामान",
         purchased: "खरीदा गया",
-        clear: "सूची साफ करें",
-        empty: "आपकी किराना सूची खाली है।",
+        clear: "सूची साफ़ करें",
         print: "प्रिंट / PDF सेव करें",
         share: "किराना सूची शेयर करें",
         whatsapp: "WhatsApp पर भेजें",
-        enterName: "सामान का नाम लिखें।",
-        enterQuantity: "सही मात्रा लिखें।",
-        enterPrice: "सही कीमत लिखें।",
-        confirmClear: "क्या आप सूची साफ करना चाहते हैं?",
-        previous: "पिछली",
-        current: "वर्तमान",
-        amount: "कीमत",
-        pending: "बाकी",
-        units: ["किलो", "ग्राम", "लीटर", "मिलीलीटर", "पीस", "पैकेट", "दर्जन", "बोतल"],
-        unitNames: ["किलोग्राम", "ग्राम", "लीटर", "मिलीलीटर", "पीस", "पैकेट", "दर्जन", "बोतल"]
+        quantity: "मात्रा",
+        unit: "इकाई",
+        previousPrice: "पिछली कीमत",
+        currentPrice: "वर्तमान कीमत",
+        save: "सूची में जोड़ें",
+        update: "अपडेट करें",
+        cancel: "रद्द करें",
+        edit: "बदलें",
+        delete: "हटाएं",
+        noItems: "इस अक्षर से कोई सामान नहीं मिला।",
+        added: "सामान सफलतापूर्वक जोड़ा गया।",
+        enterName: "कृपया सामान का नाम लिखें।",
+        confirmClear: "क्या आप पूरी सूची साफ़ करना चाहते हैं?",
+        priceDifference: "कीमत में अंतर",
+        increase: "बढ़ोतरी",
+        decrease: "कमी",
+        same: "कोई बदलाव नहीं",
+        selectQuantity: "मात्रा चुनें",
+        selectUnit: "इकाई चुनें",
+        item: "सामान",
+        status: "स्थिति",
+        kg: "किलोग्राम",
+        g: "ग्राम",
+        L: "लीटर",
+        ml: "मिलीलीटर",
+        Pieces: "नग",
+        Packets: "पैकेट",
+        Dozen: "दर्जन",
+        Bottles: "बोतल",
+        bought: "खरीदा गया",
+        pending: "बाकी"
     }
 };
 
 
-/* ===================== 3. APP STATE ===================== */
-
-let groceryList = [];
-let selectedLanguage = "en";
-let selectedLetter = "A";
+/* ------------------------------------------------------------
+   3. LANGUAGE ALPHABETS
+   ------------------------------------------------------------ */
 
 const alphabetDatabase = {
     en: "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split(""),
@@ -225,52 +289,91 @@ const alphabetDatabase = {
         "অ", "আ", "ই", "ঈ", "উ", "ঊ", "ঋ", "এ", "ঐ", "ও", "ঔ",
         "ক", "খ", "গ", "ঘ", "ঙ", "চ", "ছ", "জ", "ঝ", "ঞ",
         "ট", "ঠ", "ড", "ঢ", "ণ", "ত", "থ", "দ", "ধ", "ন",
-        "প", "ফ", "ব", "ভ", "ম", "য", "ৰ", "ল", "ৱ", "শ", "ষ", "স", "হ"
+        "প", "ফ", "ব", "ভ", "ম", "য", "ৰ", "ল", "ৱ",
+        "শ", "ষ", "স", "হ"
     ],
 
     hi: [
         "अ", "आ", "इ", "ई", "उ", "ऊ", "ऋ", "ए", "ऐ", "ओ", "औ",
         "क", "ख", "ग", "घ", "ङ", "च", "छ", "ज", "झ", "ञ",
         "ट", "ठ", "ड", "ढ", "ण", "त", "थ", "द", "ध", "न",
-        "प", "फ", "ब", "भ", "म", "य", "र", "ल", "व", "श", "ष", "स", "ह"
+        "प", "फ", "ब", "भ", "म", "य", "र", "ल", "व",
+        "श", "ष", "स", "ह"
     ]
 };
 
-const $ = id => document.getElementById(id);
 
-const alphabetContainer = $("alphabet");
-const groceryItemsContainer = $("groceryItems");
-const groceryListContainer = $("groceryList");
-const languageSelect = $("language");
+/* ------------------------------------------------------------
+   4. QUANTITY AND UNIT OPTIONS
+   ------------------------------------------------------------ */
 
-const grandTotalElement = $("grandTotal");
-const totalItemsElement = $("totalItems");
-const purchasedItemsElement = $("purchasedItems");
+const unitOptions = [
+    "kg",
+    "g",
+    "L",
+    "ml",
+    "Pieces",
+    "Packets",
+    "Dozen",
+    "Bottles"
+];
 
-const customItemInput = $("customItem");
-const addCustomItemButton = $("addCustomItem");
-const clearListButton = $("clearList");
+const quantityPresets = {
+    kg: [1, 2, 3, 5, 10, 25],
+    g: [50, 100, 200, 250, 500, 750, 1000],
+    L: [1, 2, 3, 5, 10, 20],
+    ml: [50, 100, 200, 250, 500, 750, 1000],
+    Pieces: [1, 2, 3, 5, 6, 12],
+    Packets: [1, 2, 3, 5, 10, 20],
+    Dozen: [1, 2, 3, 5],
+    Bottles: [1, 2, 3, 5, 6, 12]
+};
 
-function t() {
-    return translations[selectedLanguage] || translations.en;
-}
 
-function escapeHTML(value) {
-    return String(value).replace(/[&<>"']/g, c => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#039;"
-    })[c]);
-}
+/* ------------------------------------------------------------
+   5. APPLICATION STATE
+   ------------------------------------------------------------ */
 
-function formatMoney(value) {
-    return new Intl.NumberFormat("en-IN", {
-        style: "currency",
-        currency: "INR",
-        maximumFractionDigits: 2
-    }).format(Number(value) || 0);
+let selectedLanguage = "en";
+let selectedLetter = "A";
+let groceryList = [];
+
+let editingItemId = null;
+
+const STORAGE_KEY = "bidyutGroceryList";
+
+
+/* ------------------------------------------------------------
+   6. HTML ELEMENT REFERENCES
+   ------------------------------------------------------------ */
+
+const languageSelect = document.getElementById("language");
+const alphabetContainer = document.getElementById("alphabet");
+const groceryItemsContainer = document.getElementById("groceryItems");
+const groceryListContainer = document.getElementById("groceryList");
+
+const customItemInput = document.getElementById("customItem");
+const addCustomItemButton = document.getElementById("addCustomItem");
+
+const grandTotalElement = document.getElementById("grandTotal");
+const totalItemsElement = document.getElementById("totalItems");
+const purchasedItemsElement = document.getElementById("purchasedItems");
+
+const clearListButton = document.getElementById("clearList");
+
+const printButton = document.getElementById("printList");
+const shareButton = document.getElementById("shareList");
+const whatsappButton = document.getElementById("whatsappList");
+
+
+/* ------------------------------------------------------------
+   7. HELPER FUNCTIONS
+   ------------------------------------------------------------ */
+
+function t(key) {
+    return translations[selectedLanguage]?.[key]
+        || translations.en[key]
+        || key;
 }
 
 function getItemName(item) {
@@ -281,46 +384,129 @@ function getItemName(item) {
     return item.name || "";
 }
 
+function formatCurrency(amount) {
+    return new Intl.NumberFormat(
+        selectedLanguage === "en" ? "en-IN" :
+        selectedLanguage === "as" ? "en-IN" : "en-IN",
+        {
+            style: "currency",
+            currency: "INR",
+            maximumFractionDigits: 2
+        }
+    ).format(Number(amount) || 0);
+}
 
-/* ===================== 4. STORAGE ===================== */
+function generateId() {
+    return "item_" + Date.now() + "_" +
+        Math.random().toString(36).slice(2, 8);
+}
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[character]);
+}
+
+
+/* ------------------------------------------------------------
+   8. LOCAL STORAGE
+   ------------------------------------------------------------ */
 
 function saveData() {
-    localStorage.setItem("bidyutGroceryList", JSON.stringify(groceryList));
+    try {
+        localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify(groceryList)
+        );
+    } catch (error) {
+        console.error("Could not save grocery list:", error);
+    }
 }
 
 function loadData() {
     try {
-        const saved = localStorage.getItem("bidyutGroceryList");
-        groceryList = saved ? JSON.parse(saved) : [];
+        const savedData = localStorage.getItem(STORAGE_KEY);
 
-        if (!Array.isArray(groceryList)) groceryList = [];
+        if (savedData) {
+            const parsedData = JSON.parse(savedData);
+
+            groceryList = Array.isArray(parsedData)
+                ? parsedData
+                : [];
+        }
     } catch (error) {
+        console.error("Could not load grocery list:", error);
         groceryList = [];
     }
 }
 
 
-/* ===================== 5. ALPHABET ===================== */
+/* ------------------------------------------------------------
+   9. UPDATE PAGE LANGUAGE
+   ------------------------------------------------------------ */
+
+function updatePageLanguage() {
+    const elements = {
+        appTitle: "appTitle",
+        appSubtitle: "appSubtitle",
+        selectLetter: "selectLetter",
+        selectItems: "selectItems",
+        customLabel: "customLabel",
+        myListTitle: "myListTitle",
+        clearList: "clear",
+        printList: "print",
+        shareList: "share",
+        whatsappList: "whatsapp"
+    };
+
+    Object.entries(elements).forEach(([id, key]) => {
+        const element = document.getElementById(id);
+
+        if (element) {
+            element.textContent = t(key);
+        }
+    });
+
+    if (customItemInput) {
+        customItemInput.placeholder = t("customPlaceholder");
+    }
+
+    if (addCustomItemButton) {
+        addCustomItemButton.textContent = t("addCustom");
+    }
+
+    renderAlphabet();
+    renderGroceryItems();
+    renderGroceryList();
+}
+
+
+/* ------------------------------------------------------------
+   10. RENDER LANGUAGE-SPECIFIC ALPHABET
+   ------------------------------------------------------------ */
 
 function renderAlphabet() {
-    function renderAlphabet() {
     if (!alphabetContainer) return;
 
-    alphabetContainer.innerHTML = "";
+    const letters = alphabetDatabase[selectedLanguage];
 
-    const letters = alphabetDatabase[selectedLanguage] ||
-        alphabetDatabase.en;
+    alphabetContainer.innerHTML = "";
 
     letters.forEach(letter => {
         const button = document.createElement("button");
 
         button.type = "button";
-        button.textContent = letter;
         button.className = "letter-button";
 
         if (letter === selectedLetter) {
             button.classList.add("active");
         }
+
+        button.textContent = letter;
 
         button.addEventListener("click", () => {
             selectedLetter = letter;
@@ -331,34 +517,25 @@ function renderAlphabet() {
         alphabetContainer.appendChild(button);
     });
 }
-            renderAlphabet();
-            renderGroceryItems();
-        });
-
-        alphabetContainer.appendChild(button);
-    });
-}
 
 
-/* ===================== 6. GROCERY ITEMS ===================== */
+/* ------------------------------------------------------------
+   11. RENDER GROCERY ITEMS
+   ------------------------------------------------------------ */
 
 function renderGroceryItems() {
-    function renderGroceryItems() {
     if (!groceryItemsContainer) return;
 
     groceryItemsContainer.innerHTML = "";
 
     const items = groceryDatabase.filter(item => {
-        const name = item.names[selectedLanguage] || item.names.en;
-
+        const name = getItemName(item);
         return name.startsWith(selectedLetter);
     });
 
-    if (!items.length) {
+    if (items.length === 0) {
         groceryItemsContainer.innerHTML =
-            `<p style="text-align:center;color:#777;padding:15px;">
-                No items found under ${escapeHTML(selectedLetter)}.
-            </p>`;
+            `<p class="no-items">${escapeHTML(t("noItems"))}</p>`;
         return;
     }
 
@@ -378,287 +555,256 @@ function renderGroceryItems() {
 }
 
 
-/* ===================== 7. QUANTITY PRESETS ===================== */
+/* ------------------------------------------------------------
+   12. CREATE ITEM FORM
+   ------------------------------------------------------------ */
 
-function getQuantityPresets(unitIndex) {
-    switch (Number(unitIndex)) {
-        case 0: return ["1", "2", "3", "5", "10", "25"];
-        case 1: return ["50", "100", "200", "250", "500", "750", "1000"];
-        case 2: return ["1", "2", "3", "5", "10", "20"];
-        case 3: return ["50", "100", "200", "250", "500", "750", "1000"];
-        default: return ["1", "2", "3", "5", "6", "12"];
-    }
-}
-
-
-/* ===================== 8. UNIT CHOICE BUTTONS ===================== */
-
-function getUnitGroup(unitIndex) {
-    if ([0, 1].includes(Number(unitIndex))) return "weight";
-    if ([2, 3].includes(Number(unitIndex))) return "volume";
-    return "count";
-}
-
-
-/* ===================== 9. ADD / EDIT FORM ===================== */
-
-function openItemForm(item, existingItem = null) {
-    const language = t();
+function openItemForm(databaseItem = null, existingItem = null) {
+    editingItemId = existingItem ? existingItem.id : null;
 
     const itemName = existingItem
         ? getItemName(existingItem)
-        : getItemName(item);
+        : databaseItem
+            ? getItemName(databaseItem)
+            : "";
 
-    const selectedUnit = existingItem ? Number(existingItem.unitIndex) : 0;
-    const selectedQuantity = existingItem ? existingItem.quantity : 1;
+    const currentUnit = existingItem?.unit || "kg";
 
     const modal = document.createElement("div");
+
     modal.id = "groceryItemModal";
+    modal.className = "grocery-modal";
 
-    modal.style.cssText = `
-        position:fixed;inset:0;background:rgba(0,0,0,.65);
-        display:flex;align-items:center;justify-content:center;
-        padding:15px;z-index:99999;overflow-y:auto;
-    `;
+    modal.innerHTML = `
+        <div class="grocery-modal-content">
 
-    const form = document.createElement("div");
+            <h2>${escapeHTML(itemName)}</h2>
 
-    form.style.cssText = `
-        background:white;color:#222;width:100%;max-width:440px;
-        max-height:90vh;overflow-y:auto;padding:22px;
-        border-radius:14px;box-shadow:0 5px 25px rgba(0,0,0,.25);
-    `;
+            <label>${escapeHTML(t("quantity"))}</label>
 
-    const inputStyle = `
-        width:100%;padding:11px;margin:7px 0 14px;
-        border:1px solid #ccc;border-radius:7px;
-        box-sizing:border-box;font-size:16px;
-    `;
+            <input
+                type="number"
+                id="itemQuantity"
+                min="0.01"
+                step="any"
+                value="${existingItem?.quantity || (currentUnit === "g" || currentUnit === "ml" ? 500 : 1)}"
+            >
 
-    form.innerHTML = `
-        <h2>${existingItem ? language.edit : language.add}</h2>
-        <h3 style="color:#176b45">${escapeHTML(itemName)}</h3>
+            <label>${escapeHTML(t("unit"))}</label>
 
-        <label>${language.quantity}</label>
-        <div id="quantityPresets" class="quantity-presets"></div>
+            <div class="unit-choice-container" id="unitChoices">
+                ${unitOptions.map(unit => `
+                    <button
+                        type="button"
+                        class="unit-choice ${unit === currentUnit ? "active" : ""}"
+                        data-unit="${unit}"
+                    >
+                        ${escapeHTML(unit)}
+                    </button>
+                `).join("")}
+            </div>
 
-        <input id="itemQuantity" type="number" min="0.01"
-            step="any" value="${selectedQuantity}" style="${inputStyle}">
+            <label>${escapeHTML(t("selectQuantity"))}</label>
 
-        <label>${language.unit}</label>
+            <div class="quantity-presets" id="quantityPresets"></div>
 
-        <div id="unitChoiceButtons" class="unit-choice-container">
-            ${language.unitNames.map((name, index) => `
-                <button type="button"
-                    class="unit-choice"
-                    data-unit="${index}">
-                    ${escapeHTML(language.units[index])}
+            <label>${escapeHTML(t("previousPrice"))}</label>
+
+            <input
+                type="number"
+                id="previousPrice"
+                min="0"
+                step="0.01"
+                placeholder="0.00"
+                value="${existingItem?.previousPrice ?? ""}"
+            >
+
+            <label>${escapeHTML(t("currentPrice"))}</label>
+
+            <input
+                type="number"
+                id="currentPrice"
+                min="0"
+                step="0.01"
+                placeholder="0.00"
+                value="${existingItem?.currentPrice ?? ""}"
+            >
+
+            <div class="modal-actions">
+
+                <button type="button" id="saveGroceryItem">
+                    ${escapeHTML(editingItemId ? t("update") : t("save"))}
                 </button>
-            `).join("")}
-        </div>
 
-        <p style="font-size:13px;color:#666">${language.priceHelp}</p>
+                <button type="button" id="cancelGroceryItem">
+                    ${escapeHTML(t("cancel"))}
+                </button>
 
-        <label>${language.previousPrice} (₹)</label>
-        <input id="itemPreviousPrice" type="number" min="0"
-            step="0.01" placeholder="e.g. 90"
-            value="${existingItem ? existingItem.previousPrice : ""}"
-            style="${inputStyle}">
+            </div>
 
-        <label>${language.currentPrice} (₹)</label>
-        <input id="itemCurrentPrice" type="number" min="0"
-            step="0.01" placeholder="e.g. 100"
-            value="${existingItem ? existingItem.currentPrice : ""}"
-            style="${inputStyle}">
-
-        <div style="display:flex;gap:10px">
-            <button type="button" id="saveGroceryItem"
-                style="flex:1;background:#176b45;color:white;border:0;padding:13px;border-radius:8px;font-weight:bold;cursor:pointer">
-                ${language.save}
-            </button>
-
-            <button type="button" id="cancelGroceryItem"
-                style="flex:1;background:#e5e5e5;color:#333;border:0;padding:13px;border-radius:8px;cursor:pointer">
-                ${language.cancel}
-            </button>
         </div>
     `;
 
-    modal.appendChild(form);
     document.body.appendChild(modal);
 
-    const quantityInput = form.querySelector("#itemQuantity");
-    const previousPriceInput = form.querySelector("#itemPreviousPrice");
-    const currentPriceInput = form.querySelector("#itemCurrentPrice");
-    const presetContainer = form.querySelector("#quantityPresets");
-    const unitButtons = form.querySelectorAll(".unit-choice");
+    const quantityInput = modal.querySelector("#itemQuantity");
+    const unitButtons = modal.querySelectorAll(".unit-choice");
+    const presetsContainer = modal.querySelector("#quantityPresets");
 
-    let activeUnit = selectedUnit;
+    let selectedUnit = currentUnit;
 
-    function updateUnitButtons() {
-        unitButtons.forEach(button => {
-            button.classList.toggle(
-                "active",
-                Number(button.dataset.unit) === activeUnit
-            );
-        });
-    }
+    function renderQuantityPresets() {
+        presetsContainer.innerHTML = "";
 
-    function updateQuantityPresets() {
-        const values = getQuantityPresets(activeUnit);
+        const presets = quantityPresets[selectedUnit] || [1, 2, 3, 5];
 
-        presetContainer.innerHTML = "";
-
-        values.forEach(value => {
+        presets.forEach(quantity => {
             const button = document.createElement("button");
 
             button.type = "button";
             button.className = "quantity-option";
-            button.textContent = value;
+            button.textContent = quantity;
 
-            button.classList.toggle(
-                "active",
-                Number(quantityInput.value) === Number(value)
-            );
+            if (Number(quantityInput.value) === quantity) {
+                button.classList.add("active");
+            }
 
             button.addEventListener("click", () => {
-                quantityInput.value = value;
+                quantityInput.value = quantity;
 
-                presetContainer.querySelectorAll("button").forEach(p => {
-                    p.classList.remove("active");
+                presetsContainer.querySelectorAll("button").forEach(btn => {
+                    btn.classList.remove("active");
                 });
 
                 button.classList.add("active");
             });
 
-            presetContainer.appendChild(button);
+            presetsContainer.appendChild(button);
+        });
+    }
+
+    function updateUnitButtons() {
+        unitButtons.forEach(button => {
+            button.classList.toggle(
+                "active",
+                button.dataset.unit === selectedUnit
+            );
         });
     }
 
     unitButtons.forEach(button => {
         button.addEventListener("click", () => {
-            const newUnit = Number(button.dataset.unit);
+            const newUnit = button.dataset.unit;
 
-            if (newUnit === activeUnit) return;
+            if (newUnit === selectedUnit) return;
 
-            activeUnit = newUnit;
+            selectedUnit = newUnit;
 
-            // Weight and volume presets start at 1 kg/L or 500 g/ml.
-            if ([1, 3].includes(activeUnit)) {
-                quantityInput.value = 500;
-            } else {
-                quantityInput.value = 1;
-            }
+            quantityInput.value =
+                newUnit === "g" || newUnit === "ml" ? 500 : 1;
 
             updateUnitButtons();
-            updateQuantityPresets();
+            renderQuantityPresets();
         });
     });
 
-    quantityInput.addEventListener("input", updateQuantityPresets);
+    quantityInput.addEventListener("input", () => {
+        presetsContainer.querySelectorAll("button").forEach(button => {
+            button.classList.toggle(
+                "active",
+                Number(button.textContent) === Number(quantityInput.value)
+            );
+        });
+    });
 
-    updateUnitButtons();
-    updateQuantityPresets();
+    renderQuantityPresets();
 
-    form.querySelector("#cancelGroceryItem").addEventListener("click", () => {
+    modal.querySelector("#cancelGroceryItem").addEventListener("click", () => {
         modal.remove();
+        editingItemId = null;
     });
 
-    modal.addEventListener("click", event => {
-        if (event.target === modal) modal.remove();
-    });
-
-    form.querySelector("#saveGroceryItem").addEventListener("click", () => {
+    modal.querySelector("#saveGroceryItem").addEventListener("click", () => {
         const quantity = Number(quantityInput.value);
-        const previousPrice = previousPriceInput.value.trim() === ""
-            ? 0 : Number(previousPriceInput.value);
-        const currentPrice = Number(currentPriceInput.value);
+        const previousPrice = Number(
+            modal.querySelector("#previousPrice").value
+        ) || 0;
 
-        if (!Number.isFinite(quantity) || quantity <= 0) {
-            alert(language.enterQuantity);
+        const currentPrice = Number(
+            modal.querySelector("#currentPrice").value
+        ) || 0;
+
+        if (!quantity || quantity <= 0) {
+            alert(t("enterName"));
+            quantityInput.focus();
             return;
         }
 
-        if (
-            currentPriceInput.value.trim() === "" ||
-            !Number.isFinite(currentPrice) ||
-            currentPrice < 0
-        ) {
-            alert(language.enterPrice);
-            return;
-        }
-
-        if (!Number.isFinite(previousPrice) || previousPrice < 0) {
-            alert(language.enterPrice);
-            return;
-        }
-
-        const savedItem = {
-            id: existingItem
-                ? existingItem.id
-                : (item.id || "custom-" + Date.now()),
-
-            name: itemName,
-            names: item.names || null,
-            quantity,
-            unitIndex: activeUnit,
-            unit: language.units[activeUnit],
-            previousPrice,
-            currentPrice,
-            purchased: existingItem ? existingItem.purchased : false
-        };
+        let savedItem;
 
         if (existingItem) {
-            const index = groceryList.findIndex(x => x.id === existingItem.id);
-            if (index !== -1) groceryList[index] = savedItem;
+            savedItem = {
+                ...existingItem,
+                quantity,
+                unit: selectedUnit,
+                previousPrice,
+                currentPrice
+            };
+
+            const index = groceryList.findIndex(
+                item => item.id === existingItem.id
+            );
+
+            if (index !== -1) {
+                groceryList[index] = savedItem;
+            }
         } else {
+            savedItem = {
+                id: generateId(),
+                databaseId: databaseItem?.id || null,
+                names: databaseItem?.names || null,
+                name: databaseItem ? null : itemName,
+                quantity,
+                unit: selectedUnit,
+                previousPrice,
+                currentPrice,
+                purchased: false
+            };
+
             groceryList.push(savedItem);
         }
 
         saveData();
         renderGroceryList();
+
         modal.remove();
+        editingItemId = null;
     });
 }
 
 
-/* ===================== 10. PRICE CALCULATION ===================== */
-
-function getMultiplier(unitIndex) {
-    if ([1, 3].includes(Number(unitIndex))) return 0.001;
-    return 1;
-}
-
-function calculateItemTotal(item) {
-    return Number(item.quantity) *
-        getMultiplier(item.unitIndex) *
-        Number(item.currentPrice);
-}
-
-function calculatePreviousTotal(item) {
-    return Number(item.quantity) *
-        getMultiplier(item.unitIndex) *
-        Number(item.previousPrice);
-}
-
-
-/* ===================== 11. CUSTOM ITEM ===================== */
+/* ------------------------------------------------------------
+   13. CUSTOM ITEM
+   ------------------------------------------------------------ */
 
 function addCustomItem() {
+    if (!customItemInput) return;
+
     const name = customItemInput.value.trim();
 
     if (!name) {
-        alert(t().enterName);
+        alert(t("enterName"));
+        customItemInput.focus();
         return;
     }
 
-    customItemInput.value = "";
-
-    openItemForm({
-        id: "custom-" + Date.now(),
+    openItemForm(null, {
         name,
-        names: null
+        names: null,
+        unit: "kg"
     });
+
+    customItemInput.value = "";
 }
 
 if (addCustomItemButton) {
@@ -667,122 +813,225 @@ if (addCustomItemButton) {
 
 if (customItemInput) {
     customItemInput.addEventListener("keydown", event => {
-        if (event.key === "Enter") addCustomItem();
+        if (event.key === "Enter") {
+            addCustomItem();
+        }
     });
 }
 
 
-/* ===================== 12. GROCERY LIST ===================== */
+/* ------------------------------------------------------------
+   14. PRICE CALCULATION
+   ------------------------------------------------------------ */
+
+function getPriceMultiplier(unit) {
+    if (unit === "g" || unit === "ml") {
+        return 0.001;
+    }
+
+    return 1;
+}
+
+function calculateItemTotal(item) {
+    const quantity = Number(item.quantity) || 0;
+    const price = Number(item.currentPrice) || 0;
+
+    return quantity * price * getPriceMultiplier(item.unit);
+}
+
+function calculatePreviousTotal(item) {
+    const quantity = Number(item.quantity) || 0;
+    const price = Number(item.previousPrice) || 0;
+
+    return quantity * price * getPriceMultiplier(item.unit);
+}
+
+
+/* ------------------------------------------------------------
+   15. RENDER GROCERY LIST
+   ------------------------------------------------------------ */
 
 function renderGroceryList() {
     if (!groceryListContainer) return;
 
     groceryListContainer.innerHTML = "";
 
-    let total = 0;
-    let previousTotal = 0;
-    let purchased = 0;
-
-    if (!groceryList.length) {
+    if (groceryList.length === 0) {
         groceryListContainer.innerHTML =
-            `<p style="text-align:center;padding:20px;color:#777">${t().empty}</p>`;
+            `<p class="empty-list">${escapeHTML(t("emptyList"))}</p>`;
     }
 
-    groceryList.forEach((item, index) => {
-        const itemTotal = calculateItemTotal(item);
-        total += itemTotal;
-        previousTotal += calculatePreviousTotal(item);
+    groceryList.forEach(item => {
+        const name = getItemName(item);
 
-        if (item.purchased) purchased++;
+        const total = calculateItemTotal(item);
+        const previousTotal = calculatePreviousTotal(item);
+
+        const difference = total - previousTotal;
+
+        let priceStatus = t("same");
+
+        if (difference > 0) {
+            priceStatus = `${t("increase")}: ${formatCurrency(difference)}`;
+        } else if (difference < 0) {
+            priceStatus = `${t("decrease")}: ${formatCurrency(Math.abs(difference))}`;
+        }
 
         const row = document.createElement("div");
-        row.className = "grocery-row";
 
-        row.style.cssText = `
-            display:flex;flex-wrap:wrap;align-items:center;
-            justify-content:space-between;gap:10px;
-            padding:13px 8px;border-bottom:1px solid #e5e5e5;
-        `;
+        row.className = "grocery-list-item";
 
         row.innerHTML = `
-            <div style="display:flex;align-items:center;gap:10px;flex:1;min-width:170px">
-                <input type="checkbox" class="purchase-checkbox"
-                    data-index="${index}" ${item.purchased ? "checked" : ""}
-                    style="width:18px;height:18px">
+            <div class="grocery-item-main">
 
-                <div>
-                    <strong style="${item.purchased ? "text-decoration:line-through;color:#888" : ""}">
-                        ${escapeHTML(item.names ? getItemName(item) : item.name)}
-                    </strong>
-                    <div style="font-size:13px;color:#777;margin-top:4px">
-                        ${item.quantity} ${escapeHTML(t().units[item.unitIndex] || item.unit)}
-                    </div>
+                <label class="grocery-item-check">
+                    <input
+                        type="checkbox"
+                        class="purchase-checkbox"
+                        data-id="${escapeHTML(item.id)}"
+                        ${item.purchased ? "checked" : ""}
+                    >
+
+                    <span class="${item.purchased ? "purchased-text" : ""}">
+                        ${escapeHTML(name)}
+                    </span>
+                </label>
+
+                <div class="grocery-item-details">
+                    ${escapeHTML(String(item.quantity))} ${escapeHTML(item.unit)}
+                    <span>×</span>
+                    ${formatCurrency(item.currentPrice)}
                 </div>
+
+                <div class="grocery-item-total">
+                    ${formatCurrency(total)}
+                </div>
+
+                <div class="price-difference">
+                    ${escapeHTML(priceStatus)}
+                </div>
+
             </div>
 
-            <div style="min-width:105px">
-                <strong>${formatMoney(itemTotal)}</strong>
-                <div style="font-size:12px;color:#777">
-                    ${t().current}: ${formatMoney(item.currentPrice)}
-                </div>
-            </div>
+            <div class="grocery-item-actions">
 
-            <div style="display:flex;gap:6px">
-                <button type="button" class="edit-item-button"
-                    data-index="${index}">✏️</button>
-                <button type="button" class="delete-item-button"
-                    data-index="${index}">🗑️</button>
+                <button
+                    type="button"
+                    class="edit-item"
+                    data-id="${escapeHTML(item.id)}"
+                >
+                    ✏️ ${escapeHTML(t("edit"))}
+                </button>
+
+                <button
+                    type="button"
+                    class="delete-item"
+                    data-id="${escapeHTML(item.id)}"
+                >
+                    🗑️ ${escapeHTML(t("delete"))}
+                </button>
+
             </div>
         `;
 
         groceryListContainer.appendChild(row);
     });
 
-    if (grandTotalElement) grandTotalElement.textContent = formatMoney(total);
-    if (totalItemsElement) totalItemsElement.textContent = groceryList.length;
-    if (purchasedItemsElement) purchasedItemsElement.textContent = purchased;
-
-    const differenceElement = $("priceDifference");
-
-    if (differenceElement) {
-        const difference = total - previousTotal;
-        differenceElement.textContent =
-            (difference > 0 ? "+" : "") + formatMoney(difference);
-    }
-
-    groceryListContainer.querySelectorAll(".purchase-checkbox").forEach(box => {
-        box.addEventListener("change", () => {
-            const index = Number(box.dataset.index);
-            groceryList[index].purchased = box.checked;
-            saveData();
-            renderGroceryList();
-        });
-    });
-
-    groceryListContainer.querySelectorAll(".edit-item-button").forEach(button => {
-        button.addEventListener("click", () => {
-            const item = groceryList[Number(button.dataset.index)];
-            openItemForm(item, item);
-        });
-    });
-
-    groceryListContainer.querySelectorAll(".delete-item-button").forEach(button => {
-        button.addEventListener("click", () => {
-            groceryList.splice(Number(button.dataset.index), 1);
-            saveData();
-            renderGroceryList();
-        });
-    });
+    updateTotals();
+    attachListEvents();
 }
 
 
-/* ===================== 13. CLEAR LIST ===================== */
+/* ------------------------------------------------------------
+   16. CHECKBOX, EDIT AND DELETE EVENTS
+   ------------------------------------------------------------ */
+
+function attachListEvents() {
+    groceryListContainer
+        .querySelectorAll(".purchase-checkbox")
+        .forEach(checkbox => {
+
+            checkbox.addEventListener("change", () => {
+                const item = groceryList.find(
+                    entry => entry.id === checkbox.dataset.id
+                );
+
+                if (item) {
+                    item.purchased = checkbox.checked;
+                    saveData();
+                    renderGroceryList();
+                }
+            });
+        });
+
+    groceryListContainer
+        .querySelectorAll(".edit-item")
+        .forEach(button => {
+
+            button.addEventListener("click", () => {
+                const item = groceryList.find(
+                    entry => entry.id === button.dataset.id
+                );
+
+                if (item) {
+                    openItemForm(null, item);
+                }
+            });
+        });
+
+    groceryListContainer
+        .querySelectorAll(".delete-item")
+        .forEach(button => {
+
+            button.addEventListener("click", () => {
+                groceryList = groceryList.filter(
+                    item => item.id !== button.dataset.id
+                );
+
+                saveData();
+                renderGroceryList();
+            });
+        });
+}
+
+
+/* ------------------------------------------------------------
+   17. UPDATE TOTALS
+   ------------------------------------------------------------ */
+
+function updateTotals() {
+    const total = groceryList.reduce(
+        (sum, item) => sum + calculateItemTotal(item),
+        0
+    );
+
+    const purchasedCount = groceryList.filter(
+        item => item.purchased
+    ).length;
+
+    if (grandTotalElement) {
+        grandTotalElement.textContent = formatCurrency(total);
+    }
+
+    if (totalItemsElement) {
+        totalItemsElement.textContent = groceryList.length;
+    }
+
+    if (purchasedItemsElement) {
+        purchasedItemsElement.textContent = purchasedCount;
+    }
+}
+
+
+/* ------------------------------------------------------------
+   18. CLEAR LIST
+   ------------------------------------------------------------ */
 
 if (clearListButton) {
     clearListButton.addEventListener("click", () => {
-        if (!groceryList.length) return;
+        if (groceryList.length === 0) return;
 
-        if (confirm(t().confirmClear)) {
+        if (confirm(t("confirmClear"))) {
             groceryList = [];
             saveData();
             renderGroceryList();
@@ -791,132 +1040,156 @@ if (clearListButton) {
 }
 
 
-/* ===================== 14. LANGUAGE ===================== */
+/* ------------------------------------------------------------
+   19. GENERATE SHARE TEXT
+   ------------------------------------------------------------ */
 
-function updatePageLanguage() {
-    const language = t();
+function generateShareText() {
+    const lines = [];
 
-    if ($("appTitle")) $("appTitle").textContent = language.title;
-    if ($("appSubtitle")) $("appSubtitle").textContent = language.subtitle;
-    if ($("selectLetter")) $("selectLetter").textContent = language.selectLetter;
-    if ($("selectItems")) $("selectItems").textContent = language.selectItems;
-    if ($("customLabel")) $("customLabel").textContent = language.customItem;
-    if ($("myListTitle")) $("myListTitle").textContent = language.myList;
-
-    if (customItemInput) {
-        customItemInput.placeholder = language.customPlaceholder;
-    }
-
-    if (clearListButton) clearListButton.textContent = language.clear;
-
-    if ($("printList")) $("printList").textContent = "🖨️ " + language.print;
-    if ($("shareList")) $("shareList").textContent = "📤 " + language.share;
-    if ($("whatsappList")) $("whatsappList").textContent = "💬 " + language.whatsapp;
-
-    renderAlphabet();
-    renderGroceryItems();
-    renderGroceryList();
-}
-
-if (languageSelect) {
-    languageSelect.addEventListener("change", () => {
-        selectedLanguage = translations[languageSelect.value]
-    ? languageSelect.value : "en";
-
-selectedLetter = alphabetDatabase[selectedLanguage][0];
-
-updatePageLanguage();
-    });
-}
-
-
-/* ===================== 15. SHARE MESSAGE ===================== */
-
-function createGroceryMessage() {
-    const language = t();
-
-    let message = `🛒 ${language.myList}\nBIDYUTSCREATIONS\n\n`;
-
-    if (!groceryList.length) return message + language.empty;
+    lines.push(t("myListTitle"));
+    lines.push("------------------------");
 
     groceryList.forEach((item, index) => {
-        message += `${index + 1}. ${item.names ? getItemName(item) : item.name}\n`;
-        message += `   ${language.quantity}: ${item.quantity} ${language.units[item.unitIndex]}\n`;
-        message += `   ${language.currentPrice}: ${formatMoney(item.currentPrice)}\n`;
-        message += `   ${language.amount}: ${formatMoney(calculateItemTotal(item))}\n`;
-        message += `   ${item.purchased ? "✓ " + language.purchased : "○ " + language.pending}\n\n`;
+        const name = getItemName(item);
+
+        lines.push(
+            `${index + 1}. ${item.purchased ? "✓ " : ""}${name}`
+        );
+
+        lines.push(
+            `   ${item.quantity} ${item.unit} | ${formatCurrency(calculateItemTotal(item))}`
+        );
     });
 
-    const total = groceryList.reduce((sum, item) =>
-        sum + calculateItemTotal(item), 0
+    const total = groceryList.reduce(
+        (sum, item) => sum + calculateItemTotal(item),
+        0
     );
 
-    message += `----------------------\n${language.total}: ${formatMoney(total)}\n`;
-    message += "\nCreate • Inspire • Grow";
+    lines.push("------------------------");
+    lines.push(`${t("total")}: ${formatCurrency(total)}`);
+    lines.push("");
+    lines.push("BIDYUTSCREATIONS");
 
-    return message;
+    return lines.join("\n");
 }
 
 
-/* ===================== 16. PRINT ===================== */
+/* ------------------------------------------------------------
+   20. MOBILE SHARE
+   ------------------------------------------------------------ */
 
-if ($("printList")) {
-    $("printList").addEventListener("click", () => window.print());
-}
+if (shareButton) {
+    shareButton.addEventListener("click", async () => {
+        if (groceryList.length === 0) {
+            alert(t("emptyList"));
+            return;
+        }
 
-
-/* ===================== 17. SHARE ===================== */
-
-if ($("shareList")) {
-    $("shareList").addEventListener("click", async () => {
-        const message = createGroceryMessage();
+        const shareText = generateShareText();
 
         if (navigator.share) {
             try {
                 await navigator.share({
-                    title: t().myList,
-                    text: message
+                    title: t("myListTitle"),
+                    text: shareText
                 });
             } catch (error) {
                 if (error.name !== "AbortError") {
-                    alert("Sharing could not be completed.");
+                    console.error("Share failed:", error);
                 }
             }
         } else {
             try {
-                await navigator.clipboard.writeText(message);
-                alert("Grocery list copied. Paste it wherever you want.");
+                await navigator.clipboard.writeText(shareText);
+                alert("Grocery list copied. You can paste it anywhere.");
             } catch (error) {
-                window.prompt("Copy your grocery list:", message);
+                window.prompt("Copy your grocery list:", shareText);
             }
         }
     });
 }
 
 
-/* ===================== 18. WHATSAPP ===================== */
+/* ------------------------------------------------------------
+   21. WHATSAPP SHARE
+   ------------------------------------------------------------ */
 
-if ($("whatsappList")) {
-    $("whatsappList").addEventListener("click", () => {
-        const message = encodeURIComponent(createGroceryMessage());
-        window.open("https://wa.me/?text=" + message, "_blank");
+if (whatsappButton) {
+    whatsappButton.addEventListener("click", () => {
+        if (groceryList.length === 0) {
+            alert(t("emptyList"));
+            return;
+        }
+
+        const text = encodeURIComponent(generateShareText());
+
+        const whatsappURL =
+            "https://wa.me/?text=" + text;
+
+        window.open(whatsappURL, "_blank", "noopener,noreferrer");
     });
 }
 
 
-/* ===================== 19. INITIALIZE ===================== */
+/* ------------------------------------------------------------
+   22. PRINT / SAVE AS PDF
+   ------------------------------------------------------------ */
+
+if (printButton) {
+    printButton.addEventListener("click", () => {
+        if (groceryList.length === 0) {
+            alert(t("emptyList"));
+            return;
+        }
+
+        window.print();
+    });
+}
+
+
+/* ------------------------------------------------------------
+   23. LANGUAGE SELECTOR
+   ------------------------------------------------------------ */
+
+if (languageSelect) {
+    languageSelect.addEventListener("change", () => {
+        selectedLanguage = translations[languageSelect.value]
+            ? languageSelect.value
+            : "en";
+
+        // Reset to the first letter of the selected language.
+        selectedLetter = alphabetDatabase[selectedLanguage][0];
+
+        updatePageLanguage();
+    });
+}
+
+
+/* ------------------------------------------------------------
+   24. INITIALIZE APPLICATION
+   ------------------------------------------------------------ */
 
 function initializeApp() {
     loadData();
 
-    if (languageSelect && translations[languageSelect.value]) {
-        selectedLanguage = languageSelect.value;
+    if (languageSelect) {
+        selectedLanguage = translations[languageSelect.value]
+            ? languageSelect.value
+            : "en";
     }
 
-    renderAlphabet();
-    renderGroceryItems();
-    renderGroceryList();
+    selectedLetter = alphabetDatabase[selectedLanguage][0];
+
     updatePageLanguage();
+    renderGroceryList();
 }
 
 initializeApp();
+
+
+/* ============================================================
+   END OF SMART GROCERY LIST & PRICE TRACKER
+   BIDYUTSCREATIONS
+   ============================================================ */
