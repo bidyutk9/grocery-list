@@ -364,3 +364,86 @@ footer {
         grid-template-columns: 1fr;
     }
 }
+
+/* PRINT AND SHARE BUTTONS */
+
+.sharing-actions {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.share-button {
+    padding: 13px 10px;
+    border: none;
+    border-radius: 9px;
+    background: #176b45;
+    color: white;
+    font-weight: bold;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.share-button:hover {
+    opacity: 0.85;
+}
+
+.print-button {
+    background: #455a64;
+}
+
+.whatsapp-button {
+    background: #168c50;
+}
+
+@media(max-width: 600px) {
+    .sharing-actions {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* PRINT LAYOUT */
+
+@media print {
+
+    body {
+        background: white;
+        color: black;
+    }
+
+    .header {
+        background: white !important;
+        color: black !important;
+        padding: 15px;
+    }
+
+    .container {
+        max-width: 100%;
+        margin: 0;
+    }
+
+    .language-section,
+    .alphabet,
+    #groceryItems,
+    .custom-item,
+    .sharing-actions,
+    #clearList,
+    footer {
+        display: none !important;
+    }
+
+    .card {
+        box-shadow: none;
+        border: none;
+        page-break-inside: avoid;
+    }
+
+    .grocery-row {
+        border-bottom: 1px solid #ddd;
+    }
+
+    .total-section {
+        border-top: 2px solid black;
+    }
+}
