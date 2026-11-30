@@ -8,7 +8,7 @@
 
     <title>Smart Grocery List | BIDYUTSCREATIONS</title>
 
-    <meta name="description" content="A multilingual smart grocery list and personal grocery database.">
+    <meta name="description" content="A multilingual smart grocery list and price tracker.">
 
     <link rel="stylesheet" href="style.css">
 </head>
@@ -34,7 +34,6 @@
         </select>
     </section>
 
-
     <!-- GROCERY DATABASE -->
     <section class="card">
 
@@ -44,13 +43,18 @@
 
         <div id="groceryItems" class="grocery-grid"></div>
 
+        <!-- CUSTOM ITEM WITH VOICE INPUT -->
         <div class="custom-item">
 
             <input
                 type="text"
                 id="customItem"
-                placeholder="Enter a one-time grocery item"
+                placeholder="Enter a grocery item"
             >
+
+            <button type="button" id="voiceInput" class="voice-button">
+                🎤 Voice
+            </button>
 
             <button type="button" id="addCustomItem">
                 + Add to List
@@ -58,83 +62,13 @@
 
         </div>
 
-    </section>
-
-
-    <!-- PERSONAL DATABASE -->
-    <section class="card">
-
-        <h2>My Personal Grocery Database</h2>
-
-        <p>
-            Add missing grocery items here. They will remain saved
-            in your personal database for future shopping.
-        </p>
-
-        <div class="database-form">
-
-            <label for="databaseItemEn">
-                Item Name (English)
-            </label>
-
-            <input
-                type="text"
-                id="databaseItemEn"
-                placeholder="Example: Mustard Seeds"
-            >
-
-
-            <label for="databaseItemAs">
-                Item Name (Assamese)
-            </label>
-
-            <input
-                type="text"
-                id="databaseItemAs"
-                placeholder="অসমীয়া নাম লিখক"
-            >
-
-
-            <label for="databaseItemHi">
-                Item Name (Hindi)
-            </label>
-
-            <input
-                type="text"
-                id="databaseItemHi"
-                placeholder="हिंदी नाम लिखें"
-            >
-
-
-            <label for="databaseItemUnit">
-                Default Unit
-            </label>
-
-            <select id="databaseItemUnit">
-                <option value="kg">Kilogram (kg)</option>
-                <option value="g">Gram (g)</option>
-                <option value="L">Litre (L)</option>
-                <option value="ml">Millilitre (ml)</option>
-                <option value="Pieces">Pieces</option>
-                <option value="Packets">Packets</option>
-                <option value="Dozen">Dozen</option>
-                <option value="Bottles">Bottles</option>
-            </select>
-
-            <button
-                type="button"
-                id="saveDatabaseItem"
-                class="primary-button"
-            >
-                + Save to Personal Database
-            </button>
-
-        </div>
-
-        <div id="personalDatabaseList"></div>
+        <p
+            id="voiceStatus"
+            class="voice-status"
+            aria-live="polite"
+        ></p>
 
     </section>
-
 
     <!-- GROCERY LIST -->
     <section class="card">
@@ -182,7 +116,6 @@
 
     </section>
 
-
     <!-- SHOPPING SUMMARY -->
     <section class="card">
 
@@ -208,73 +141,12 @@
 
     </section>
 
-
-    <!-- BACKUP AND RESTORE -->
-    <section class="card backup-section">
-
-        <h2>Database Backup & Restore</h2>
-
-        <p>
-            Keep a backup of your personal grocery database and
-            shopping list. You can restore it whenever needed.
-        </p>
-
-        <div class="backup-actions">
-
-            <button
-                type="button"
-                id="exportBackup"
-                class="primary-button"
-            >
-                ⬇️ Download Backup
-            </button>
-
-            <button
-                type="button"
-                id="importBackup"
-                class="primary-button"
-            >
-                ⬆️ Restore Backup
-            </button>
-
-        </div>
-
-        <label for="restoreMode">
-            Restore Method
-        </label>
-
-        <select id="restoreMode">
-            <option value="merge">
-                Merge with Existing Data
-            </option>
-
-            <option value="replace">
-                Replace Existing Data
-            </option>
-        </select>
-
-        <input
-            type="file"
-            id="backupFileInput"
-            accept=".json,application/json"
-            hidden
-        >
-
-        <p class="backup-note">
-            Your data is stored in this browser. Download backups
-            regularly to protect your personal information.
-        </p>
-
-    </section>
-
 </main>
-
 
 <footer>
     <p>© 2026 BIDYUTSCREATIONS</p>
     <p>Create • Inspire • Grow</p>
 </footer>
-
 
 <script src="app.js"></script>
 
