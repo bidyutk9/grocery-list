@@ -696,3 +696,36 @@ footer p + p {
         color: black !important;
     }
 }
+
+/* Voice input button */
+.voice-button {
+    background: #176b45;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 11px 16px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.voice-button:hover {
+    background: #125638;
+}
+
+.voice-button.listening {
+    background: #dc3545;
+    animation: voicePulse 1s infinite;
+}
+
+.voice-status {
+    margin-top: 8px;
+    font-size: 14px;
+    color: #176b45;
+    min-height: 20px;
+}
+
+@keyframes voicePulse {
+    50% {
+        opacity: 0.6;
+    }
+}
