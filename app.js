@@ -937,3 +937,124 @@ function initializeApp() {
 }
 
 initializeApp();
+
+// =====================================================
+// PRINT AND SHARE GROCERY LIST
+// =====================================================
+
+function createGroceryMessage() {
+
+    if (groceryList.length === 0) {
+        alert("Your grocery list is empty!");
+        return "";
+    }
+
+    let message = "🛒 MY GROCERY SHOPPING LIST\n";
+    message += "━━━━━━━━━━━━━━━━━━━━\n\n";
+
+    groceryList.forEach((item, index) => {
+
+        const itemTotal = item.quantity * item.currentPrice;
+
+        message += `${index + 1}. ${item.displayName || item.name}\n`;
+
+        message += `   Quantity: ${item.quantity} ${item.unit}\n`;
+
+        message += `   Previous Price: ₹${Number(item.previousPrice).toFixed(2)}\n`;
+
+        message += `   Current Price: ₹${Number(item.currentPrice).toFixed(2)}\n`;
+
+        message += `   Total: ₹${itemTotal.toFixed(2)}\n`;
+
+        message += item.purchased ? "   ✓ Purchased\n\n" : "   ☐ Pending\n\n";
+
+    });
+
+    const total = groceryList.reduce(
+        (sum, item) => sum + item.quantity * item.currentPrice,
+        0
+    );
+
+    message += "━━━━━━━━━━━━━━━━━━━━\n";
+    message += `💰 ESTIMATED TOTAL: ₹${total.toFixed(2)}\n`;
+    message += `📦 TOTAL ITEMS: ${groceryList.length}\n`;
+    message += `✓ PURCHASED: ${groceryList.filter(item => item.purchased).length}\n`;
+    message += "\nCreated with BIDYUTSCREATIONS";
+
+    return message;
+}
+
+
+// PRINT / SAVE AS PDF
+
+document.getElementById("printList").addEventListener("click", () => {
+
+    if (!groceryList.length) {
+        alert("Please add grocery items first.");
+        return;
+    }
+
+    window.print();
+
+});
+
+
+// SHARE GROCERY LIST
+
+document.getElementById("shareList").addEventListener("click", async () => {
+
+    const message = createGroceryMessage();
+
+    if (!message) return;
+
+    if (navigator.share) {
+
+        try {
+
+            await navigator.share({
+                title: "My Grocery Shopping List",
+                text: message
+            });
+
+        } catch (error) {
+
+            if (error.name !== "AbortError") {
+                alert("Sharing was not completed.");
+            }
+
+        }
+
+    } else {
+
+        try {
+
+            await navigator.clipboard.writeText(message);
+
+            alert("Grocery list copied! You can now paste and send it.");
+
+        } catch (error) {
+
+            alert("Sharing is unavailable in this browser.");
+
+        }
+
+    }
+
+});
+
+
+// SEND THROUGH WHATSAPP
+
+document.getElementById("whatsappList").addEventListener("click", () => {
+
+    const message = createGroceryMessage();
+
+    if (!message) return;
+
+    const whatsappURL =
+        "https://wa.me/?text=" + encodeURIComponent(message);
+
+    window.open(whatsappURL, "_blank");
+
+});
+
