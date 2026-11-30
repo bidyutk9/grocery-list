@@ -403,7 +403,59 @@ function calculateSuggestedPrice(itemId, quantity, unit) {
 
     return Math.round(rate * multiplier * 100) / 100;
 }
+/* ===================== PRICE REFERENCE DISPLAY ===================== */
 
+function updatePriceReferenceDisplay() {
+    const priceText = document.getElementById("priceReferenceText");
+    const updatedText = document.getElementById("priceReferenceUpdated");
+
+    if (!priceText || !updatedText) return;
+
+    if (priceReferenceData) {
+        priceText.textContent =
+            priceReferenceData.source || "Assam local market reference prices";
+
+        if (priceReferenceData.lastUpdated) {
+            updatedText.textContent =
+                "Last updated: " + priceReferenceData.lastUpdated;
+        } else {
+            updatedText.textContent =
+                "Reference date: Not yet provided";
+        }
+    } else {
+        priceText.textContent =
+            "Using built-in approximate price estimates.";
+
+        updatedText.textContent =
+            "Assam price reference file could not be loaded.";
+    }
+}
+
+/* ===================== REFRESH PRICE REFERENCE ===================== */
+
+async function refreshPriceReference() {
+    const button = document.getElementById("refreshPricesButton");
+
+    if (button) {
+        button.disabled = true;
+        button.textContent = "Refreshing...";
+    }
+
+    await loadPriceReference();
+    updatePriceReferenceDisplay();
+
+    if (button) {
+        button.disabled = false;
+        button.textContent = "Refresh Prices";
+    }
+}
+
+const refreshPricesButton =
+    document.getElementById("refreshPricesButton");
+
+if (refreshPricesButton) {
+    refreshPricesButton.addEventListener("click", refreshPriceReference);
+}
 
 /* ===================== 5. APPLICATION STATE ===================== */
 
@@ -1435,7 +1487,9 @@ async function initializeApp() {
     // Load Assam reference prices before displaying the app.
     await loadPriceReference();
 
-    updatePageLanguage();
+updatePriceReferenceDisplay();
+
+updatePageLanguage();
 }
 
 initializeApp();
