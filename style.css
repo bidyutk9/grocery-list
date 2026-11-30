@@ -1,0 +1,366 @@
+
+/* =========================================
+   SMART GROCERY LIST & PRICE TRACKER
+   BIDYUTSCREATIONS
+========================================= */
+
+:root {
+    --primary: #176b45;
+    --primary-dark: #105235;
+    --primary-light: #e8f5ed;
+    --background: #f4f7f5;
+    --white: #ffffff;
+    --text: #26352c;
+    --muted: #718078;
+    --border: #e1e9e3;
+    --danger: #dc4444;
+    --shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+/* HEADER */
+
+.header {
+    background: linear-gradient(135deg, #176b45, #249866);
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+}
+
+.brand {
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.header h1 {
+    font-size: 30px;
+    margin-bottom: 5px;
+}
+
+.header p {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+/* MAIN CONTAINER */
+
+.container {
+    max-width: 1000px;
+    margin: 25px auto;
+    padding: 0 15px;
+}
+
+/* LANGUAGE */
+
+.language-section {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.language-section label {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+select,
+input {
+    font: inherit;
+}
+
+.language-section select {
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: white;
+}
+
+/* CARDS */
+
+.card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+}
+
+.card h2 {
+    font-size: 20px;
+    margin-bottom: 18px;
+    color: var(--primary-dark);
+}
+
+/* ALPHABET BUTTONS */
+
+.alphabet {
+    display: grid;
+    grid-template-columns: repeat(13, 1fr);
+    gap: 7px;
+    margin-bottom: 22px;
+}
+
+.letter-button {
+    background: var(--primary-light);
+    color: var(--primary);
+    border: 1px solid transparent;
+    padding: 9px 2px;
+    border-radius: 7px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.letter-button:hover,
+.letter-button.active {
+    background: var(--primary);
+    color: white;
+}
+
+/* GROCERY GRID */
+
+.grocery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    min-height: 45px;
+}
+
+.grocery-button {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 12px;
+    text-align: left;
+    color: var(--text);
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.grocery-button:hover {
+    background: var(--primary-light);
+    border-color: var(--primary);
+}
+
+.grocery-button.selected {
+    background: var(--primary-light);
+    border-color: var(--primary);
+    color: var(--primary-dark);
+}
+
+/* CUSTOM ITEM */
+
+.custom-item {
+    display: flex;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.custom-item input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    outline: none;
+}
+
+.custom-item input:focus {
+    border-color: var(--primary);
+}
+
+button {
+    font-family: inherit;
+}
+
+.custom-item button,
+.primary-button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 11px 16px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.custom-item button:hover,
+.primary-button:hover {
+    background: var(--primary-dark);
+}
+
+/* GROCERY LIST */
+
+.grocery-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.grocery-row:last-child {
+    border-bottom: none;
+}
+
+.grocery-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.grocery-info strong {
+    display: block;
+}
+
+.grocery-info small {
+    color: var(--muted);
+}
+
+.grocery-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.grocery-actions button {
+    border: none;
+    padding: 7px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    background: var(--primary-light);
+    color: var(--primary);
+}
+
+.grocery-actions .delete-button {
+    background: #fff0f0;
+    color: var(--danger);
+}
+
+.grocery-row.purchased .grocery-info strong {
+    text-decoration: line-through;
+    color: var(--muted);
+}
+
+.empty-message {
+    color: var(--muted);
+    text-align: center;
+    padding: 25px 5px;
+}
+
+/* TOTAL */
+
+.total-section {
+    border-top: 2px solid var(--border);
+    margin-top: 15px;
+    padding-top: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 17px;
+}
+
+.total-section strong {
+    font-size: 23px;
+    color: var(--primary);
+}
+
+/* SUMMARY */
+
+#clearList {
+    margin-top: 15px;
+}
+
+.danger-button {
+    background: #fff0f0;
+    color: var(--danger);
+    border: 1px solid #ffdada;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.danger-button:hover {
+    background: #ffe1e1;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 25px 15px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 650px) {
+
+    .header {
+        padding: 28px 12px;
+    }
+
+    .header h1 {
+        font-size: 24px;
+    }
+
+    .card {
+        padding: 16px;
+    }
+
+    .alphabet {
+        grid-template-columns: repeat(7, 1fr);
+        gap: 6px;
+    }
+
+    .grocery-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .custom-item {
+        flex-direction: column;
+    }
+
+    .custom-item button {
+        width: 100%;
+    }
+
+    .grocery-row {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .grocery-actions {
+        flex-wrap: wrap;
+    }
+
+    .total-section {
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 360px) {
+    .grocery-grid {
+        grid-template-columns: 1fr;
+    }
+}
