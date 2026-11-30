@@ -315,6 +315,63 @@ const suggestedPriceRates = {
     yogurt:        { kg: 100 }
 };
 
+/* ===================== ASSAM PRICE REFERENCE ===================== */
+
+let priceReferenceData = null;
+
+async function loadPriceReference() {
+    try {
+        const response = await fetch("./prices.json", {
+            cache: "no-store"
+        });
+
+        if (!response.ok) {
+            throw new Error("Price file could not be loaded.");
+        }
+
+        const data = await response.json();
+
+        if (!data.prices || typeof data.prices !== "object") {
+            throw new Error("Invalid price file format.");
+        }
+
+        Object.entries(data.prices).forEach(([itemId, rates]) => {
+            if (!rates || typeof rates !== "object") return;
+
+            const validRates = {};
+
+            Object.entries(rates).forEach(([unit, value]) => {
+                const price = Number(value);
+
+                if (
+                    ["kg", "L", "each"].includes(unit) &&
+                    Number.isFinite(price) &&
+                    price > 0
+                ) {
+                    validRates[unit] = price;
+                }
+            });
+
+            if (Object.keys(validRates).length) {
+                suggestedPriceRates[itemId] = {
+                    ...(suggestedPriceRates[itemId] || {}),
+                    ...validRates
+                };
+            }
+        });
+
+        priceReferenceData = data;
+
+        console.log("Assam price reference loaded:", data);
+
+    } catch (error) {
+        console.warn(
+            "Using built-in grocery price estimates:",
+            error
+        );
+    }
+}
+
 function calculateSuggestedPrice(itemId, quantity, unit) {
     const rates = suggestedPriceRates[itemId];
 
@@ -1363,7 +1420,8 @@ if (languageSelect) {
 
 /* ===================== 27. INITIALIZE ===================== */
 
-function initializeApp() {
+
+async function initializeApp() {
     loadData();
 
     if (languageSelect) {
@@ -1374,10 +1432,14 @@ function initializeApp() {
 
     selectedLetter = alphabetDatabase[selectedLanguage][0];
 
+    // Load Assam reference prices before displaying the app.
+    await loadPriceReference();
+
     updatePageLanguage();
 }
 
 initializeApp();
+
 
 
 /* ============================================================
