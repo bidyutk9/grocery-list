@@ -303,11 +303,15 @@ function loadData() {
 /* ===================== 5. ALPHABET ===================== */
 
 function renderAlphabet() {
+    function renderAlphabet() {
     if (!alphabetContainer) return;
 
     alphabetContainer.innerHTML = "";
 
-    "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").forEach(letter => {
+    const letters = alphabetDatabase[selectedLanguage] ||
+        alphabetDatabase.en;
+
+    letters.forEach(letter => {
         const button = document.createElement("button");
 
         button.type = "button";
@@ -327,21 +331,34 @@ function renderAlphabet() {
         alphabetContainer.appendChild(button);
     });
 }
+            renderAlphabet();
+            renderGroceryItems();
+        });
+
+        alphabetContainer.appendChild(button);
+    });
+}
 
 
 /* ===================== 6. GROCERY ITEMS ===================== */
 
 function renderGroceryItems() {
+    function renderGroceryItems() {
     if (!groceryItemsContainer) return;
 
     groceryItemsContainer.innerHTML = "";
 
-    const items = groceryDatabase.filter(item =>
-        item.names.en.toUpperCase().startsWith(selectedLetter)
-    );
+    const items = groceryDatabase.filter(item => {
+        const name = item.names[selectedLanguage] || item.names.en;
+
+        return name.startsWith(selectedLetter);
+    });
 
     if (!items.length) {
-        groceryItemsContainer.textContent = "No items found under " + selectedLetter;
+        groceryItemsContainer.innerHTML =
+            `<p style="text-align:center;color:#777;padding:15px;">
+                No items found under ${escapeHTML(selectedLetter)}.
+            </p>`;
         return;
     }
 
@@ -352,7 +369,9 @@ function renderGroceryItems() {
         button.className = "grocery-button";
         button.textContent = getItemName(item);
 
-        button.addEventListener("click", () => openItemForm(item));
+        button.addEventListener("click", () => {
+            openItemForm(item);
+        });
 
         groceryItemsContainer.appendChild(button);
     });
@@ -802,9 +821,11 @@ function updatePageLanguage() {
 if (languageSelect) {
     languageSelect.addEventListener("change", () => {
         selectedLanguage = translations[languageSelect.value]
-            ? languageSelect.value : "en";
+    ? languageSelect.value : "en";
 
-        updatePageLanguage();
+selectedLetter = alphabetDatabase[selectedLanguage][0];
+
+updatePageLanguage();
     });
 }
 
