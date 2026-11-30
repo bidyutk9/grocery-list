@@ -344,8 +344,7 @@ function renderGroceryItems() {
     groceryItemsContainer.innerHTML = "";
 
     const matchingItems = groceryDatabase.filter(item => {
-        const name = getItemName(item);
-        return name.toLocaleUpperCase().startsWith(selectedLetter);
+        return item.names[0].toUpperCase().startsWith(selectedLetter);
     });
 
     if (matchingItems.length === 0) {
@@ -402,7 +401,7 @@ function openItemForm(item, existingItem = null) {
     const translationsForLanguage = t();
 
     const itemName = existingItem
-        ? existingItem.name
+        ? getItemName(existingItem)
         : getItemName(item);
 
     const selectedUnit = existingItem
