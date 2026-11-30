@@ -729,3 +729,53 @@ footer p + p {
         opacity: 0.6;
     }
 }
+/* Suggested price and price adjustment */
+
+.suggested-price-box {
+    background: #f0f8f3;
+    border: 1px solid #b8dec5;
+    border-radius: 10px;
+    padding: 12px;
+    margin: 14px 0;
+}
+
+.suggested-price-box label {
+    display: block;
+    font-weight: 600;
+}
+
+#suggestedPriceDisplay {
+    font-size: 24px;
+    font-weight: 700;
+    color: #176b45;
+    margin: 7px 0;
+}
+
+#suggestedPriceHint {
+    color: #666;
+    font-size: 12px;
+}
+
+.price-adjustment {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin: 8px 0 16px;
+}
+
+.price-adjustment input {
+    width: 100%;
+    min-width: 0;
+    text-align: center;
+}
+
+.price-adjustment button {
+    white-space: nowrap;
+    padding: 10px 12px;
+    border: none;
+    border-radius: 7px;
+    background: #176b45;
+    color: white;
+    cursor: pointer;
+    font-weight: 600;
+}
