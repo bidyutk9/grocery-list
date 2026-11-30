@@ -1069,7 +1069,146 @@ if (printButton) {
 
 
 /* ---------------------------------------------------------
-   15. SHARE GROCERY LIST
+   
+/* ---------------------------------------------------------
+   15. NATIVE MOBILE SHARE MENU
+   --------------------------------------------------------- */
+
+const shareButton = document.getElementById("shareList");
+
+if (shareButton) {
+    shareButton.addEventListener("click", async () => {
+
+        const message = createGroceryMessage();
+
+        // Use the device's native sharing panel
+        if (navigator.share) {
+            try {
+                await navigator.share({
+                    title: "Smart Grocery List",
+                    text: message
+                });
+
+            } catch (error) {
+                if (error.name !== "AbortError") {
+                    console.error("Sharing failed:", error);
+                    showShareFallback(message);
+                }
+            }
+
+        } else {
+            showShareFallback(message);
+        }
+    });
+}
+
+
+/* ---------------------------------------------------------
+   SHARE FALLBACK FOR UNSUPPORTED BROWSERS
+   --------------------------------------------------------- */
+
+function showShareFallback(message) {
+
+    const modal = document.createElement("div");
+
+    modal.style.cssText = `
+        position:fixed;
+        inset:0;
+        background:rgba(0,0,0,0.6);
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        padding:15px;
+        z-index:100000;
+    `;
+
+    const box = document.createElement("div");
+
+    box.style.cssText = `
+        background:white;
+        padding:22px;
+        border-radius:14px;
+        width:100%;
+        max-width:380px;
+        color:#222;
+    `;
+
+    box.innerHTML = `
+        <h3>Share Grocery List</h3>
+
+        <button id="shareWhatsApp"
+            style="width:100%;padding:12px;margin:5px 0;background:#25D366;color:white;border:0;border-radius:8px;">
+            WhatsApp
+        </button>
+
+        <button id="shareTelegram"
+            style="width:100%;padding:12px;margin:5px 0;background:#229ED9;color:white;border:0;border-radius:8px;">
+            Telegram
+        </button>
+
+        <button id="shareEmail"
+            style="width:100%;padding:12px;margin:5px 0;background:#176b45;color:white;border:0;border-radius:8px;">
+            Email
+        </button>
+
+        <button id="shareSMS"
+            style="width:100%;padding:12px;margin:5px 0;background:#555;color:white;border:0;border-radius:8px;">
+            SMS / Messages
+        </button>
+
+        <button id="copyGroceryList"
+            style="width:100%;padding:12px;margin:5px 0;background:#444;color:white;border:0;border-radius:8px;">
+            Copy Grocery List
+        </button>
+
+        <button id="closeShareModal"
+            style="width:100%;padding:12px;margin-top:10px;background:#eee;border:0;border-radius:8px;">
+            Cancel
+        </button>
+    `;
+
+    modal.appendChild(box);
+    document.body.appendChild(modal);
+
+    const encoded = encodeURIComponent(message);
+
+    box.querySelector("#shareWhatsApp").onclick = () => {
+        window.open("https://wa.me/?text=" + encoded, "_blank");
+    };
+
+    box.querySelector("#shareTelegram").onclick = () => {
+        window.open("https://t.me/share/url?url=&text=" + encoded, "_blank");
+    };
+
+    box.querySelector("#shareEmail").onclick = () => {
+        window.location.href =
+            "mailto:?subject=My Grocery List&body=" + encoded;
+    };
+
+    box.querySelector("#shareSMS").onclick = () => {
+        window.location.href = "sms:?body=" + encoded;
+    };
+
+    box.querySelector("#copyGroceryList").onclick = async () => {
+        try {
+            await navigator.clipboard.writeText(message);
+            alert("Grocery list copied!");
+        } catch (error) {
+            window.prompt("Copy your grocery list:", message);
+        }
+    };
+
+    box.querySelector("#closeShareModal").onclick = () => {
+        modal.remove();
+    };
+
+    modal.addEventListener("click", event => {
+        if (event.target === modal) {
+            modal.remove();
+        }
+    });
+}
+
    --------------------------------------------------------- */
 
 const shareButton = document.getElementById("shareList");
