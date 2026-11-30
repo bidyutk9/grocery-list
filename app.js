@@ -1154,12 +1154,14 @@ if (printButton) {
    ------------------------------------------------------------ */
 
 if (languageSelect) {
-    languageSelect.addEventListener("change", () => {
-        selectedLanguage = translations[languageSelect.value]
-            ? languageSelect.value
-            : "en";
+    languageSelect.addEventListener("change", function () {
 
-        // Reset to the first letter of the selected language.
+        selectedLanguage = this.value;
+
+        if (!alphabetDatabase[selectedLanguage]) {
+            selectedLanguage = "en";
+        }
+
         selectedLetter = alphabetDatabase[selectedLanguage][0];
 
         updatePageLanguage();
