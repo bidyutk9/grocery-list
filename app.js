@@ -416,9 +416,20 @@ function openItemForm(name, displayName) {
         </h2>
 
         <label>${t.quantity}</label>
-        <input id="itemQuantity" type="number"
-            min="0.01" step="any" value="1"
-            style="${inputStyle}">
+
+<div id="quantityPresets" class="quantity-presets">
+    <button type="button" data-value="50">50</button>
+    <button type="button" data-value="100">100</button>
+    <button type="button" data-value="200">200</button>
+    <button type="button" data-value="250">250</button>
+    <button type="button" data-value="500">500</button>
+    <button type="button" data-value="750">750</button>
+    <button type="button" data-value="1000">1000</button>
+</div>
+
+<input id="itemQuantity" type="number"
+    min="0.01" step="any" value="500"
+    style="${inputStyle}">
 
         <label>${t.unit}</label>
         <select id="itemUnit" style="${inputStyle}">
