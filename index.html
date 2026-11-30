@@ -8,7 +8,7 @@
 
     <title>Smart Grocery List | BIDYUTSCREATIONS</title>
 
-    <meta name="description" content="A multilingual smart grocery list and price tracker for everyday shopping.">
+    <meta name="description" content="A multilingual smart grocery list and personal grocery database.">
 
     <link rel="stylesheet" href="style.css">
 </head>
@@ -17,14 +17,16 @@
 
 <header class="header">
     <div class="brand">BIDYUTSCREATIONS</div>
-    <h1>Smart Grocery List</h1>
-    <p>Organise your shopping. Track your expenses.</p>
+    <h1 id="appTitle">Smart Grocery List</h1>
+    <p id="appSubtitle">Organise your shopping. Track your expenses.</p>
 </header>
 
 <main class="container">
 
+    <!-- LANGUAGE -->
     <section class="language-section">
         <label for="language">Language</label>
+
         <select id="language">
             <option value="en">English</option>
             <option value="as">অসমীয়া</option>
@@ -32,7 +34,10 @@
         </select>
     </section>
 
+
+    <!-- GROCERY DATABASE -->
     <section class="card">
+
         <h2 id="selectHeading">Select Grocery Items</h2>
 
         <div id="alphabet" class="alphabet"></div>
@@ -40,65 +45,238 @@
         <div id="groceryItems" class="grocery-grid"></div>
 
         <div class="custom-item">
+
             <input
                 type="text"
                 id="customItem"
-                placeholder="Enter a custom grocery item"
+                placeholder="Enter a one-time grocery item"
             >
-            <button id="addCustomItem">+ Add Item</button>
+
+            <button type="button" id="addCustomItem">
+                + Add to List
+            </button>
+
         </div>
+
     </section>
 
+
+    <!-- PERSONAL DATABASE -->
     <section class="card">
+
+        <h2>My Personal Grocery Database</h2>
+
+        <p>
+            Add missing grocery items here. They will remain saved
+            in your personal database for future shopping.
+        </p>
+
+        <div class="database-form">
+
+            <label for="databaseItemEn">
+                Item Name (English)
+            </label>
+
+            <input
+                type="text"
+                id="databaseItemEn"
+                placeholder="Example: Mustard Seeds"
+            >
+
+
+            <label for="databaseItemAs">
+                Item Name (Assamese)
+            </label>
+
+            <input
+                type="text"
+                id="databaseItemAs"
+                placeholder="অসমীয়া নাম লিখক"
+            >
+
+
+            <label for="databaseItemHi">
+                Item Name (Hindi)
+            </label>
+
+            <input
+                type="text"
+                id="databaseItemHi"
+                placeholder="हिंदी नाम लिखें"
+            >
+
+
+            <label for="databaseItemUnit">
+                Default Unit
+            </label>
+
+            <select id="databaseItemUnit">
+                <option value="kg">Kilogram (kg)</option>
+                <option value="g">Gram (g)</option>
+                <option value="L">Litre (L)</option>
+                <option value="ml">Millilitre (ml)</option>
+                <option value="Pieces">Pieces</option>
+                <option value="Packets">Packets</option>
+                <option value="Dozen">Dozen</option>
+                <option value="Bottles">Bottles</option>
+            </select>
+
+            <button
+                type="button"
+                id="saveDatabaseItem"
+                class="primary-button"
+            >
+                + Save to Personal Database
+            </button>
+
+        </div>
+
+        <div id="personalDatabaseList"></div>
+
+    </section>
+
+
+    <!-- GROCERY LIST -->
+    <section class="card">
+
         <h2 id="listHeading">My Grocery List</h2>
 
         <div id="groceryList">
-            <p class="empty-message">Your grocery list is empty.</p>
+            <p class="empty-message">
+                Your grocery list is empty.
+            </p>
         </div>
 
         <div class="total-section">
             <span>Estimated Total</span>
             <strong id="grandTotal">₹0.00</strong>
         </div>
-        
-<div class="sharing-actions">
 
-    <button id="printList" class="share-button print-button">
-        🖨️ Print / Save PDF
-    </button>
+        <div class="sharing-actions">
 
-    <button id="shareList" class="share-button">
-        📤 Share Grocery List
-    </button>
+            <button
+                type="button"
+                id="printList"
+                class="share-button print-button"
+            >
+                🖨️ Print / Save PDF
+            </button>
 
-    <button id="whatsappList" class="share-button whatsapp-button">
-        💬 Send via WhatsApp
-    </button>
+            <button
+                type="button"
+                id="shareList"
+                class="share-button"
+            >
+                📤 Share Grocery List
+            </button>
 
-</div>
+            <button
+                type="button"
+                id="whatsappList"
+                class="share-button whatsapp-button"
+            >
+                💬 Send via WhatsApp
+            </button>
+
+        </div>
 
     </section>
 
+
+    <!-- SHOPPING SUMMARY -->
     <section class="card">
+
         <h2>Shopping Summary</h2>
 
-        <p>Total Items: <strong id="totalItems">0</strong></p>
-        <p>Purchased: <strong id="purchasedItems">0</strong></p>
+        <p>
+            Total Items:
+            <strong id="totalItems">0</strong>
+        </p>
 
-        <button id="clearList" class="danger-button">
+        <p>
+            Purchased:
+            <strong id="purchasedItems">0</strong>
+        </p>
+
+        <button
+            type="button"
+            id="clearList"
+            class="danger-button"
+        >
             Clear Grocery List
         </button>
+
+    </section>
+
+
+    <!-- BACKUP AND RESTORE -->
+    <section class="card backup-section">
+
+        <h2>Database Backup & Restore</h2>
+
+        <p>
+            Keep a backup of your personal grocery database and
+            shopping list. You can restore it whenever needed.
+        </p>
+
+        <div class="backup-actions">
+
+            <button
+                type="button"
+                id="exportBackup"
+                class="primary-button"
+            >
+                ⬇️ Download Backup
+            </button>
+
+            <button
+                type="button"
+                id="importBackup"
+                class="primary-button"
+            >
+                ⬆️ Restore Backup
+            </button>
+
+        </div>
+
+        <label for="restoreMode">
+            Restore Method
+        </label>
+
+        <select id="restoreMode">
+            <option value="merge">
+                Merge with Existing Data
+            </option>
+
+            <option value="replace">
+                Replace Existing Data
+            </option>
+        </select>
+
+        <input
+            type="file"
+            id="backupFileInput"
+            accept=".json,application/json"
+            hidden
+        >
+
+        <p class="backup-note">
+            Your data is stored in this browser. Download backups
+            regularly to protect your personal information.
+        </p>
+
     </section>
 
 </main>
+
 
 <footer>
     <p>© 2026 BIDYUTSCREATIONS</p>
     <p>Create • Inspire • Grow</p>
 </footer>
 
+
 <script src="app.js"></script>
 
 </body>
 </html>
-
