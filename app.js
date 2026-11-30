@@ -3,12 +3,13 @@
    SMART GROCERY LIST & PRICE TRACKER
    BIDYUTSCREATIONS
    English | Assamese | Hindi
-   ============================================================ */
+   Personal Database + Backup & Restore
+============================================================ */
 
 
-/* ===================== 1. DATABASE ===================== */
+/* ===================== 1. BUILT-IN DATABASE ===================== */
 
-const groceryDatabase = [
+const builtInGroceryDatabase = [
     ["atta","Atta","আটা","आटा"],
     ["arhar-dal","Arhar Dal","অৰহৰ দাইল","अरहर दाल"],
     ["apple","Apple","আপেল","सेब"],
@@ -72,8 +73,13 @@ const groceryDatabase = [
     ["yogurt","Yogurt","যোগাৰ্ট","योगर्ट"]
 ].map(([id,en,as,hi]) => ({
     id,
-    names: {en,as,hi}
+    names: {en,as,hi},
+    defaultUnit: "kg",
+    isCustom: false
 }));
+
+let groceryDatabase = [...builtInGroceryDatabase];
+let personalDatabase = [];
 
 
 /* ===================== 2. TRANSLATIONS ===================== */
@@ -247,6 +253,8 @@ let selectedLetter = "A";
 let groceryList = [];
 
 const STORAGE_KEY = "bidyutGroceryList";
+const DATABASE_KEY = "bidyutGroceryDatabase";
+const BACKUP_VERSION = 1;
 
 
 /* ===================== 6. ELEMENT REFERENCES ===================== */
@@ -268,6 +276,18 @@ const printButton = document.getElementById("printList");
 const shareButton = document.getElementById("shareList");
 const whatsappButton = document.getElementById("whatsappList");
 
+const databaseItemEn = document.getElementById("databaseItemEn");
+const databaseItemAs = document.getElementById("databaseItemAs");
+const databaseItemHi = document.getElementById("databaseItemHi");
+const databaseItemUnit = document.getElementById("databaseItemUnit");
+const saveDatabaseItemButton = document.getElementById("saveDatabaseItem");
+const personalDatabaseList = document.getElementById("personalDatabaseList");
+
+const exportBackupButton = document.getElementById("exportBackup");
+const importBackupButton = document.getElementById("importBackup");
+const backupFileInput = document.getElementById("backupFileInput");
+const restoreModeSelect = document.getElementById("restoreMode");
+
 
 /* ===================== 7. HELPERS ===================== */
 
@@ -279,7 +299,7 @@ function t(key) {
 
 function getItemName(item) {
     if (item.names) {
-        return item.names[selectedLanguage] || item.names.en;
+        return item.names[selectedLanguage] || item.names.en || "";
     }
     return item.name || "";
 }
@@ -307,6 +327,26 @@ function generateId() {
         Math.random().toString(36).slice(2,8);
 }
 
+function normalizeName(value) {
+    return String(value || "").trim().toLocaleLowerCase();
+}
+
+function getDefaultNames(item) {
+    if (item.names) {
+        return {
+            en: item.names.en || "",
+            as: item.names.as || "",
+            hi: item.names.hi || ""
+        };
+    }
+
+    return {
+        en: item.name || "",
+        as: "",
+        hi: ""
+    };
+}
+
 
 /* ===================== 8. STORAGE ===================== */
 
@@ -314,46 +354,79 @@ function saveData() {
     try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(groceryList));
     } catch (error) {
-        console.error("Storage error:", error);
+        console.error("Grocery list storage error:", error);
         alert("Unable to save your grocery list in this browser.");
+    }
+}
+
+function saveDatabase() {
+    try {
+        localStorage.setItem(DATABASE_KEY, JSON.stringify(personalDatabase));
+        return true;
+    } catch (error) {
+        console.error("Database storage error:", error);
+        alert("Unable to save your personal database in this browser.");
+        return false;
     }
 }
 
 function loadData() {
     try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        const parsed = saved ? JSON.parse(saved) : [];
+        const savedList = localStorage.getItem(STORAGE_KEY);
+        const parsedList = savedList ? JSON.parse(savedList) : [];
 
-        groceryList = Array.isArray(parsed) ? parsed : [];
-
-        // Keep older saved items compatible with the new version.
-        groceryList = groceryList.map(item => ({
-            ...item,
-            id: item.id || generateId(),
-            quantity: Number(item.quantity) || 1,
-            unit: item.unit || "kg",
-            currentPrice: Number(item.currentPrice) || 0,
-            purchased: Boolean(item.purchased)
-        }));
+        groceryList = Array.isArray(parsedList)
+            ? parsedList.map(item => ({
+                ...item,
+                id: item.id || generateId(),
+                quantity: Number(item.quantity) || 1,
+                unit: item.unit || "kg",
+                currentPrice: Number(item.currentPrice) || 0,
+                purchased: Boolean(item.purchased)
+            }))
+            : [];
 
     } catch (error) {
-        console.error("Loading error:", error);
+        console.error("Grocery list loading error:", error);
         groceryList = [];
     }
+
+    try {
+        const savedDatabase = localStorage.getItem(DATABASE_KEY);
+        const parsedDatabase = savedDatabase ? JSON.parse(savedDatabase) : [];
+
+        personalDatabase = Array.isArray(parsedDatabase)
+            ? parsedDatabase.map(item => ({
+                id: item.id || generateId(),
+                names: getDefaultNames(item),
+                defaultUnit: item.defaultUnit || "kg",
+                isCustom: true
+            })).filter(item => item.names.en.trim())
+            : [];
+
+    } catch (error) {
+        console.error("Personal database loading error:", error);
+        personalDatabase = [];
+    }
+
+    rebuildGroceryDatabase();
+}
+
+function rebuildGroceryDatabase() {
+    groceryDatabase = [
+        ...builtInGroceryDatabase,
+        ...personalDatabase
+    ];
 }
 
 
 /* ===================== 9. PAGE LANGUAGE ===================== */
 
 function updatePageLanguage() {
-
     const pageText = {
         appTitle:"appTitle",
         appSubtitle:"appSubtitle",
-        selectLetter:"selectLetter",
-        selectItems:"selectItems",
-        customLabel:"customLabel",
-        myListTitle:"myListTitle",
+        listHeading:"myListTitle",
         clearList:"clear",
         printList:"print",
         shareList:"share",
@@ -376,13 +449,13 @@ function updatePageLanguage() {
     renderAlphabet();
     renderGroceryItems();
     renderGroceryList();
+    renderPersonalDatabase();
 }
 
 
 /* ===================== 10. ALPHABET ===================== */
 
 function renderAlphabet() {
-
     if (!alphabetContainer) return;
 
     alphabetContainer.innerHTML = "";
@@ -390,7 +463,6 @@ function renderAlphabet() {
     const letters = alphabetDatabase[selectedLanguage];
 
     letters.forEach(letter => {
-
         const button = document.createElement("button");
 
         button.type = "button";
@@ -415,7 +487,6 @@ function renderAlphabet() {
 /* ===================== 11. GROCERY ITEMS ===================== */
 
 function renderGroceryItems() {
-
     if (!groceryItemsContainer) return;
 
     groceryItemsContainer.innerHTML = "";
@@ -431,7 +502,6 @@ function renderGroceryItems() {
     }
 
     items.forEach(item => {
-
         const button = document.createElement("button");
 
         button.type = "button";
@@ -447,10 +517,141 @@ function renderGroceryItems() {
 }
 
 
-/* ===================== 12. ITEM POPUP ===================== */
+/* ===================== 12. PERSONAL DATABASE ===================== */
+
+function saveNewDatabaseItem() {
+    if (!databaseItemEn || !databaseItemUnit) return;
+
+    const en = databaseItemEn.value.trim();
+    const as = databaseItemAs?.value.trim() || "";
+    const hi = databaseItemHi?.value.trim() || "";
+    const defaultUnit = databaseItemUnit.value || "kg";
+
+    if (!en) {
+        alert("Please enter the English item name.");
+        databaseItemEn.focus();
+        return;
+    }
+
+    const duplicate = groceryDatabase.some(item =>
+        normalizeName(item.names?.en || item.name) === normalizeName(en)
+    );
+
+    if (duplicate) {
+        alert("This item is already available in your grocery database.");
+        return;
+    }
+
+    const newItem = {
+        id: generateId(),
+        names: {en, as, hi},
+        defaultUnit,
+        isCustom: true
+    };
+
+    personalDatabase.push(newItem);
+
+    if (!saveDatabase()) {
+        personalDatabase.pop();
+        return;
+    }
+
+    rebuildGroceryDatabase();
+
+    databaseItemEn.value = "";
+    if (databaseItemAs) databaseItemAs.value = "";
+    if (databaseItemHi) databaseItemHi.value = "";
+    databaseItemUnit.value = "kg";
+
+    selectedLetter = getItemName(newItem).charAt(0);
+
+    renderAlphabet();
+    renderGroceryItems();
+    renderPersonalDatabase();
+
+    alert("Item saved to your personal grocery database.");
+}
+
+if (saveDatabaseItemButton) {
+    saveDatabaseItemButton.addEventListener("click", saveNewDatabaseItem);
+}
+
+
+/* ===================== 13. SHOW PERSONAL DATABASE ===================== */
+
+function renderPersonalDatabase() {
+    if (!personalDatabaseList) return;
+
+    personalDatabaseList.innerHTML = "";
+
+    if (!personalDatabase.length) {
+        personalDatabaseList.innerHTML =
+            '<p class="empty-list">No personal items saved yet.</p>';
+        return;
+    }
+
+    const heading = document.createElement("h3");
+    heading.textContent = "Saved Personal Items";
+    personalDatabaseList.appendChild(heading);
+
+    personalDatabase.forEach(item => {
+        const row = document.createElement("div");
+        row.className = "personal-database-item";
+
+        const names = item.names || {};
+
+        const details = document.createElement("div");
+        details.className = "personal-database-details";
+
+        const name = document.createElement("strong");
+        name.textContent = names[selectedLanguage] || names.en || "";
+
+        const translationsText = document.createElement("small");
+        translationsText.textContent =
+            [names.en, names.as, names.hi].filter(Boolean).join(" • ");
+
+        const unit = document.createElement("small");
+        unit.textContent = "Default unit: " + item.defaultUnit;
+
+        details.append(name, translationsText, unit);
+
+        const actions = document.createElement("div");
+        actions.className = "personal-database-actions";
+
+        const useButton = document.createElement("button");
+        useButton.type = "button";
+        useButton.textContent = "Add to List";
+        useButton.addEventListener("click", () => openItemForm(item));
+
+        const deleteButton = document.createElement("button");
+        deleteButton.type = "button";
+        deleteButton.textContent = "Delete";
+        deleteButton.addEventListener("click", () => {
+            if (!confirm("Delete this item from your personal database?")) {
+                return;
+            }
+
+            personalDatabase = personalDatabase.filter(
+                entry => entry.id !== item.id
+            );
+
+            if (saveDatabase()) {
+                rebuildGroceryDatabase();
+                renderPersonalDatabase();
+                renderGroceryItems();
+            }
+        });
+
+        actions.append(useButton, deleteButton);
+        row.append(details, actions);
+        personalDatabaseList.appendChild(row);
+    });
+}
+
+
+/* ===================== 14. ITEM POPUP ===================== */
 
 function openItemForm(databaseItem = null, existingItem = null) {
-
     const isEditing = Boolean(existingItem?.id);
 
     const itemName = existingItem
@@ -459,13 +660,14 @@ function openItemForm(databaseItem = null, existingItem = null) {
             ? getItemName(databaseItem)
             : "";
 
-    const currentUnit = existingItem?.unit || "kg";
+    const currentUnit =
+        existingItem?.unit ||
+        databaseItem?.defaultUnit ||
+        "kg";
 
-    // Prevent duplicate popup windows.
     document.getElementById("groceryItemModal")?.remove();
 
     const modal = document.createElement("div");
-
     modal.id = "groceryItemModal";
     modal.className = "grocery-modal";
 
@@ -481,12 +683,13 @@ function openItemForm(databaseItem = null, existingItem = null) {
                 id="itemQuantity"
                 min="0.01"
                 step="any"
-                value="${existingItem?.quantity ?? (currentUnit === "g" || currentUnit === "ml" ? 500 : 1)}"
+                value="${existingItem?.quantity ??
+                    (currentUnit === "g" || currentUnit === "ml" ? 500 : 1)}"
             >
 
             <label>${escapeHTML(t("unit"))}</label>
 
-            <div class="unit-choice-container" id="unitChoices">
+            <div class="unit-options" id="unitChoices">
                 ${unitOptions.map(unit => `
                     <button
                         type="button"
@@ -536,13 +739,11 @@ function openItemForm(databaseItem = null, existingItem = null) {
     let selectedUnit = currentUnit;
 
     function renderPresets() {
-
         presetsContainer.innerHTML = "";
 
         const presets = quantityPresets[selectedUnit] || [1,2,3,5];
 
         presets.forEach(quantity => {
-
             const button = document.createElement("button");
 
             button.type = "button";
@@ -554,7 +755,6 @@ function openItemForm(databaseItem = null, existingItem = null) {
             }
 
             button.addEventListener("click", () => {
-
                 quantityInput.value = quantity;
 
                 presetsContainer.querySelectorAll("button")
@@ -568,9 +768,7 @@ function openItemForm(databaseItem = null, existingItem = null) {
     }
 
     unitButtons.forEach(button => {
-
         button.addEventListener("click", () => {
-
             selectedUnit = button.dataset.unit;
 
             unitButtons.forEach(btn => {
@@ -588,7 +786,6 @@ function openItemForm(databaseItem = null, existingItem = null) {
     });
 
     quantityInput.addEventListener("input", () => {
-
         presetsContainer.querySelectorAll("button").forEach(button => {
             button.classList.toggle(
                 "active",
@@ -599,14 +796,11 @@ function openItemForm(databaseItem = null, existingItem = null) {
 
     renderPresets();
 
-    // Cancel button
     modal.querySelector("#cancelGroceryItem")
         .addEventListener("click", () => modal.remove());
 
-    // Save button
     modal.querySelector("#saveGroceryItem")
         .addEventListener("click", () => {
-
             const quantity = Number(quantityInput.value);
             const priceText = priceInput.value.trim();
             const currentPrice = Number(priceText);
@@ -628,7 +822,6 @@ function openItemForm(databaseItem = null, existingItem = null) {
             }
 
             if (isEditing) {
-
                 const index = groceryList.findIndex(
                     item => item.id === existingItem.id
                 );
@@ -637,22 +830,20 @@ function openItemForm(databaseItem = null, existingItem = null) {
                     groceryList[index] = {
                         ...groceryList[index],
                         quantity,
-                        unit:selectedUnit,
+                        unit: selectedUnit,
                         currentPrice
                     };
                 }
-
             } else {
-
                 groceryList.push({
-                    id:generateId(),
-                    databaseId:databaseItem?.id || null,
-                    names:databaseItem?.names || null,
-                    name:databaseItem ? null : itemName,
+                    id: generateId(),
+                    databaseId: databaseItem?.id || null,
+                    names: databaseItem?.names || null,
+                    name: databaseItem ? null : itemName,
                     quantity,
-                    unit:selectedUnit,
+                    unit: selectedUnit,
                     currentPrice,
-                    purchased:false
+                    purchased: false
                 });
             }
 
@@ -663,10 +854,9 @@ function openItemForm(databaseItem = null, existingItem = null) {
 }
 
 
-/* ===================== 13. CUSTOM ITEM ===================== */
+/* ===================== 15. QUICK CUSTOM ITEM ===================== */
 
 function addCustomItem() {
-
     if (!customItemInput) return;
 
     const name = customItemInput.value.trim();
@@ -681,10 +871,10 @@ function addCustomItem() {
 
     openItemForm(null, {
         name,
-        names:null,
-        unit:"kg",
-        quantity:1,
-        currentPrice:""
+        names: null,
+        unit: "kg",
+        quantity: 1,
+        currentPrice: ""
     });
 }
 
@@ -699,10 +889,7 @@ if (customItemInput) {
 }
 
 
-/* ===================== 14. PRICE CALCULATIONS ===================== */
-
-// Prices are entered per kg, litre, piece, packet, dozen or bottle.
-// For grams and millilitres, convert the selected quantity to kg/litre.
+/* ===================== 16. PRICE CALCULATIONS ===================== */
 
 function getPriceMultiplier(unit) {
     return (unit === "g" || unit === "ml") ? 0.001 : 1;
@@ -717,10 +904,9 @@ function calculateItemTotal(item) {
 }
 
 
-/* ===================== 15. RENDER SHOPPING LIST ===================== */
+/* ===================== 17. RENDER SHOPPING LIST ===================== */
 
 function renderGroceryList() {
-
     if (!groceryListContainer) return;
 
     groceryListContainer.innerHTML = "";
@@ -731,9 +917,7 @@ function renderGroceryList() {
     }
 
     groceryList.forEach(item => {
-
         const row = document.createElement("div");
-
         row.className = "grocery-list-item";
 
         const name = getItemName(item);
@@ -793,16 +977,13 @@ function renderGroceryList() {
 }
 
 
-/* ===================== 16. LIST EVENTS ===================== */
+/* ===================== 18. LIST EVENTS ===================== */
 
 function attachListEvents() {
-
     groceryListContainer
         .querySelectorAll(".purchase-checkbox")
         .forEach(checkbox => {
-
             checkbox.addEventListener("change", () => {
-
                 const item = groceryList.find(
                     entry => entry.id === checkbox.dataset.id
                 );
@@ -818,23 +999,19 @@ function attachListEvents() {
     groceryListContainer
         .querySelectorAll(".edit-item")
         .forEach(button => {
-
             button.addEventListener("click", () => {
-
                 const item = groceryList.find(
                     entry => entry.id === button.dataset.id
                 );
 
-                if (item) openItemForm(null,item);
+                if (item) openItemForm(null, item);
             });
         });
 
     groceryListContainer
         .querySelectorAll(".delete-item")
         .forEach(button => {
-
             button.addEventListener("click", () => {
-
                 groceryList = groceryList.filter(
                     item => item.id !== button.dataset.id
                 );
@@ -846,10 +1023,9 @@ function attachListEvents() {
 }
 
 
-/* ===================== 17. TOTALS ===================== */
+/* ===================== 19. TOTALS ===================== */
 
 function updateTotals() {
-
     const total = groceryList.reduce(
         (sum,item) => sum + calculateItemTotal(item),
         0
@@ -873,18 +1049,14 @@ function updateTotals() {
 }
 
 
-/* ===================== 18. CLEAR LIST ===================== */
+/* ===================== 20. CLEAR LIST ===================== */
 
 if (clearListButton) {
-
     clearListButton.addEventListener("click", () => {
-
         if (!groceryList.length) return;
 
         if (confirm(t("confirmClear"))) {
-
             groceryList = [];
-
             saveData();
             renderGroceryList();
         }
@@ -892,17 +1064,15 @@ if (clearListButton) {
 }
 
 
-/* ===================== 19. SHARE TEXT ===================== */
+/* ===================== 21. SHARE TEXT ===================== */
 
 function generateShareText() {
-
     const lines = [];
 
     lines.push(t("myListTitle"));
     lines.push("------------------------");
 
     groceryList.forEach((item,index) => {
-
         lines.push(
             `${index + 1}. ${item.purchased ? "✓ " : ""}${getItemName(item)}`
         );
@@ -926,12 +1096,10 @@ function generateShareText() {
 }
 
 
-/* ===================== 20. MOBILE SHARE ===================== */
+/* ===================== 22. MOBILE SHARE ===================== */
 
 if (shareButton) {
-
     shareButton.addEventListener("click", async () => {
-
         if (!groceryList.length) {
             alert(t("emptyList"));
             return;
@@ -940,39 +1108,32 @@ if (shareButton) {
         const shareText = generateShareText();
 
         if (navigator.share) {
-
             try {
                 await navigator.share({
-                    title:t("myListTitle"),
-                    text:shareText
+                    title: t("myListTitle"),
+                    text: shareText
                 });
-
             } catch (error) {
                 if (error.name !== "AbortError") {
-                    console.error("Share error:",error);
+                    console.error("Share error:", error);
                 }
             }
-
         } else {
-
             try {
                 await navigator.clipboard.writeText(shareText);
                 alert("List copied. You can paste it anywhere.");
-
             } catch (error) {
-                window.prompt("Copy your grocery list:",shareText);
+                window.prompt("Copy your grocery list:", shareText);
             }
         }
     });
 }
 
 
-/* ===================== 21. WHATSAPP ===================== */
+/* ===================== 23. WHATSAPP ===================== */
 
 if (whatsappButton) {
-
     whatsappButton.addEventListener("click", () => {
-
         if (!groceryList.length) {
             alert(t("emptyList"));
             return;
@@ -989,12 +1150,10 @@ if (whatsappButton) {
 }
 
 
-/* ===================== 22. PRINT / PDF ===================== */
+/* ===================== 24. PRINT / PDF ===================== */
 
 if (printButton) {
-
     printButton.addEventListener("click", () => {
-
         if (!groceryList.length) {
             alert(t("emptyList"));
             return;
@@ -1005,12 +1164,231 @@ if (printButton) {
 }
 
 
-/* ===================== 23. LANGUAGE SELECTOR ===================== */
+/* ===================== 25. BACKUP EXPORT ===================== */
+
+function exportBackup() {
+    const backup = {
+        app: "BIDYUTSCREATIONS Smart Grocery List",
+        backupVersion: BACKUP_VERSION,
+        exportedAt: new Date().toISOString(),
+        personalDatabase,
+        groceryList
+    };
+
+    const json = JSON.stringify(backup, null, 2);
+    const blob = new Blob([json], {
+        type: "application/json"
+    });
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    const date = new Date().toISOString().slice(0,10);
+
+    link.href = url;
+    link.download = `bidyut-grocery-backup-${date}.json`;
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    URL.revokeObjectURL(url);
+}
+
+if (exportBackupButton) {
+    exportBackupButton.addEventListener("click", exportBackup);
+}
+
+
+/* ===================== 26. BACKUP VALIDATION ===================== */
+
+function validateBackup(data) {
+    if (!data || typeof data !== "object") {
+        throw new Error("Invalid backup file.");
+    }
+
+    if (!Array.isArray(data.personalDatabase)) {
+        throw new Error("The backup does not contain a valid personal database.");
+    }
+
+    if (!Array.isArray(data.groceryList)) {
+        throw new Error("The backup does not contain a valid grocery list.");
+    }
+
+    const validDatabase = data.personalDatabase.every(item =>
+        item &&
+        typeof item === "object" &&
+        item.names &&
+        typeof item.names === "object" &&
+        typeof item.names.en === "string" &&
+        item.names.en.trim()
+    );
+
+    if (!validDatabase) {
+        throw new Error("The backup contains an invalid database item.");
+    }
+
+    const validList = data.groceryList.every(item =>
+        item &&
+        typeof item === "object" &&
+        typeof item.quantity !== "undefined" &&
+        typeof item.currentPrice !== "undefined"
+    );
+
+    if (!validList) {
+        throw new Error("The backup contains an invalid shopping-list item.");
+    }
+
+    return true;
+}
+
+
+/* ===================== 27. BACKUP RESTORE ===================== */
+
+function mergeDatabaseItems(existing, imported) {
+    const result = [...existing];
+
+    imported.forEach(item => {
+        const importedName = normalizeName(item.names.en);
+
+        const alreadyExists = result.some(existingItem =>
+            normalizeName(existingItem.names?.en) === importedName
+        );
+
+        if (!alreadyExists) {
+            result.push({
+                id: item.id || generateId(),
+                names: {
+                    en: item.names.en || "",
+                    as: item.names.as || "",
+                    hi: item.names.hi || ""
+                },
+                defaultUnit: item.defaultUnit || "kg",
+                isCustom: true
+            });
+        }
+    });
+
+    return result;
+}
+
+function mergeGroceryItems(existing, imported) {
+    const result = [...existing];
+    const existingIds = new Set(result.map(item => item.id));
+
+    imported.forEach(item => {
+        const copy = {
+            ...item,
+            id: item.id && !existingIds.has(item.id)
+                ? item.id
+                : generateId()
+        };
+
+        result.push(copy);
+        existingIds.add(copy.id);
+    });
+
+    return result;
+}
+
+async function restoreBackupFile(file) {
+    if (!file) return;
+
+    try {
+        const text = await file.text();
+        const backup = JSON.parse(text);
+
+        validateBackup(backup);
+
+        const mode = restoreModeSelect?.value || "merge";
+
+        if (mode === "replace") {
+            const confirmed = confirm(
+                "Replace mode will replace your current personal database and grocery list with the backup. Continue?"
+            );
+
+            if (!confirmed) return;
+
+            personalDatabase = backup.personalDatabase.map(item => ({
+                id: item.id || generateId(),
+                names: {
+                    en: item.names.en || "",
+                    as: item.names.as || "",
+                    hi: item.names.hi || ""
+                },
+                defaultUnit: item.defaultUnit || "kg",
+                isCustom: true
+            }));
+
+            groceryList = backup.groceryList.map(item => ({
+                ...item,
+                id: generateId(),
+                quantity: Number(item.quantity) || 1,
+                unit: item.unit || "kg",
+                currentPrice: Number(item.currentPrice) || 0,
+                purchased: Boolean(item.purchased)
+            }));
+
+        } else {
+            personalDatabase = mergeDatabaseItems(
+                personalDatabase,
+                backup.personalDatabase
+            );
+
+            groceryList = mergeGroceryItems(
+                groceryList,
+                backup.groceryList
+            );
+        }
+
+        const databaseSaved = saveDatabase();
+
+        if (!databaseSaved) {
+            alert("The personal database could not be saved. Restore was stopped.");
+            return;
+        }
+
+        saveData();
+        rebuildGroceryDatabase();
+
+        renderAlphabet();
+        renderGroceryItems();
+        renderGroceryList();
+        renderPersonalDatabase();
+
+        alert(
+            mode === "replace"
+                ? "Backup restored. Your previous personal data was replaced."
+                : "Backup restored and merged with your existing data."
+        );
+
+    } catch (error) {
+        console.error("Backup restore error:", error);
+        alert("Unable to restore backup: " + error.message);
+    } finally {
+        if (backupFileInput) backupFileInput.value = "";
+    }
+}
+
+if (importBackupButton && backupFileInput) {
+    importBackupButton.addEventListener("click", () => {
+        backupFileInput.click();
+    });
+
+    backupFileInput.addEventListener("change", event => {
+        const file = event.target.files?.[0];
+
+        if (file) {
+            restoreBackupFile(file);
+        }
+    });
+}
+
+
+/* ===================== 28. LANGUAGE SELECTOR ===================== */
 
 if (languageSelect) {
-
     languageSelect.addEventListener("change", function() {
-
         selectedLanguage = translations[this.value]
             ? this.value
             : "en";
@@ -1022,10 +1400,9 @@ if (languageSelect) {
 }
 
 
-/* ===================== 24. INITIALIZE ===================== */
+/* ===================== 29. INITIALIZE ===================== */
 
 function initializeApp() {
-
     loadData();
 
     if (languageSelect) {
@@ -1045,4 +1422,4 @@ initializeApp();
 /* ============================================================
    END OF APP.JS
    BIDYUTSCREATIONS
-   ============================================================ */
+============================================================ */
