@@ -1277,11 +1277,14 @@ function mergeGroceryItems(existing, imported) {
     const existingIds = new Set(result.map(item => item.id));
 
     imported.forEach(item => {
+        // Skip an item already present in the current list.
+        if (item.id && existingIds.has(item.id)) {
+            return;
+        }
+
         const copy = {
             ...item,
-            id: item.id && !existingIds.has(item.id)
-                ? item.id
-                : generateId()
+            id: item.id || generateId()
         };
 
         result.push(copy);
