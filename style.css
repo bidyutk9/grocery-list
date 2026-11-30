@@ -515,3 +515,21 @@ footer {
         grid-template-columns: repeat(2, 1fr);
     }
 }
+#alphabet {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.letter-button {
+    min-width: 38px;
+    min-height: 38px;
+    padding: 7px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 7px;
+}
+
+.grocery-button {
+    font-size: 15px;
+}
