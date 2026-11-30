@@ -570,6 +570,7 @@ function renderGroceryItems() {
 
 /* ===================== 14. ITEM POPUP ===================== */
 
+
 function openItemForm(databaseItem = null, existingItem = null) {
     const isEditing = Boolean(existingItem?.id);
 
@@ -583,6 +584,35 @@ function openItemForm(databaseItem = null, existingItem = null) {
         existingItem?.unit ||
         databaseItem?.defaultUnit ||
         "kg";
+
+    const priceLabels = {
+        en: {
+            suggested: "Suggested price for selected quantity",
+            price: "Your price for selected quantity",
+            hint: "Approximate reference price. You can adjust it.",
+            increase: "+ ₹1",
+            decrease: "− ₹1",
+            noSuggestion: "No suggested price available. Enter your price."
+        },
+        as: {
+            suggested: "নিৰ্বাচিত পৰিমাণৰ আনুমানিক মূল্য",
+            price: "নিৰ্বাচিত পৰিমাণৰ আপোনাৰ মূল্য",
+            hint: "আনুমানিক মূল্য। আপুনি সলনি কৰিব পাৰে।",
+            increase: "+ ₹1",
+            decrease: "− ₹1",
+            noSuggestion: "আনুমানিক মূল্য নাই। নিজৰ মূল্য লিখক।"
+        },
+        hi: {
+            suggested: "चुनी गई मात्रा का अनुमानित मूल्य",
+            price: "चुनी गई मात्रा की आपकी कीमत",
+            hint: "यह अनुमानित कीमत है। आप इसे बदल सकते हैं।",
+            increase: "+ ₹1",
+            decrease: "− ₹1",
+            noSuggestion: "अनुमानित कीमत उपलब्ध नहीं है। अपनी कीमत दर्ज करें।"
+        }
+    };
+
+    const labels = priceLabels[selectedLanguage] || priceLabels.en;
 
     document.getElementById("groceryItemModal")?.remove();
 
@@ -622,16 +652,33 @@ function openItemForm(databaseItem = null, existingItem = null) {
 
             <div class="quantity-presets" id="quantityPresets"></div>
 
-            <label>${escapeHTML(t("currentPrice"))}</label>
+            <div class="suggested-price-box">
+                <label>${escapeHTML(labels.suggested)}</label>
+                <div id="suggestedPriceDisplay">—</div>
+                <small id="suggestedPriceHint">
+                    ${escapeHTML(labels.hint)}
+                </small>
+            </div>
 
-            <input
-                type="number"
-                id="currentPrice"
-                min="0"
-                step="0.01"
-                placeholder="Enter price"
-                value="${existingItem?.currentPrice ?? ""}"
-            >
+            <label>${escapeHTML(labels.price)}</label>
+
+            <div class="price-adjustment">
+                <button type="button" id="decreasePrice">
+                    ${escapeHTML(labels.decrease)}
+                </button>
+
+                <input
+                    type="number"
+                    id="currentPrice"
+                    min="0"
+                    step="0.01"
+                    placeholder="Enter price"
+                >
+
+                <button type="button" id="increasePrice">
+                    ${escapeHTML(labels.increase)}
+                </button>
+            </div>
 
             <div class="modal-actions">
 
@@ -654,13 +701,94 @@ function openItemForm(databaseItem = null, existingItem = null) {
     const priceInput = modal.querySelector("#currentPrice");
     const presetsContainer = modal.querySelector("#quantityPresets");
     const unitButtons = modal.querySelectorAll(".unit-choice");
+    const suggestedDisplay = modal.querySelector("#suggestedPriceDisplay");
+    const suggestedHint = modal.querySelector("#suggestedPriceHint");
 
     let selectedUnit = currentUnit;
+    let priceManuallyChanged = Boolean(existingItem);
+
+    function getMultiplier(unit) {
+        if (unit === "g" || unit === "ml") return 0.001;
+        if (unit === "Dozen") return 12;
+        return 1;
+    }
+
+    function getSuggestedTotal() {
+        const quantity = Number(quantityInput.value);
+
+        if (!Number.isFinite(quantity) || quantity <= 0) {
+            return null;
+        }
+
+        if (!databaseItem?.id) return null;
+
+        return calculateSuggestedPrice(
+            databaseItem.id,
+            quantity,
+            selectedUnit
+        );
+    }
+
+    function getExistingTotal() {
+        if (!existingItem) return null;
+
+        return Number(existingItem.currentPrice) *
+            Number(quantityInput.value) *
+            getMultiplier(selectedUnit);
+    }
+
+    function updateSuggestedPrice() {
+        const suggested = getSuggestedTotal();
+
+        if (suggested === null) {
+            suggestedDisplay.textContent = "—";
+            suggestedHint.textContent = labels.noSuggestion;
+            return;
+        }
+
+        suggestedDisplay.textContent = formatCurrency(suggested);
+
+        const rates = suggestedPriceRates[databaseItem.id];
+        let unitRate;
+
+        if (selectedUnit === "kg" || selectedUnit === "g") {
+            unitRate = rates?.kg;
+        } else if (selectedUnit === "L" || selectedUnit === "ml") {
+            unitRate = rates?.L ?? rates?.kg;
+        } else {
+            unitRate = rates?.each;
+        }
+
+        suggestedHint.textContent =
+            labels.hint + (unitRate !== undefined
+                ? ` Reference rate: ${formatCurrency(unitRate)} / ${selectedUnit === "g" ? "kg" : selectedUnit === "ml" ? "L" : selectedUnit === "Dozen" ? "piece" : selectedUnit}.`
+                : "");
+    }
+
+    function updatePriceFromSuggestion() {
+        if (priceManuallyChanged) return;
+
+        const suggested = getSuggestedTotal();
+
+        if (suggested !== null) {
+            priceInput.value = suggested.toFixed(2);
+        } else if (existingItem) {
+            const total = getExistingTotal();
+            priceInput.value = total !== null ? total.toFixed(2) : "";
+        } else {
+            priceInput.value = "";
+        }
+    }
+
+    function refreshPrice() {
+        updateSuggestedPrice();
+        updatePriceFromSuggestion();
+    }
 
     function renderPresets() {
         presetsContainer.innerHTML = "";
 
-        const presets = quantityPresets[selectedUnit] || [1,2,3,5];
+        const presets = quantityPresets[selectedUnit] || [1, 2, 3, 5];
 
         presets.forEach(quantity => {
             const button = document.createElement("button");
@@ -680,6 +808,8 @@ function openItemForm(databaseItem = null, existingItem = null) {
                     .forEach(btn => btn.classList.remove("active"));
 
                 button.classList.add("active");
+
+                refreshPrice();
             });
 
             presetsContainer.appendChild(button);
@@ -700,7 +830,10 @@ function openItemForm(databaseItem = null, existingItem = null) {
             quantityInput.value =
                 selectedUnit === "g" || selectedUnit === "ml" ? 500 : 1;
 
+            priceManuallyChanged = false;
+
             renderPresets();
+            refreshPrice();
         });
     });
 
@@ -711,9 +844,34 @@ function openItemForm(databaseItem = null, existingItem = null) {
                 Number(button.textContent) === Number(quantityInput.value)
             );
         });
+
+        refreshPrice();
+    });
+
+    priceInput.addEventListener("input", () => {
+        priceManuallyChanged = true;
+    });
+
+    modal.querySelector("#increasePrice").addEventListener("click", () => {
+        const current = Number(priceInput.value) || 0;
+        priceInput.value = (current + 1).toFixed(2);
+        priceManuallyChanged = true;
+    });
+
+    modal.querySelector("#decreasePrice").addEventListener("click", () => {
+        const current = Number(priceInput.value) || 0;
+        priceInput.value = Math.max(0, current - 1).toFixed(2);
+        priceManuallyChanged = true;
     });
 
     renderPresets();
+
+    if (existingItem) {
+        const total = getExistingTotal();
+        priceInput.value = total !== null ? total.toFixed(2) : "";
+    } else {
+        refreshPrice();
+    }
 
     modal.querySelector("#cancelGroceryItem")
         .addEventListener("click", () => modal.remove());
@@ -722,7 +880,7 @@ function openItemForm(databaseItem = null, existingItem = null) {
         .addEventListener("click", () => {
             const quantity = Number(quantityInput.value);
             const priceText = priceInput.value.trim();
-            const currentPrice = Number(priceText);
+            const totalPrice = Number(priceText);
 
             if (!Number.isFinite(quantity) || quantity <= 0) {
                 alert(t("invalidQuantity"));
@@ -732,13 +890,19 @@ function openItemForm(databaseItem = null, existingItem = null) {
 
             if (
                 priceText === "" ||
-                !Number.isFinite(currentPrice) ||
-                currentPrice < 0
+                !Number.isFinite(totalPrice) ||
+                totalPrice < 0
             ) {
                 alert(t("invalidPrice"));
                 priceInput.focus();
                 return;
             }
+
+            const multiplier = getMultiplier(selectedUnit);
+
+            // Store the price per kg, litre or piece.
+            // The input itself represents the total for selected quantity.
+            const unitPrice = totalPrice / (quantity * multiplier);
 
             if (isEditing) {
                 const index = groceryList.findIndex(
@@ -750,7 +914,7 @@ function openItemForm(databaseItem = null, existingItem = null) {
                         ...groceryList[index],
                         quantity,
                         unit: selectedUnit,
-                        currentPrice
+                        currentPrice: unitPrice
                     };
                 }
             } else {
@@ -761,7 +925,7 @@ function openItemForm(databaseItem = null, existingItem = null) {
                     name: databaseItem ? null : itemName,
                     quantity,
                     unit: selectedUnit,
-                    currentPrice,
+                    currentPrice: unitPrice,
                     purchased: false
                 });
             }
@@ -771,6 +935,7 @@ function openItemForm(databaseItem = null, existingItem = null) {
             modal.remove();
         });
 }
+
 
 
 /* ===================== 15. QUICK CUSTOM ITEM ===================== */
