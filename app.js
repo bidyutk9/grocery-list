@@ -81,7 +81,7 @@ const builtInGroceryDatabase = [
     ["pepsi","Pepsi","পেপচি","पेप्सी"],
     ["sira","Chira (Flattened Rice)","চিৰা","चिउड़ा"],
     ["doi","Curd","দৈ","दही"],
-    ["gur","Jaggery","গুৰ","गुड़"],
+    ["gur","Jaggery","গুৰ","गुड़"]
 ].map(([id,en,as,hi]) => ({
     id,
     names: {en,as,hi},
