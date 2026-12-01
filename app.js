@@ -2,6 +2,7 @@
 /* ============================================================
    SMART GROCERY LIST & PRICE TRACKER
    BIDYUTSCREATIONS
+   Create • Inspire • Grow
    English | Assamese | Hindi
    Voice Input
 ============================================================ */
@@ -103,7 +104,7 @@ const translations = {
         whatsapp:"Send via WhatsApp",
         quantity:"Quantity",
         unit:"Unit",
-        currentPrice:"Current Price",
+        currentPrice:"Price",
         save:"Add to List",
         update:"Update Item",
         cancel:"Cancel",
@@ -114,6 +115,14 @@ const translations = {
         invalidQuantity:"Please enter a valid quantity.",
         invalidPrice:"Please enter a valid price.",
         confirmClear:"Are you sure you want to clear the entire list?",
+        priceKg:"Price per kilogram (₹)",
+        priceLitre:"Price per litre (₹)",
+        priceEach:"Price per piece / packet / bottle (₹)",
+        hintKg:"Enter the price for 1 kilogram.",
+        hintLitre:"Enter the price for 1 litre.",
+        hintEach:"Enter the price for one individual item.",
+        calculatedCost:"Calculated item cost",
+        enterPrice:"Enter quantity and price",
         kg:"Kilogram",
         g:"Gram",
         L:"Litre",
@@ -143,7 +152,7 @@ const translations = {
         whatsapp:"WhatsApp-ত পঠিয়াওক",
         quantity:"পৰিমাণ",
         unit:"একক",
-        currentPrice:"বৰ্তমানৰ মূল্য",
+        currentPrice:"মূল্য",
         save:"তালিকাত যোগ কৰক",
         update:"সংশোধন কৰক",
         cancel:"বাতিল",
@@ -154,6 +163,14 @@ const translations = {
         invalidQuantity:"অনুগ্ৰহ কৰি সঠিক পৰিমাণ লিখক।",
         invalidPrice:"অনুগ্ৰহ কৰি সঠিক মূল্য লিখক।",
         confirmClear:"আপুনি সম্পূৰ্ণ তালিকাখন খালী কৰিব বিচাৰেনে?",
+        priceKg:"প্ৰতি কিলোগ্ৰামৰ মূল্য (₹)",
+        priceLitre:"প্ৰতি লিটাৰৰ মূল্য (₹)",
+        priceEach:"প্ৰতি সামগ্ৰী / পেকেট / বটলৰ মূল্য (₹)",
+        hintKg:"১ কিলোগ্ৰামৰ মূল্য লিখক।",
+        hintLitre:"১ লিটাৰৰ মূল্য লিখক।",
+        hintEach:"এটা সামগ্ৰীৰ মূল্য লিখক।",
+        calculatedCost:"হিচাপ কৰা সামগ্ৰীৰ মূল্য",
+        enterPrice:"পৰিমাণ আৰু মূল্য লিখক",
         kg:"কিলোগ্ৰাম",
         g:"গ্ৰাম",
         L:"লিটাৰ",
@@ -183,7 +200,7 @@ const translations = {
         whatsapp:"WhatsApp पर भेजें",
         quantity:"मात्रा",
         unit:"इकाई",
-        currentPrice:"वर्तमान कीमत",
+        currentPrice:"कीमत",
         save:"सूची में जोड़ें",
         update:"अपडेट करें",
         cancel:"रद्द करें",
@@ -194,6 +211,14 @@ const translations = {
         invalidQuantity:"कृपया सही मात्रा दर्ज करें।",
         invalidPrice:"कृपया सही कीमत दर्ज करें।",
         confirmClear:"क्या आप पूरी सूची साफ़ करना चाहते हैं?",
+        priceKg:"प्रति किलोग्राम कीमत (₹)",
+        priceLitre:"प्रति लीटर कीमत (₹)",
+        priceEach:"प्रति पीस / पैकेट / बोतल कीमत (₹)",
+        hintKg:"1 किलोग्राम की कीमत दर्ज करें।",
+        hintLitre:"1 लीटर की कीमत दर्ज करें।",
+        hintEach:"एक सामान की कीमत दर्ज करें।",
+        calculatedCost:"गणना की गई कीमत",
+        enterPrice:"मात्रा और कीमत दर्ज करें",
         kg:"किलोग्राम",
         g:"ग्राम",
         L:"लीटर",
@@ -244,218 +269,6 @@ const quantityPresets = {
     Bottles:[1,2,3,5,6,12]
 };
 
-/* ===================== SUGGESTED GROCERY PRICES ===================== */
-
-// Approximate reference prices in INR.
-// kg = price per kilogram
-// L = price per litre
-// each = price per piece / packet / bottle
-
-const suggestedPriceRates = {
-    atta:          { kg: 52 },
-    "arhar-dal":   { kg: 180 },
-    apple:         { kg: 160 },
-    banana:        { kg: 60 },
-    besan:         { kg: 100 },
-    beans:         { kg: 80 },
-    bread:         { each: 40 },
-    butter:        { kg: 630 },
-    cabbage:       { kg: 40 },
-    carrot:        { kg: 60 },
-    cauliflower:   { kg: 50 },
-    "chana-dal":   { kg: 110 },
-    chilli:        { kg: 80 },
-    coconut:       { each: 40 },
-    curd:          { kg: 90 },
-    dates:         { kg: 220 },
-    detergent:     { kg: 160 },
-    egg:           { each: 8 },
-    fish:          { kg: 250 },
-    flour:         { kg: 45 },
-    garlic:        { kg: 200 },
-    ginger:        { kg: 100 },
-    ghee:          { kg: 720, L: 750 },
-    "green-peas":  { kg: 80 },
-    honey:         { kg: 350 },
-    "idli-rice":   { kg: 60 },
-    jaggery:       { kg: 80 },
-    "kidney-beans":{ kg: 140 },
-    lemon:         { kg: 100 },
-    lentils:       { kg: 100 },
-    milk:          { kg: 62, L: 62 },
-    "moong-dal":   { kg: 130 },
-    "mustard-oil": { kg: 221, L: 242 },
-    noodles:       { each: 15 },
-    namkeen:       { kg: 180 },
-    onion:         { kg: 60 },
-    orange:        { kg: 80 },
-    oil:           { kg: 190, L: 190 },
-    potato:        { kg: 25 },
-    paneer:        { kg: 400 },
-    papaya:        { kg: 40 },
-    peas:          { kg: 80 },
-    peanuts:       { kg: 140 },
-    poha:          { kg: 80 },
-    rice:          { kg: 42 },
-    rajma:         { kg: 140 },
-    salt:          { kg: 30 },
-    sugar:         { kg: 65 },
-    semolina:      { kg: 55 },
-    spinach:       { kg: 40 },
-    soybean:       { kg: 120 },
-    soap:          { each: 35 },
-    shampoo:       { each: 180 },
-    tea:           { kg: 300 },
-    tomato:        { kg: 40 },
-    turmeric:      { kg: 400 },
-    "toor-dal":    { kg: 180 },
-    vermicelli:    { kg: 80 },
-    wheat:         { kg: 40 },
-    "water-bottle":{ each: 20 },
-    yogurt:        { kg: 100 }
-};
-
-/* ===================== ASSAM PRICE REFERENCE ===================== */
-
-let priceReferenceData = null;
-
-async function loadPriceReference() {
-    try {
-        const response = await fetch("./prices.json", {
-            cache: "no-store"
-        });
-
-        if (!response.ok) {
-            throw new Error("Price file could not be loaded.");
-        }
-
-        const data = await response.json();
-
-        if (!data.prices || typeof data.prices !== "object") {
-            throw new Error("Invalid price file format.");
-        }
-
-        Object.entries(data.prices).forEach(([itemId, rates]) => {
-            if (!rates || typeof rates !== "object") return;
-
-            const validRates = {};
-
-            Object.entries(rates).forEach(([unit, value]) => {
-                const price = Number(value);
-
-                if (
-                    ["kg", "L", "each"].includes(unit) &&
-                    Number.isFinite(price) &&
-                    price > 0
-                ) {
-                    validRates[unit] = price;
-                }
-            });
-
-            if (Object.keys(validRates).length) {
-                suggestedPriceRates[itemId] = {
-                    ...(suggestedPriceRates[itemId] || {}),
-                    ...validRates
-                };
-            }
-        });
-
-        priceReferenceData = data;
-
-        console.log("Assam price reference loaded:", data);
-
-    } catch (error) {
-        console.warn(
-            "Using built-in grocery price estimates:",
-            error
-        );
-    }
-}
-
-function calculateSuggestedPrice(itemId, quantity, unit) {
-    const rates = suggestedPriceRates[itemId];
-
-    if (!rates) return null;
-
-    let rate;
-    let multiplier;
-
-    if (unit === "kg") {
-        rate = rates.kg;
-        multiplier = quantity;
-    } else if (unit === "g") {
-        rate = rates.kg;
-        multiplier = quantity / 1000;
-    } else if (unit === "L") {
-        rate = rates.L ?? rates.kg;
-        multiplier = quantity;
-    } else if (unit === "ml") {
-        rate = rates.L ?? rates.kg;
-        multiplier = quantity / 1000;
-    } else {
-        rate = rates.each;
-        multiplier = unit === "Dozen"
-            ? quantity * 12
-            : quantity;
-    }
-
-    if (rate === undefined) return null;
-
-    return Math.round(rate * multiplier * 100) / 100;
-}
-/* ===================== PRICE REFERENCE DISPLAY ===================== */
-
-function updatePriceReferenceDisplay() {
-    const priceText = document.getElementById("priceReferenceText");
-    const updatedText = document.getElementById("priceReferenceUpdated");
-
-    if (!priceText || !updatedText) return;
-
-    if (priceReferenceData) {
-        priceText.textContent =
-            priceReferenceData.source || "Assam local market reference prices";
-
-        if (priceReferenceData.lastUpdated) {
-            updatedText.textContent =
-                "Last updated: " + priceReferenceData.lastUpdated;
-        } else {
-            updatedText.textContent =
-                "Reference date: Not yet provided";
-        }
-    } else {
-        priceText.textContent =
-            "Using built-in approximate price estimates.";
-
-        updatedText.textContent =
-            "Assam price reference file could not be loaded.";
-    }
-}
-
-/* ===================== REFRESH PRICE REFERENCE ===================== */
-
-async function refreshPriceReference() {
-    const button = document.getElementById("refreshPricesButton");
-
-    if (button) {
-        button.disabled = true;
-        button.textContent = "Refreshing...";
-    }
-
-    await loadPriceReference();
-    updatePriceReferenceDisplay();
-
-    if (button) {
-        button.disabled = false;
-        button.textContent = "Refresh Prices";
-    }
-}
-
-const refreshPricesButton =
-    document.getElementById("refreshPricesButton");
-
-if (refreshPricesButton) {
-    refreshPricesButton.addEventListener("click", refreshPriceReference);
-}
 
 /* ===================== 5. APPLICATION STATE ===================== */
 
@@ -501,6 +314,7 @@ function getItemName(item) {
     if (item.names) {
         return item.names[selectedLanguage] || item.names.en || "";
     }
+
     return item.name || "";
 }
 
@@ -515,11 +329,16 @@ function escapeHTML(value) {
 }
 
 function formatCurrency(value) {
+    const amount = Math.round(
+        (Number(value) + Number.EPSILON) * 100
+    ) / 100;
+
     return new Intl.NumberFormat("en-IN", {
         style:"currency",
         currency:"INR",
+        minimumFractionDigits:2,
         maximumFractionDigits:2
-    }).format(Number(value) || 0);
+    }).format(Number.isFinite(amount) ? amount : 0);
 }
 
 function generateId() {
@@ -529,22 +348,6 @@ function generateId() {
 
 function normalizeName(value) {
     return String(value || "").trim().toLocaleLowerCase();
-}
-
-function getDefaultNames(item) {
-    if (item.names) {
-        return {
-            en: item.names.en || "",
-            as: item.names.as || "",
-            hi: item.names.hi || ""
-        };
-    }
-
-    return {
-        en: item.name || "",
-        as: "",
-        hi: ""
-    };
 }
 
 
@@ -574,6 +377,7 @@ function loadData() {
                 purchased: Boolean(item.purchased)
             }))
             : [];
+
     } catch (error) {
         console.error("Grocery list loading error:", error);
         groceryList = [];
@@ -677,9 +481,28 @@ function renderGroceryItems() {
 }
 
 
-/* ===================== 14. ITEM POPUP ===================== */
+/* ===================== 12. PRICE MULTIPLIERS ===================== */
+
+function getPriceMultiplier(unit) {
+    if (unit === "g" || unit === "ml") return 0.001;
+    if (unit === "Dozen") return 12;
+    return 1;
+}
+
+function calculateItemTotal(item) {
+    const quantity = Number(item.quantity);
+    const price = Number(item.currentPrice);
+
+    const total = quantity * price * getPriceMultiplier(item.unit);
+
+    return Math.round((total + Number.EPSILON) * 100) / 100;
+}
+
+
+/* ===================== 13. ITEM POPUP ===================== */
 
 function openItemForm(databaseItem = null, existingItem = null) {
+
     const isEditing = Boolean(existingItem?.id);
 
     const itemName = existingItem
@@ -691,71 +514,87 @@ function openItemForm(databaseItem = null, existingItem = null) {
     const currentUnit = existingItem?.unit ||
         databaseItem?.defaultUnit || "kg";
 
+    document.getElementById("groceryItemModal")?.remove();
+
     const modal = document.createElement("div");
+
     modal.id = "groceryItemModal";
     modal.className = "grocery-modal";
 
-    document.getElementById("groceryItemModal")?.remove();
-
     modal.innerHTML = `
         <div class="grocery-modal-content">
+
             <h2>${escapeHTML(itemName)}</h2>
 
             <label>${escapeHTML(t("quantity"))}</label>
-            <input type="number" id="itemQuantity"
-                min="0.01" step="any"
-                value="${existingItem?.quantity ?? 1}">
+
+            <input
+                type="number"
+                id="itemQuantity"
+                min="0.01"
+                step="any"
+                value="${existingItem?.quantity ?? 1}"
+            >
 
             <label>${escapeHTML(t("unit"))}</label>
+
             <div class="unit-options" id="unitChoices">
                 ${unitOptions.map(unit => `
-                    <button type="button"
+                    <button
+                        type="button"
                         class="unit-choice ${unit === currentUnit ? "active" : ""}"
-                        data-unit="${unit}">
-                        ${escapeHTML(unit)}
+                        data-unit="${unit}"
+                    >
+                        ${escapeHTML(t(unit))}
                     </button>
                 `).join("")}
             </div>
 
             <label>${escapeHTML(t("quantity"))}</label>
+
             <div class="quantity-presets" id="quantityPresets"></div>
 
             <div class="price-entry-box">
-                <label id="unitPriceLabel">Price per kg (₹)</label>
-                <input type="number" id="currentPrice"
-                    min="0" step="0.01"
-                    placeholder="Enter actual unit price"
-                    value="${existingItem ? Number(existingItem.currentPrice) : ""}">
-                <small id="unitPriceHint">
-                    Enter the actual price per kilogram.
-                </small>
-            </div>
 
-            <div class="budget-calculator">
-                <h3>What can I get for my budget?</h3>
+                <label id="unitPriceLabel"></label>
 
-                <label>My budget (₹)</label>
-                <input type="number" id="budgetAmount"
-                    min="0.01" step="0.01" value="10">
+                <input
+                    type="number"
+                    id="currentPrice"
+                    min="0"
+                    step="any"
+                    placeholder="Enter actual price"
+                    value="${existingItem && Number(existingItem.currentPrice) > 0
+                        ? escapeHTML(existingItem.currentPrice)
+                        : ""}"
+                >
 
-                <div id="budgetResult">
-                    Enter the unit price to calculate.
-                </div>
+                <small id="unitPriceHint"></small>
+
             </div>
 
             <div class="price-summary">
-                <strong>Calculated item cost:</strong>
-                <div id="calculatedItemTotal">₹0.00</div>
+
+                <strong>${escapeHTML(t("calculatedCost"))}:</strong>
+
+                <div id="calculatedItemTotal">
+                    ₹0.00
+                </div>
+
             </div>
 
             <div class="modal-actions">
+
                 <button type="button" id="saveGroceryItem">
                     ${escapeHTML(isEditing ? t("update") : t("save"))}
                 </button>
+
                 <button type="button" id="cancelGroceryItem">
                     ${escapeHTML(t("cancel"))}
                 </button>
+
             </div>
+
         </div>
     `;
 
@@ -763,110 +602,81 @@ function openItemForm(databaseItem = null, existingItem = null) {
 
     const quantityInput = modal.querySelector("#itemQuantity");
     const priceInput = modal.querySelector("#currentPrice");
-    const budgetInput = modal.querySelector("#budgetAmount");
     const presetsContainer = modal.querySelector("#quantityPresets");
+
     const unitPriceLabel = modal.querySelector("#unitPriceLabel");
     const unitPriceHint = modal.querySelector("#unitPriceHint");
-    const budgetResult = modal.querySelector("#budgetResult");
     const totalDisplay = modal.querySelector("#calculatedItemTotal");
+
     const unitButtons = modal.querySelectorAll(".unit-choice");
 
     let selectedUnit = currentUnit;
 
-    function getMultiplier(unit) {
-        if (unit === "g" || unit === "ml") return 0.001;
-        if (unit === "Dozen") return 12;
-        return 1;
-    }
 
-    function getPriceUnit(unit) {
-        if (unit === "kg" || unit === "g") return "kg";
-        if (unit === "L" || unit === "ml") return "litre";
-        if (unit === "Dozen") return "piece";
-        return "piece";
-    }
+    /* ---------- PRICE LABEL ---------- */
 
     function updatePriceLabel() {
-        const priceUnit = getPriceUnit(selectedUnit);
 
-        unitPriceLabel.textContent = `Price per ${priceUnit} (₹)`;
+        if (selectedUnit === "kg" || selectedUnit === "g") {
+            unitPriceLabel.textContent = t("priceKg");
+            unitPriceHint.textContent = t("hintKg");
 
-        if (priceUnit === "kg") {
-            unitPriceHint.textContent =
-                "Enter the price for 1 kilogram. This rate will not change when you select grams.";
-        } else if (priceUnit === "litre") {
-            unitPriceHint.textContent =
-                "Enter the price for 1 litre. This rate will not change when you select millilitres.";
+        } else if (selectedUnit === "L" || selectedUnit === "ml") {
+            unitPriceLabel.textContent = t("priceLitre");
+            unitPriceHint.textContent = t("hintLitre");
+
         } else {
-            unitPriceHint.textContent =
-                "Enter the price for one individual piece, packet or bottle.";
+            unitPriceLabel.textContent = t("priceEach");
+            unitPriceHint.textContent = t("hintEach");
         }
     }
 
+
+    /* ---------- CALCULATE ITEM COST ---------- */
+
     function calculateTotal() {
+
         const quantity = Number(quantityInput.value);
         const rate = Number(priceInput.value);
 
         if (
-            !Number.isFinite(quantity) || quantity <= 0 ||
-            !Number.isFinite(rate) || rate < 0 ||
+            !Number.isFinite(quantity) ||
+            quantity <= 0 ||
+            !Number.isFinite(rate) ||
+            rate < 0 ||
             priceInput.value.trim() === ""
         ) {
             return null;
         }
 
-        return quantity * rate * getMultiplier(selectedUnit);
+        const total =
+            quantity * rate * getPriceMultiplier(selectedUnit);
+
+        return Math.round((total + Number.EPSILON) * 100) / 100;
     }
 
-    function calculateBudget() {
-        const budget = Number(budgetInput.value);
-        const rate = Number(priceInput.value);
-
-        if (
-            !Number.isFinite(budget) || budget <= 0 ||
-            !Number.isFinite(rate) || rate <= 0 ||
-            priceInput.value.trim() === ""
-        ) {
-            budgetResult.textContent =
-                "Enter a valid budget and unit price.";
-            return;
-        }
-
-        const baseQuantity = budget / rate;
-
-        let result;
-
-        if (selectedUnit === "kg" || selectedUnit === "g") {
-            const grams = baseQuantity * 1000;
-            result = `${grams.toFixed(2)} grams`;
-        } else if (selectedUnit === "L" || selectedUnit === "ml") {
-            const millilitres = baseQuantity * 1000;
-            result = `${millilitres.toFixed(2)} ml`;
-        } else if (selectedUnit === "Dozen") {
-            result = `${(baseQuantity).toFixed(2)} pieces`;
-        } else {
-            result = `${baseQuantity.toFixed(2)} ${selectedUnit.toLowerCase()}`;
-        }
-
-        budgetResult.textContent =
-            `For ${formatCurrency(budget)}, you can get approximately ${result}.`;
-    }
 
     function updateCalculations() {
+
         const total = calculateTotal();
 
         totalDisplay.textContent =
-            total === null ? "Enter quantity and price" : formatCurrency(total);
-
-        calculateBudget();
+            total === null
+                ? t("enterPrice")
+                : formatCurrency(total);
     }
 
+
+    /* ---------- QUANTITY PRESETS ---------- */
+
     function renderPresets() {
+
         presetsContainer.innerHTML = "";
 
-        const presets = quantityPresets[selectedUnit] || [1, 2, 3, 5];
+        const presets = quantityPresets[selectedUnit] || [1,2,3,5];
 
         presets.forEach(quantity => {
+
             const button = document.createElement("button");
 
             button.type = "button";
@@ -878,12 +688,14 @@ function openItemForm(databaseItem = null, existingItem = null) {
             }
 
             button.addEventListener("click", () => {
+
                 quantityInput.value = quantity;
 
                 presetsContainer.querySelectorAll("button")
                     .forEach(btn => btn.classList.remove("active"));
 
                 button.classList.add("active");
+
                 updateCalculations();
             });
 
@@ -891,8 +703,14 @@ function openItemForm(databaseItem = null, existingItem = null) {
         });
     }
 
+
+    /* ---------- UNIT SELECTION ---------- */
+
     unitButtons.forEach(button => {
+
         button.addEventListener("click", () => {
+
+            const previousUnit = selectedUnit;
             selectedUnit = button.dataset.unit;
 
             unitButtons.forEach(btn => {
@@ -902,8 +720,30 @@ function openItemForm(databaseItem = null, existingItem = null) {
                 );
             });
 
-            quantityInput.value =
-                selectedUnit === "g" || selectedUnit === "ml" ? 500 : 1;
+            // Set a suitable starting quantity for the selected unit.
+            if (
+                selectedUnit === "g" ||
+                selectedUnit === "ml"
+            ) {
+                quantityInput.value = 500;
+            } else {
+                quantityInput.value = 1;
+            }
+
+            // Keep the entered price when switching between
+            // kg and g, or between litres and millilitres.
+            // Clear it when changing to a different price category.
+            const previousCategory =
+                ["kg","g"].includes(previousUnit) ? "weight" :
+                ["L","ml"].includes(previousUnit) ? "liquid" : "each";
+
+            const newCategory =
+                ["kg","g"].includes(selectedUnit) ? "weight" :
+                ["L","ml"].includes(selectedUnit) ? "liquid" : "each";
+
+            if (previousCategory !== newCategory) {
+                priceInput.value = "";
+            }
 
             updatePriceLabel();
             renderPresets();
@@ -911,25 +751,39 @@ function openItemForm(databaseItem = null, existingItem = null) {
         });
     });
 
+
+    /* ---------- INPUT EVENTS ---------- */
+
     quantityInput.addEventListener("input", () => {
+
         presetsContainer.querySelectorAll("button").forEach(button => {
+
             button.classList.toggle(
                 "active",
                 Number(button.textContent) === Number(quantityInput.value)
             );
+
         });
 
         updateCalculations();
     });
 
     priceInput.addEventListener("input", updateCalculations);
-    budgetInput.addEventListener("input", calculateBudget);
+
+
+    /* ---------- CANCEL ---------- */
 
     modal.querySelector("#cancelGroceryItem")
-        .addEventListener("click", () => modal.remove());
+        .addEventListener("click", () => {
+            modal.remove();
+        });
+
+
+    /* ---------- SAVE ITEM ---------- */
 
     modal.querySelector("#saveGroceryItem")
         .addEventListener("click", () => {
+
             const quantity = Number(quantityInput.value);
             const priceText = priceInput.value.trim();
             const unitPrice = Number(priceText);
@@ -945,17 +799,19 @@ function openItemForm(databaseItem = null, existingItem = null) {
                 !Number.isFinite(unitPrice) ||
                 unitPrice <= 0
             ) {
-                alert("Please enter a valid price per unit.");
+                alert(t("invalidPrice"));
                 priceInput.focus();
                 return;
             }
 
             if (isEditing) {
+
                 const index = groceryList.findIndex(
                     item => item.id === existingItem.id
                 );
 
                 if (index !== -1) {
+
                     groceryList[index] = {
                         ...groceryList[index],
                         quantity,
@@ -963,7 +819,9 @@ function openItemForm(databaseItem = null, existingItem = null) {
                         currentPrice: unitPrice
                     };
                 }
+
             } else {
+
                 groceryList.push({
                     id: generateId(),
                     databaseId: databaseItem?.id || null,
@@ -974,6 +832,7 @@ function openItemForm(databaseItem = null, existingItem = null) {
                     currentPrice: unitPrice,
                     purchased: false
                 });
+
             }
 
             saveData();
@@ -981,16 +840,19 @@ function openItemForm(databaseItem = null, existingItem = null) {
             modal.remove();
         });
 
+
+    /* ---------- INITIAL MODAL DISPLAY ---------- */
+
     updatePriceLabel();
     renderPresets();
     updateCalculations();
 }
 
 
-
-/* ===================== 15. QUICK CUSTOM ITEM ===================== */
+/* ===================== 14. QUICK CUSTOM ITEM ===================== */
 
 function addCustomItem() {
+
     if (!customItemInput) return;
 
     const name = customItemInput.value.trim();
@@ -1018,12 +880,14 @@ if (addCustomItemButton) {
 
 if (customItemInput) {
     customItemInput.addEventListener("keydown", event => {
-        if (event.key === "Enter") addCustomItem();
+        if (event.key === "Enter") {
+            addCustomItem();
+        }
     });
 }
 
 
-/* ===================== 16. VOICE INPUT ===================== */
+/* ===================== 15. VOICE INPUT ===================== */
 
 const SpeechRecognition =
     window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -1032,9 +896,9 @@ let speechRecognition = null;
 let isListening = false;
 
 const speechLanguages = {
-    en: "en-IN",
-    as: "as-IN",
-    hi: "hi-IN"
+    en:"en-IN",
+    as:"as-IN",
+    hi:"hi-IN"
 };
 
 function setVoiceStatus(message) {
@@ -1044,6 +908,7 @@ function setVoiceStatus(message) {
 }
 
 function startVoiceInput() {
+
     if (!SpeechRecognition) {
         setVoiceStatus(
             "Voice input is not supported in this browser. Please use Google Chrome."
@@ -1057,48 +922,77 @@ function startVoiceInput() {
     }
 
     speechRecognition = new SpeechRecognition();
-    speechRecognition.lang = speechLanguages[selectedLanguage] || "en-IN";
+
+    speechRecognition.lang =
+        speechLanguages[selectedLanguage] || "en-IN";
+
     speechRecognition.continuous = false;
     speechRecognition.interimResults = false;
     speechRecognition.maxAlternatives = 1;
 
     speechRecognition.onstart = () => {
+
         isListening = true;
+
         if (voiceInputButton) {
             voiceInputButton.classList.add("listening");
             voiceInputButton.textContent = "🔴 Listening...";
         }
+
         setVoiceStatus("Listening... Please speak the grocery item.");
     };
 
     speechRecognition.onresult = event => {
-        const transcript = event.results?.[0]?.[0]?.transcript?.trim();
+
+        const transcript =
+            event.results?.[0]?.[0]?.transcript?.trim();
 
         if (transcript && customItemInput) {
+
             customItemInput.value = transcript;
             customItemInput.focus();
-            setVoiceStatus("Recognised: " + transcript + ". Press Add to List.");
+
+            setVoiceStatus(
+                "Recognised: " + transcript + ". Press Add to List."
+            );
+
         } else {
-            setVoiceStatus("Sorry, no item was recognised. Please try again.");
+
+            setVoiceStatus(
+                "Sorry, no item was recognised. Please try again."
+            );
         }
     };
 
     speechRecognition.onerror = event => {
+
         const messages = {
-            "not-allowed": "Microphone permission was denied. Please allow microphone access.",
-            "service-not-allowed": "Speech recognition service is unavailable.",
-            "no-speech": "No speech detected. Please try again.",
-            "audio-capture": "No microphone was detected.",
-            "network": "A network error occurred during voice recognition."
+            "not-allowed":
+                "Microphone permission was denied. Please allow microphone access.",
+
+            "service-not-allowed":
+                "Speech recognition service is unavailable.",
+
+            "no-speech":
+                "No speech detected. Please try again.",
+
+            "audio-capture":
+                "No microphone was detected.",
+
+            "network":
+                "A network error occurred during voice recognition."
         };
 
         setVoiceStatus(
-            messages[event.error] || "Voice input failed. Please try again."
+            messages[event.error] ||
+            "Voice input failed. Please try again."
         );
     };
 
     speechRecognition.onend = () => {
+
         isListening = false;
+
         if (voiceInputButton) {
             voiceInputButton.classList.remove("listening");
             voiceInputButton.textContent = "🎤 Voice";
@@ -1106,10 +1000,17 @@ function startVoiceInput() {
     };
 
     try {
+
         speechRecognition.start();
+
     } catch (error) {
+
         isListening = false;
-        setVoiceStatus("Unable to start voice input. Please try again.");
+
+        setVoiceStatus(
+            "Unable to start voice input. Please try again."
+        );
+
         console.error("Voice recognition error:", error);
     }
 }
@@ -1119,44 +1020,32 @@ if (voiceInputButton) {
 }
 
 
-/* ===================== 17. PRICE CALCULATIONS ===================== */
-
-function getPriceMultiplier(unit) {
-    if (unit === "g" || unit === "ml") return 0.001;
-    if (unit === "Dozen") return 12;
-    return 1;
-}
-
-function calculateItemTotal(item) {
-    const total =
-        Number(item.quantity) *
-        Number(item.currentPrice) *
-        getPriceMultiplier(item.unit);
-
-    return Math.round((total + Number.EPSILON) * 100) / 100;
-}
-
-
-/* ===================== 18. RENDER SHOPPING LIST ===================== */
+/* ===================== 16. RENDER SHOPPING LIST ===================== */
 
 function renderGroceryList() {
+
     if (!groceryListContainer) return;
 
     groceryListContainer.innerHTML = "";
 
     if (!groceryList.length) {
+
         groceryListContainer.innerHTML =
             `<p class="empty-list">${escapeHTML(t("emptyList"))}</p>`;
+
     }
 
     groceryList.forEach(item => {
+
         const row = document.createElement("div");
+
         row.className = "grocery-list-item";
 
         const name = getItemName(item);
         const total = calculateItemTotal(item);
 
         row.innerHTML = `
+
             <div class="grocery-item-main">
 
                 <label class="grocery-item-check">
@@ -1175,7 +1064,8 @@ function renderGroceryList() {
                 </label>
 
                 <div class="grocery-item-details">
-                    ${escapeHTML(item.quantity)} ${escapeHTML(item.unit)}
+                    ${escapeHTML(item.quantity)}
+                    ${escapeHTML(t(item.unit) || item.unit)}
                     × ${formatCurrency(item.currentPrice)}
                 </div>
 
@@ -1191,13 +1081,17 @@ function renderGroceryList() {
                     type="button"
                     class="edit-item"
                     data-id="${escapeHTML(item.id)}"
-                >✏️ ${escapeHTML(t("edit"))}</button>
+                >
+                    ✏️ ${escapeHTML(t("edit"))}
+                </button>
 
                 <button
                     type="button"
                     class="delete-item"
                     data-id="${escapeHTML(item.id)}"
-                >🗑️ ${escapeHTML(t("delete"))}</button>
+                >
+                    🗑️ ${escapeHTML(t("delete"))}
+                </button>
 
             </div>
         `;
@@ -1210,41 +1104,54 @@ function renderGroceryList() {
 }
 
 
-/* ===================== 19. LIST EVENTS ===================== */
+/* ===================== 17. LIST EVENTS ===================== */
 
 function attachListEvents() {
+
     groceryListContainer
         .querySelectorAll(".purchase-checkbox")
         .forEach(checkbox => {
+
             checkbox.addEventListener("change", () => {
+
                 const item = groceryList.find(
                     entry => entry.id === checkbox.dataset.id
                 );
 
                 if (item) {
+
                     item.purchased = checkbox.checked;
+
                     saveData();
                     renderGroceryList();
                 }
             });
         });
 
+
     groceryListContainer
         .querySelectorAll(".edit-item")
         .forEach(button => {
+
             button.addEventListener("click", () => {
+
                 const item = groceryList.find(
                     entry => entry.id === button.dataset.id
                 );
 
-                if (item) openItemForm(null, item);
+                if (item) {
+                    openItemForm(null, item);
+                }
             });
         });
+
 
     groceryListContainer
         .querySelectorAll(".delete-item")
         .forEach(button => {
+
             button.addEventListener("click", () => {
+
                 groceryList = groceryList.filter(
                     item => item.id !== button.dataset.id
                 );
@@ -1256,9 +1163,10 @@ function attachListEvents() {
 }
 
 
-/* ===================== 20. TOTALS ===================== */
+/* ===================== 18. TOTALS ===================== */
 
 function updateTotals() {
+
     const total = groceryList.reduce(
         (sum,item) => sum + calculateItemTotal(item),
         0
@@ -1282,14 +1190,18 @@ function updateTotals() {
 }
 
 
-/* ===================== 21. CLEAR LIST ===================== */
+/* ===================== 19. CLEAR LIST ===================== */
 
 if (clearListButton) {
+
     clearListButton.addEventListener("click", () => {
+
         if (!groceryList.length) return;
 
         if (confirm(t("confirmClear"))) {
+
             groceryList = [];
+
             saveData();
             renderGroceryList();
         }
@@ -1297,21 +1209,23 @@ if (clearListButton) {
 }
 
 
-/* ===================== 22. SHARE TEXT ===================== */
+/* ===================== 20. SHARE TEXT ===================== */
 
 function generateShareText() {
+
     const lines = [];
 
     lines.push(t("myListTitle"));
     lines.push("------------------------");
 
     groceryList.forEach((item,index) => {
+
         lines.push(
             `${index + 1}. ${item.purchased ? "✓ " : ""}${getItemName(item)}`
         );
 
         lines.push(
-            `   ${item.quantity} ${item.unit} | ${formatCurrency(calculateItemTotal(item))}`
+            `   ${item.quantity} ${t(item.unit) || item.unit} | ${formatCurrency(calculateItemTotal(item))}`
         );
     });
 
@@ -1329,10 +1243,12 @@ function generateShareText() {
 }
 
 
-/* ===================== 23. MOBILE SHARE ===================== */
+/* ===================== 21. MOBILE SHARE ===================== */
 
 if (shareButton) {
+
     shareButton.addEventListener("click", async () => {
+
         if (!groceryList.length) {
             alert(t("emptyList"));
             return;
@@ -1341,21 +1257,31 @@ if (shareButton) {
         const shareText = generateShareText();
 
         if (navigator.share) {
+
             try {
+
                 await navigator.share({
-                    title: t("myListTitle"),
-                    text: shareText
+                    title:t("myListTitle"),
+                    text:shareText
                 });
+
             } catch (error) {
+
                 if (error.name !== "AbortError") {
                     console.error("Share error:", error);
                 }
             }
+
         } else {
+
             try {
+
                 await navigator.clipboard.writeText(shareText);
+
                 alert("List copied. You can paste it anywhere.");
+
             } catch (error) {
+
                 window.prompt("Copy your grocery list:", shareText);
             }
         }
@@ -1363,10 +1289,12 @@ if (shareButton) {
 }
 
 
-/* ===================== 24. WHATSAPP ===================== */
+/* ===================== 22. WHATSAPP ===================== */
 
 if (whatsappButton) {
+
     whatsappButton.addEventListener("click", () => {
+
         if (!groceryList.length) {
             alert(t("emptyList"));
             return;
@@ -1383,10 +1311,12 @@ if (whatsappButton) {
 }
 
 
-/* ===================== 25. PRINT / PDF ===================== */
+/* ===================== 23. PRINT / PDF ===================== */
 
 if (printButton) {
+
     printButton.addEventListener("click", () => {
+
         if (!groceryList.length) {
             alert(t("emptyList"));
             return;
@@ -1397,41 +1327,44 @@ if (printButton) {
 }
 
 
-/* ===================== 26. LANGUAGE SELECTOR ===================== */
+/* ===================== 24. LANGUAGE SELECTOR ===================== */
 
 if (languageSelect) {
+
     languageSelect.addEventListener("change", function() {
+
         selectedLanguage = translations[this.value]
             ? this.value
             : "en";
 
-        selectedLetter = alphabetDatabase[selectedLanguage][0];
+        selectedLetter =
+            alphabetDatabase[selectedLanguage][0];
 
         updatePageLanguage();
     });
 }
 
 
-/* ===================== 27. INITIALIZE ===================== */
-
+/* ===================== 25. INITIALIZE ===================== */
 
 function initializeApp() {
+
     loadData();
 
     if (languageSelect) {
+
         selectedLanguage = translations[languageSelect.value]
             ? languageSelect.value
             : "en";
     }
 
-    selectedLetter = alphabetDatabase[selectedLanguage][0];
+    selectedLetter =
+        alphabetDatabase[selectedLanguage][0];
 
     updatePageLanguage();
-   
 }
 
 initializeApp();
-
 
 
 /* ============================================================
