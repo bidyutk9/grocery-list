@@ -679,9 +679,6 @@ function renderGroceryItems() {
 
 /* ===================== 14. ITEM POPUP ===================== */
 
-
-function openItemForm(databaseItem = null, existingItem = null) {
-    
 function openItemForm(databaseItem = null, existingItem = null) {
     const isEditing = Boolean(existingItem?.id);
 
@@ -1429,9 +1426,7 @@ function initializeApp() {
     selectedLetter = alphabetDatabase[selectedLanguage][0];
 
     updatePageLanguage();
-
-    renderAlphabet();
-    renderGroceryItems();
+   
 }
 
 initializeApp();
