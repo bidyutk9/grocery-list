@@ -1,6 +1,7 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,180 +9,276 @@
 
     <title>Smart Grocery List | BIDYUTSCREATIONS</title>
 
-    <meta name="description" content="A multilingual smart grocery list and price tracker.">
+    <meta name="description" content="A multilingual smart grocery list and price tracker by BIDYUTSCREATIONS. Organise grocery items, calculate costs and manage shopping expenses in English, Assamese and Hindi.">
+
+    <meta name="author" content="Bidyut Kalita">
 
     <link rel="stylesheet" href="style.css">
+
 </head>
 
 <body>
 
-<header class="header">
-    <div class="brand">BIDYUTSCREATIONS</div>
-    <h1 id="appTitle">Smart Grocery List</h1>
-    <p id="appSubtitle">Organise your shopping. Track your expenses.</p>
-</header>
+    <!-- ================= HEADER ================= -->
 
-<main class="container">
+    <header class="header">
 
-    <!-- LANGUAGE -->
-    <section class="language-section">
-        <label for="language">Language</label>
-
-        <select id="language">
-            <option value="en">English</option>
-            <option value="as">অসমীয়া</option>
-            <option value="hi">हिन्दी</option>
-        </select>
-    </section>
-
-    <!-- GROCERY DATABASE -->
-    <section class="card">
-
-        <h2 id="selectHeading">Select Grocery Items</h2>
-
-        <div id="alphabet" class="alphabet"></div>
-
-        <div id="groceryItems" class="grocery-grid"></div>
-        <!-- ASSAM PRICE REFERENCE STATUS -->
-<div class="price-reference-panel">
-
-    <div class="price-reference-info">
-        <strong>Assam Price Reference</strong>
-
-        <p id="priceReferenceText">
-            Loading price reference...
-        </p>
-
-        <small id="priceReferenceUpdated">
-            Reference date: Not available
-        </small>
-    </div>
-
-    <button
-        type="button"
-        id="refreshPricesButton">
-        Refresh Prices
-    </button>
-
-</div>
-
-        <!-- CUSTOM ITEM WITH VOICE INPUT -->
-        <div class="custom-item">
-
-            <input
-                type="text"
-                id="customItem"
-                placeholder="Enter a grocery item"
-            >
-
-            <button type="button" id="voiceInput" class="voice-button">
-                🎤 Voice
-            </button>
-
-            <button type="button" id="addCustomItem">
-                + Add to List
-            </button>
-
+        <div class="brand">
+            BIDYUTSCREATIONS
         </div>
 
-        <p
-            id="voiceStatus"
-            class="voice-status"
-            aria-live="polite"
-        ></p>
+        <h1 id="appTitle">
+            Smart Grocery List
+        </h1>
 
-    </section>
+        <p id="appSubtitle">
+            Plan your shopping. Track your expenses.
+        </p>
 
-    <!-- GROCERY LIST -->
-    <section class="card">
+    </header>
 
-        <h2 id="listHeading">My Grocery List</h2>
 
-        <div id="groceryList">
-            <p class="empty-message">
-                Your grocery list is empty.
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <main class="container">
+
+
+        <!-- LANGUAGE SELECTOR -->
+
+        <section class="language-section">
+
+            <label for="language">
+                Language
+            </label>
+
+            <select id="language">
+
+                <option value="en">
+                    English
+                </option>
+
+                <option value="as">
+                    অসমীয়া
+                </option>
+
+                <option value="hi">
+                    हिन्दी
+                </option>
+
+            </select>
+
+        </section>
+
+
+        <!-- ================= GROCERY DATABASE ================= -->
+
+        <section class="card">
+
+            <h2 id="selectHeading">
+                Select Grocery Items
+            </h2>
+
+
+            <!-- ALPHABET SELECTOR -->
+
+            <div
+                id="alphabet"
+                class="alphabet"
+                aria-label="Select an alphabet"
+            ></div>
+
+
+            <!-- GROCERY ITEMS -->
+
+            <div
+                id="groceryItems"
+                class="grocery-grid"
+            ></div>
+
+
+            <!-- ================= CUSTOM ITEM ================= -->
+
+            <div class="custom-item">
+
+                <input
+                    type="text"
+                    id="customItem"
+                    placeholder="Enter a grocery item"
+                    autocomplete="off"
+                >
+
+                <button
+                    type="button"
+                    id="voiceInput"
+                    class="voice-button"
+                >
+                    🎤 Voice
+                </button>
+
+                <button
+                    type="button"
+                    id="addCustomItem"
+                >
+                    + Add to List
+                </button>
+
+            </div>
+
+
+            <!-- VOICE INPUT STATUS -->
+
+            <p
+                id="voiceStatus"
+                class="voice-status"
+                aria-live="polite"
+            ></p>
+
+        </section>
+
+
+
+        <!-- ================= GROCERY LIST ================= -->
+
+        <section class="card">
+
+            <h2 id="listHeading">
+                My Grocery List
+            </h2>
+
+
+            <!-- SELECTED ITEMS -->
+
+            <div id="groceryList">
+
+                <p class="empty-message">
+                    Your grocery list is empty.
+                </p>
+
+            </div>
+
+
+            <!-- GRAND TOTAL -->
+
+            <div class="total-section">
+
+                <span>
+                    Estimated Total
+                </span>
+
+                <strong id="grandTotal">
+                    ₹0.00
+                </strong>
+
+            </div>
+
+
+            <!-- ================= SHARING OPTIONS ================= -->
+
+            <div class="sharing-actions">
+
+                <button
+                    type="button"
+                    id="printList"
+                    class="share-button print-button"
+                >
+                    🖨️ Print / Save PDF
+                </button>
+
+
+                <button
+                    type="button"
+                    id="shareList"
+                    class="share-button"
+                >
+                    📤 Share Grocery List
+                </button>
+
+
+                <button
+                    type="button"
+                    id="whatsappList"
+                    class="share-button whatsapp-button"
+                >
+                    💬 Send via WhatsApp
+                </button>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================= SHOPPING SUMMARY ================= -->
+
+        <section class="card">
+
+            <h2>
+                Shopping Summary
+            </h2>
+
+
+            <p>
+                Total Items:
+                <strong id="totalItems">
+                    0
+                </strong>
             </p>
-        </div>
 
-        <div class="total-section">
-            <span>Estimated Total</span>
-            <strong id="grandTotal">₹0.00</strong>
-        </div>
 
-        <div class="sharing-actions">
+            <p>
+                Purchased:
+                <strong id="purchasedItems">
+                    0
+                </strong>
+            </p>
 
-            <button
-                type="button"
-                id="printList"
-                class="share-button print-button"
-            >
-                🖨️ Print / Save PDF
-            </button>
 
             <button
                 type="button"
-                id="shareList"
-                class="share-button"
+                id="clearList"
+                class="danger-button"
             >
-                📤 Share Grocery List
+                Clear Grocery List
             </button>
 
-            <button
-                type="button"
-                id="whatsappList"
-                class="share-button whatsapp-button"
-            >
-                💬 Send via WhatsApp
-            </button>
+        </section>
 
-        </div>
+    </main>
 
-    </section>
 
-    <!-- SHOPPING SUMMARY -->
-    <section class="card">
 
-        <h2>Shopping Summary</h2>
+    <!-- ================= FOOTER ================= -->
 
-        <p>
-            Total Items:
-            <strong id="totalItems">0</strong>
+    <footer>
+
+        <p class="copyright-notice">
+            © 2026 BIDYUTSCREATIONS. All Rights Reserved.
+        </p>
+
+
+        <p class="copyright-credit">
+            Created by Bidyut Kalita
+        </p>
+
+
+        <p class="copyright-warning">
+            Unauthorised copying, reproduction, redistribution,
+            modification or commercial reuse of this software
+            is prohibited without prior written permission.
         </p>
 
         <p>
-            Purchased:
-            <strong id="purchasedItems">0</strong>
+            Create • Inspire • Grow
         </p>
 
-        <button
-            type="button"
-            id="clearList"
-            class="danger-button"
-        >
-            Clear Grocery List
-        </button>
+    </footer>
 
-    </section>
 
-</main>
 
-<footer>
-    <p class="copyright-notice">
-    © 2026 BIDYUTSCREATIONS. All Rights Reserved.
-</p>
+    <!-- ================= JAVASCRIPT ================= -->
 
-<p class="copyright-credit">
-    Created by Bidyut Kalita
-</p>
-
-<p class="copyright-warning">
-    Unauthorised copying, reproduction, redistribution,
-    modification or commercial reuse of this software
-    is prohibited without prior written permission.
-</p>
-</footer>
-
-<script src="app.js"></script>
+    <script src="app.js"></script>
 
 </body>
+
 </html>
