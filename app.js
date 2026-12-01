@@ -70,9 +70,94 @@ const builtInGroceryDatabase = [
     ["toor-dal","Toor Dal","তুৰ দাইল","तूर दाल"],
     ["vermicelli","Vermicelli","চেৱৈ","सेवई"],
     ["wheat","Wheat","ঘেঁহু","गेहूं"],
-    ["water-bottle","Water Bottle","পানীৰ বটল","पानी की बोतल"],
-    ["yogurt","Yogurt","যোগাৰ্ট","योगर्ट"]
+    
+["water-bottle","Water Bottle","পানীৰ বটল","पानी की बोतल"],
+["yogurt","Yogurt","যোগাৰ্ট","योगर्ट"],
+
+/* VEGETABLES */
+["bitter-gourd","Bitter Gourd","কেৰেলা","करेला"],
+["bottle-gourd","Bottle Gourd","জাতিলাও","लौकी"],
+["brinjal","Brinjal","বেঙেনা","बैंगन"],
+["broccoli","Broccoli","ব্ৰকলি","ब्रोकली"],
+["capsicum","Capsicum","কেপচিকাম","शिमला मिर्च"],
+["cucumber","Cucumber","তিয়ঁহ","खीरा"],
+["drumstick","Drumstick","সজিনা","सहजन"],
+["ladies-finger","Ladies Finger","ভেণ্ডি","भिंडी"],
+["mushroom","Mushroom","ভেঁকুৰ","मशरूम"],
+["pumpkin","Pumpkin","ৰঙালাও","कद्दू"],
+["radish","Radish","মূলা","मूली"],
+["ridge-gourd","Ridge Gourd","জিকা","तुरई"],
+["sweet-potato","Sweet Potato","মিঠা আলু","शकरकंद"],
+["yam","Yam","কচু","जिमीकंद"],
+["beetroot","Beetroot","বীট","चुकंदर"],
+["coriander-leaves","Coriander Leaves","ধনিয়া পাত","हरा धनिया"],
+["curry-leaves","Curry Leaves","নিমখীয়া পাত","करी पत्ता"],
+["mint","Mint Leaves","পদিনা","पुदीना"],
+["spring-onion","Spring Onion","পিয়াঁজৰ পাত","हरा प्याज"],
+
+/* FRUITS */
+["grapes","Grapes","আঙুৰ","अंगूर"],
+["guava","Guava","মধুৰি","अमरूद"],
+["jackfruit","Jackfruit","কঁঠাল","कटहल"],
+["litchi","Litchi","লিচু","लीची"],
+["mango","Mango","আম","आम"],
+["pineapple","Pineapple","মাটিকঠাল","अनानास"],
+["pomegranate","Pomegranate","ডালিম","अनार"],
+["watermelon","Watermelon","তিয়ঁহীয়া","तरबूज"],
+["muskmelon","Muskmelon","খৰমুজ","खरबूजा"],
+["kiwi","Kiwi","কিউই","कीवी"],
+["strawberry","Strawberry","ষ্ট্ৰবেৰী","स्ट्रॉबेरी"],
+
+/* SPICES */
+["cumin","Cumin Seeds","জিৰা","जीरा"],
+["coriander-seeds","Coriander Seeds","ধনিয়া","धनिया"],
+["mustard-seeds","Mustard Seeds","সৰিয়হ","सरसों"],
+["fenugreek","Fenugreek Seeds","মেথি","मेथी"],
+["black-pepper","Black Pepper","জালুক","काली मिर्च"],
+["cardamom","Cardamom","ইলাচি","इलायची"],
+["cinnamon","Cinnamon","ডালচেনি","दालचीनी"],
+["cloves","Cloves","লং","लौंग"],
+["bay-leaf","Bay Leaf","তেজপাত","तेज पत्ता"],
+["red-chilli-powder","Red Chilli Powder","জলকীয়া গুড়ি","लाल मिर्च पाउडर"],
+["coriander-powder","Coriander Powder","ধনিয়া গুড়ি","धनिया पाउडर"],
+["cumin-powder","Cumin Powder","জিৰা গুড়ি","जीरा पाउडर"],
+["garam-masala","Garam Masala","গৰম মচলা","गरम मसाला"],
+
+/* PULSES AND GRAINS */
+["urad-dal","Urad Dal","মাটি মাহৰ দাইল","उड़द दाल"],
+["black-chana","Black Chickpeas","ক'লা বুট","काला चना"],
+["white-chana","White Chickpeas","বগা বুট","काबुली चना"],
+["masoor-whole","Whole Masoor","গোটা মচুৰ","साबुत मसूर"],
+["black-eyed-peas","Black-Eyed Peas","লোবিয়া","लोबिया"],
+["ragi","Ragi","মাণ্ডিয়া","रागी"],
+["oats","Oats","ওটছ","ओट्स"],
+["corn-flour","Corn Flour","মাকৈৰ গুড়ি","मक्के का आटा"],
+["sattu","Sattu","সাত্তু","सत्तू"],
+
+/* DAIRY AND OTHER FOOD */
+["cheese","Cheese","চীজ","चीज़"],
+["cream","Fresh Cream","ক্ৰীম","क्रीम"],
+["condensed-milk","Condensed Milk","ঘন গাখীৰ","कंडेंस्ड मिल्क"],
+["tofu","Tofu","টোফু","टोफू"],
+["soy-milk","Soy Milk","ছয়াবিনৰ গাখীৰ","सोया दूध"],
+["cornflakes","Cornflakes","কৰ্ণফ্লেক্স","कॉर्नफ्लेक्स"],
+["peanut-butter","Peanut Butter","বাদামৰ মাখন","पीनट बटर"],
+
+/* HOUSEHOLD ESSENTIALS */
+["dishwash-liquid","Dishwashing Liquid","বাচন ধোৱা তৰল","बर्तन धोने का लिक्विड"],
+["floor-cleaner","Floor Cleaner","মজিয়া পৰিষ্কাৰক","फ्लोर क्लीनर"],
+["toothpaste","Toothpaste","দাঁত মাজা পেষ্ট","टूथपेस्ट"],
+["toothbrush","Toothbrush","দাঁত মাজা ব্ৰাছ","टूथब्रश"],
+["washing-powder","Washing Powder","কাপোৰ ধোৱা গুড়ি","कपड़े धोने का पाउडर"],
+["tissue-paper","Tissue Paper","টিছ্যু পেপাৰ","टिश्यू पेपर"],
+["toilet-cleaner","Toilet Cleaner","শৌচাগাৰ পৰিষ্কাৰক","टॉयलेट क्लीनर"]
 ].map(([id,en,as,hi]) => ({
+    id,
+    names: {en,as,hi},
+    defaultUnit: "kg",
+    isCustom: false
+}));
+
     id,
     names: {en,as,hi},
     defaultUnit: "kg",
