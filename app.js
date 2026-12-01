@@ -127,7 +127,7 @@ const builtInGroceryDatabase = [
 
     // OIL, SUGAR AND OTHER ITEMS
     ["badam","Badam","বাদাম","बादाम"],
-    ["badam-papor","Badam Papad","বাদাম পাপৰ","बादाम पापड़"],
+    ["papad","Papad","পাপৰ","पापड़"],
     ["honey","Honey","মৌ","शहद"],
     ["jaggery","Jaggery","গুৰ","गुड़"],
     ["mustard-oil","Mustard Oil","সৰিয়হৰ তেল","सरसों का तेल"],
@@ -139,7 +139,7 @@ const builtInGroceryDatabase = [
     ["salt","Salt","নিমখ","नमक"],
     ["sugar","Sugar","চেনি","चीनी"],
     ["vermicelli","Vermicelli","চেৱৈ","सेवई"],
-    ["chira-gur","Chira and Gur","চিৰা-গুৰ","चिउड़ा-गुड़"],
+    ["chira","Chira","চিৰা","चिउड़ा"],
 
     // BEVERAGES
     ["coffee","Coffee","কফি","कॉफी"],
