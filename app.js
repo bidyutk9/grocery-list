@@ -1429,6 +1429,9 @@ function initializeApp() {
     selectedLetter = alphabetDatabase[selectedLanguage][0];
 
     updatePageLanguage();
+
+    renderAlphabet();
+    renderGroceryItems();
 }
 
 initializeApp();
