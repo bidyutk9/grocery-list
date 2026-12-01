@@ -12,6 +12,7 @@
 
 // Format: [unique ID, English, Assamese, Hindi]
 
+
 const builtInGroceryDatabase = [
 
     // BASIC GROCERY
@@ -29,7 +30,6 @@ const builtInGroceryDatabase = [
     ["masoor-whole","Whole Masoor","গোটা মচুৰ","साबुत मसूर"],
     ["moong-dal","Moong Dal","মগু দাইল","मूंग दाल"],
     ["oats","Oats","ওটছ","ओट्स"],
-    ["poha","Poha","চিৰা","पोहा"],
     ["rice","Rice","চাউল","चावल"],
     ["sattu","Sattu","সত্তু","सत्तू"],
     ["semolina","Suji","চুজি","सूजी"],
@@ -38,7 +38,6 @@ const builtInGroceryDatabase = [
     ["urad-dal","Urad Dal","মাটি মাহৰ দাইল","उड़द दाल"],
     ["wheat","Wheat","ঘেঁহু","गेहूं"],
     ["rajma","Rajma","ৰাজমাহ","राजमा"],
-    ["kidney-beans","Kidney Beans","ৰাজমাহ","राजमा"],
 
     // VEGETABLES
     ["beans","Beans","বীন","बीन्स"],
@@ -112,7 +111,6 @@ const builtInGroceryDatabase = [
     ["cheese","Cheese","চীজ","चीज"],
     ["condensed-milk","Condensed Milk","ঘন গাখীৰ","कंडेंस्ड मिल्क"],
     ["cream","Cream","ক্ৰীম","क्रीम"],
-    ["curd","Curd","দৈ","दही"],
     ["egg","Egg","কণী","अंडा"],
     ["fish","Fish","মাছ","मछली"],
     ["ghee","Ghee","ঘিউ","घी"],
@@ -129,7 +127,6 @@ const builtInGroceryDatabase = [
     ["badam","Badam","বাদাম","बादाम"],
     ["papad","Papad","পাপৰ","पापड़"],
     ["honey","Honey","মৌ","शहद"],
-    ["jaggery","Jaggery","গুৰ","गुड़"],
     ["mustard-oil","Mustard Oil","সৰিয়হৰ তেল","सरसों का तेल"],
     ["namkeen","Namkeen","নমকিন","नमकीन"],
     ["noodles","Noodles","নুডলছ","नूडल्स"],
@@ -139,7 +136,6 @@ const builtInGroceryDatabase = [
     ["salt","Salt","নিমখ","नमक"],
     ["sugar","Sugar","চেনি","चीनी"],
     ["vermicelli","Vermicelli","চেৱৈ","सेवई"],
-    ["chira","Chira","চিৰা","चिउड़ा"],
 
     // BEVERAGES
     ["coffee","Coffee","কফি","कॉफी"],
@@ -176,14 +172,8 @@ const builtInGroceryDatabase = [
     isCustom: false
 }));
 
-// Check for duplicate IDs during development.
-const groceryIds = builtInGroceryDatabase.map(item => item.id);
-
-if (new Set(groceryIds).size !== groceryIds.length) {
-    console.error("Duplicate grocery database IDs detected.");
-}
-
 const groceryDatabase = [...builtInGroceryDatabase];
+
 
 /* ===================== REMOVE DUPLICATE ITEMS ===================== */
 
