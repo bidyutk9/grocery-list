@@ -1025,6 +1025,9 @@ function openItemForm(databaseItem = null, existingItem = null) {
 
 /* ===================== 14. QUICK CUSTOM ITEM ===================== */
 
+
+/* ===================== 14. QUICK CUSTOM ITEM ===================== */
+
 function addCustomItem() {
 
     if (!customItemInput) return;
@@ -1057,25 +1060,41 @@ if (addCustomItemButton) {
 
 if (customItemInput) {
 
-    customItemInput.addEventListener("keydown", event => {
+    // Convert the previous word after a space is entered.
+    customItemInput.addEventListener("input", function(event) {
 
-        if (event.key === " ") {
+        if (selectedLanguage === "en") return;
 
-            if (selectedLanguage !== "en") {
-                event.preventDefault();
+        if (event.inputType !== "insertText") return;
 
-                convertLastTypedWord(customItemInput);
+        if (event.data !== " ") return;
 
-                const cursor = customItemInput.selectionStart;
+        const cursor = this.selectionStart;
+        const textBefore = this.value.slice(0, cursor);
 
-                customItemInput.setRangeText(
-                    " ",
-                    cursor,
-                    cursor,
-                    "end"
-                );
-            }
-        }
+        const match = textBefore.match(/([a-zA-Z]+) $/);
+
+        if (!match) return;
+
+        const originalWord = match[1];
+
+        const convertedWord = transliterateWord(
+            originalWord,
+            selectedLanguage
+        );
+
+        const start = cursor - originalWord.length - 1;
+        const end = cursor - 1;
+
+        this.setRangeText(
+            convertedWord,
+            start,
+            end,
+            "end"
+        );
+    });
+
+    customItemInput.addEventListener("keydown", function(event) {
 
         if (event.key === "Enter") {
             event.preventDefault();
