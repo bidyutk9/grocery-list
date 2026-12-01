@@ -532,14 +532,25 @@ function transliterateText(romanText) {
 
     try {
 
-        return window.Sanscript.t(
+        let result = window.Sanscript.t(
             romanText,
             "itrans",
             targetScript,
             {
-                syncope:selectedLanguage === "hi"
+                syncope: selectedLanguage === "hi"
             }
         );
+
+        // Remove an unwanted halant at the end of a word.
+        if (selectedLanguage === "as") {
+            result = result.replace(/্(?=$|[\s.,!?'-])/g, "");
+        }
+
+        if (selectedLanguage === "hi") {
+            result = result.replace(/्(?=$|[\s.,!?'-])/g, "");
+        }
+
+        return result;
 
     } catch (error) {
 
