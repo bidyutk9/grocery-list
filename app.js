@@ -350,179 +350,6 @@ function normalizeName(value) {
     return String(value || "").trim().toLocaleLowerCase();
 }
 
-/* ===================== PHONETIC TYPING ===================== */
-
-const phoneticMaps = {
-    as: {
-        vowels: {
-            aa:["আ","া"], ii:["ঈ","ী"], ee:["ঈ","ী"],
-            uu:["ঊ","ূ"], oo:["ঊ","ূ"],
-            ai:["ঐ","ৈ"], oi:["ঐ","ৈ"],
-            au:["ঔ","ৌ"], ou:["ঔ","ৌ"],
-            a:["অ",""], i:["ই","ি"], e:["এ","ে"],
-            u:["উ","ু"], o:["ও","ো"], ri:["ঋ","ৃ"]
-        },
-        consonants: {
-            kh:"খ", gh:"ঘ", ng:"ঙ", chh:"ছ", ch:"চ",
-            jh:"ঝ", ny:"ঞ", Th:"ঠ", th:"থ", Dh:"ঢ",
-            dh:"ধ", bh:"ভ", ph:"ফ", sh:"শ", Sh:"ষ",
-            k:"ক", g:"গ", c:"চ", j:"জ",
-            T:"ট", D:"ড", N:"ণ", t:"ত", d:"দ",
-            n:"ন", p:"প", b:"ব", m:"ম", y:"য",
-            r:"ৰ", l:"ল", w:"ৱ", v:"ৱ", s:"স", h:"হ",
-            x:"ক্ষ"
-        },
-        virama:"্"
-    },
-
-    hi: {
-        vowels: {
-            aa:["आ","ा"], ii:["ई","ी"], ee:["ई","ी"],
-            uu:["ऊ","ू"], oo:["ऊ","ू"],
-            ai:["ऐ","ै"], oi:["ऐ","ै"],
-            au:["औ","ौ"], ou:["औ","ौ"],
-            a:["अ",""], i:["इ","ि"], e:["ए","े"],
-            u:["उ","ु"], o:["ओ","ो"], ri:["ऋ","ृ"]
-        },
-        consonants: {
-            kh:"ख", gh:"घ", ng:"ङ", chh:"छ", ch:"च",
-            jh:"झ", ny:"ञ", Th:"ठ", th:"थ", Dh:"ढ",
-            dh:"ध", bh:"भ", ph:"फ", sh:"श", Sh:"ष",
-            k:"क", g:"ग", c:"च", j:"ज",
-            T:"ट", D:"ड", N:"ण", t:"त", d:"द",
-            n:"न", p:"प", b:"ब", m:"म", y:"य",
-            r:"र", l:"ल", w:"व", v:"व", s:"स", h:"ह",
-            x:"क्ष"
-        },
-        virama:"्"
-    }
-};
-
-function transliterateWord(word, language) {
-
-    const map = phoneticMaps[language];
-
-    if (!map || !word) return word;
-
-    // Already written in an Indic script? Leave it unchanged.
-    if (/[\u0900-\u0DFF]/.test(word)) return word;
-
-    const input = word.toLowerCase();
-    const vowelKeys = Object.keys(map.vowels)
-        .sort((a,b) => b.length - a.length);
-
-    const consonantKeys = Object.keys(map.consonants)
-        .sort((a,b) => b.length - a.length);
-
-    const tokens = [];
-
-    let position = 0;
-
-    while (position < input.length) {
-
-        let matched = false;
-
-        for (const key of vowelKeys) {
-            if (input.startsWith(key, position)) {
-                tokens.push({type:"vowel", key});
-                position += key.length;
-                matched = true;
-                break;
-            }
-        }
-
-        if (matched) continue;
-
-        for (const key of consonantKeys) {
-            if (input.startsWith(key.toLowerCase(), position)) {
-                tokens.push({type:"consonant", key});
-                position += key.length;
-                matched = true;
-                break;
-            }
-        }
-
-        if (matched) continue;
-
-        tokens.push({type:"other", value:input[position]});
-        position++;
-    }
-
-    let output = "";
-
-    for (let i = 0; i < tokens.length; i++) {
-
-        const current = tokens[i];
-        const next = tokens[i + 1];
-
-        if (current.type === "vowel") {
-
-            const vowel = map.vowels[current.key];
-
-            const previous = tokens[i - 1];
-
-            if (previous && previous.type === "consonant") {
-                output += vowel[1];
-            } else {
-                output += vowel[0];
-            }
-
-        } else if (current.type === "consonant") {
-
-            output += map.consonants[current.key];
-
-            if (next && next.type === "consonant") {
-                output += map.virama;
-            }
-
-        } else {
-
-            output += current.value;
-        }
-    }
-
-    return output;
-}
-
-function transliterateText(value, language) {
-
-    if (language === "en") return value;
-
-    return value.replace(/[a-zA-Z]+/g, word =>
-        transliterateWord(word, language)
-    );
-}
-
-function convertLastTypedWord(input) {
-
-    if (!input || selectedLanguage === "en") return;
-
-    const cursor = input.selectionStart;
-
-    if (cursor === null || cursor === undefined) return;
-
-    const beforeCursor = input.value.slice(0, cursor);
-    const wordMatch = beforeCursor.match(/[a-zA-Z]+$/);
-
-    if (!wordMatch) return;
-
-    const romanWord = wordMatch[0];
-
-    const converted = transliterateWord(
-        romanWord,
-        selectedLanguage
-    );
-
-    const start = cursor - romanWord.length;
-
-    input.setRangeText(
-        converted,
-        start,
-        cursor,
-        "end"
-    );
-}
-
 
 /* ===================== 8. STORAGE ===================== */
 
@@ -1022,20 +849,13 @@ function openItemForm(databaseItem = null, existingItem = null) {
 }
 
 
-
-/* ===================== 14. QUICK CUSTOM ITEM ===================== */
-
-
 /* ===================== 14. QUICK CUSTOM ITEM ===================== */
 
 function addCustomItem() {
 
     if (!customItemInput) return;
 
-    const name = transliterateText(
-        customItemInput.value.trim(),
-        selectedLanguage
-    );
+    const name = customItemInput.value.trim();
 
     if (!name) {
         alert(t("enterName"));
@@ -1059,45 +879,8 @@ if (addCustomItemButton) {
 }
 
 if (customItemInput) {
-
-    // Convert the previous word after a space is entered.
-    customItemInput.addEventListener("input", function(event) {
-
-        if (selectedLanguage === "en") return;
-
-        if (event.inputType !== "insertText") return;
-
-        if (event.data !== " ") return;
-
-        const cursor = this.selectionStart;
-        const textBefore = this.value.slice(0, cursor);
-
-        const match = textBefore.match(/([a-zA-Z]+) $/);
-
-        if (!match) return;
-
-        const originalWord = match[1];
-
-        const convertedWord = transliterateWord(
-            originalWord,
-            selectedLanguage
-        );
-
-        const start = cursor - originalWord.length - 1;
-        const end = cursor - 1;
-
-        this.setRangeText(
-            convertedWord,
-            start,
-            end,
-            "end"
-        );
-    });
-
-    customItemInput.addEventListener("keydown", function(event) {
-
+    customItemInput.addEventListener("keydown", event => {
         if (event.key === "Enter") {
-            event.preventDefault();
             addCustomItem();
         }
     });
