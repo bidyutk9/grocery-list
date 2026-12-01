@@ -185,6 +185,34 @@ if (new Set(groceryIds).size !== groceryIds.length) {
 
 const groceryDatabase = [...builtInGroceryDatabase];
 
+/* ===================== REMOVE DUPLICATE ITEMS ===================== */
+
+// Treat these different names as the same grocery item.
+const duplicateAliases = {
+    "kidney beans": "rajma",
+    "doi": "curd"
+};
+
+function getCanonicalItemName(name) {
+    const normalized = name.trim().toLowerCase();
+    return duplicateAliases[normalized] || normalized;
+}
+
+const seenGroceryItems = new Set();
+
+for (let i = 0; i < builtInGroceryDatabase.length; i++) {
+    const itemName = getCanonicalItemName(
+        builtInGroceryDatabase[i][1]
+    );
+
+    if (seenGroceryItems.has(itemName)) {
+        builtInGroceryDatabase.splice(i, 1);
+        i--;
+    } else {
+        seenGroceryItems.add(itemName);
+    }
+}
+
 
 /* ===================== 2. TRANSLATIONS ===================== */
 
