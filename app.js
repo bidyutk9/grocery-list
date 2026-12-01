@@ -681,6 +681,8 @@ function renderGroceryItems() {
 
 
 function openItemForm(databaseItem = null, existingItem = null) {
+    
+function openItemForm(databaseItem = null, existingItem = null) {
     const isEditing = Boolean(existingItem?.id);
 
     const itemName = existingItem
@@ -689,118 +691,74 @@ function openItemForm(databaseItem = null, existingItem = null) {
             ? getItemName(databaseItem)
             : "";
 
-    const currentUnit =
-        existingItem?.unit ||
-        databaseItem?.defaultUnit ||
-        "kg";
-
-    const priceLabels = {
-        en: {
-            suggested: "Suggested price for selected quantity",
-            price: "Your price for selected quantity",
-            hint: "Approximate reference price. You can adjust it.",
-            increase: "+ ₹1",
-            decrease: "− ₹1",
-            noSuggestion: "No suggested price available. Enter your price."
-        },
-        as: {
-            suggested: "নিৰ্বাচিত পৰিমাণৰ আনুমানিক মূল্য",
-            price: "নিৰ্বাচিত পৰিমাণৰ আপোনাৰ মূল্য",
-            hint: "আনুমানিক মূল্য। আপুনি সলনি কৰিব পাৰে।",
-            increase: "+ ₹1",
-            decrease: "− ₹1",
-            noSuggestion: "আনুমানিক মূল্য নাই। নিজৰ মূল্য লিখক।"
-        },
-        hi: {
-            suggested: "चुनी गई मात्रा का अनुमानित मूल्य",
-            price: "चुनी गई मात्रा की आपकी कीमत",
-            hint: "यह अनुमानित कीमत है। आप इसे बदल सकते हैं।",
-            increase: "+ ₹1",
-            decrease: "− ₹1",
-            noSuggestion: "अनुमानित कीमत उपलब्ध नहीं है। अपनी कीमत दर्ज करें।"
-        }
-    };
-
-    const labels = priceLabels[selectedLanguage] || priceLabels.en;
-
-    document.getElementById("groceryItemModal")?.remove();
+    const currentUnit = existingItem?.unit ||
+        databaseItem?.defaultUnit || "kg";
 
     const modal = document.createElement("div");
     modal.id = "groceryItemModal";
     modal.className = "grocery-modal";
 
+    document.getElementById("groceryItemModal")?.remove();
+
     modal.innerHTML = `
         <div class="grocery-modal-content">
-
             <h2>${escapeHTML(itemName)}</h2>
 
             <label>${escapeHTML(t("quantity"))}</label>
-
-            <input
-                type="number"
-                id="itemQuantity"
-                min="0.01"
-                step="any"
-                value="${existingItem?.quantity ??
-                    (currentUnit === "g" || currentUnit === "ml" ? 500 : 1)}"
-            >
+            <input type="number" id="itemQuantity"
+                min="0.01" step="any"
+                value="${existingItem?.quantity ?? 1}">
 
             <label>${escapeHTML(t("unit"))}</label>
-
             <div class="unit-options" id="unitChoices">
                 ${unitOptions.map(unit => `
-                    <button
-                        type="button"
+                    <button type="button"
                         class="unit-choice ${unit === currentUnit ? "active" : ""}"
-                        data-unit="${unit}"
-                    >${escapeHTML(unit)}</button>
+                        data-unit="${unit}">
+                        ${escapeHTML(unit)}
+                    </button>
                 `).join("")}
             </div>
 
             <label>${escapeHTML(t("quantity"))}</label>
-
             <div class="quantity-presets" id="quantityPresets"></div>
 
-            <div class="suggested-price-box">
-                <label>${escapeHTML(labels.suggested)}</label>
-                <div id="suggestedPriceDisplay">—</div>
-                <small id="suggestedPriceHint">
-                    ${escapeHTML(labels.hint)}
+            <div class="price-entry-box">
+                <label id="unitPriceLabel">Price per kg (₹)</label>
+                <input type="number" id="currentPrice"
+                    min="0" step="0.01"
+                    placeholder="Enter actual unit price"
+                    value="${existingItem ? Number(existingItem.currentPrice) : ""}">
+                <small id="unitPriceHint">
+                    Enter the actual price per kilogram.
                 </small>
             </div>
 
-            <label>${escapeHTML(labels.price)}</label>
+            <div class="budget-calculator">
+                <h3>What can I get for my budget?</h3>
 
-            <div class="price-adjustment">
-                <button type="button" id="decreasePrice">
-                    ${escapeHTML(labels.decrease)}
-                </button>
+                <label>My budget (₹)</label>
+                <input type="number" id="budgetAmount"
+                    min="0.01" step="0.01" value="10">
 
-                <input
-                    type="number"
-                    id="currentPrice"
-                    min="0"
-                    step="0.01"
-                    placeholder="Enter price"
-                >
+                <div id="budgetResult">
+                    Enter the unit price to calculate.
+                </div>
+            </div>
 
-                <button type="button" id="increasePrice">
-                    ${escapeHTML(labels.increase)}
-                </button>
+            <div class="price-summary">
+                <strong>Calculated item cost:</strong>
+                <div id="calculatedItemTotal">₹0.00</div>
             </div>
 
             <div class="modal-actions">
-
                 <button type="button" id="saveGroceryItem">
                     ${escapeHTML(isEditing ? t("update") : t("save"))}
                 </button>
-
                 <button type="button" id="cancelGroceryItem">
                     ${escapeHTML(t("cancel"))}
                 </button>
-
             </div>
-
         </div>
     `;
 
@@ -808,13 +766,15 @@ function openItemForm(databaseItem = null, existingItem = null) {
 
     const quantityInput = modal.querySelector("#itemQuantity");
     const priceInput = modal.querySelector("#currentPrice");
+    const budgetInput = modal.querySelector("#budgetAmount");
     const presetsContainer = modal.querySelector("#quantityPresets");
+    const unitPriceLabel = modal.querySelector("#unitPriceLabel");
+    const unitPriceHint = modal.querySelector("#unitPriceHint");
+    const budgetResult = modal.querySelector("#budgetResult");
+    const totalDisplay = modal.querySelector("#calculatedItemTotal");
     const unitButtons = modal.querySelectorAll(".unit-choice");
-    const suggestedDisplay = modal.querySelector("#suggestedPriceDisplay");
-    const suggestedHint = modal.querySelector("#suggestedPriceHint");
 
     let selectedUnit = currentUnit;
-    let priceManuallyChanged = Boolean(existingItem);
 
     function getMultiplier(unit) {
         if (unit === "g" || unit === "ml") return 0.001;
@@ -822,76 +782,86 @@ function openItemForm(databaseItem = null, existingItem = null) {
         return 1;
     }
 
-    function getSuggestedTotal() {
-        const quantity = Number(quantityInput.value);
+    function getPriceUnit(unit) {
+        if (unit === "kg" || unit === "g") return "kg";
+        if (unit === "L" || unit === "ml") return "litre";
+        if (unit === "Dozen") return "piece";
+        return "piece";
+    }
 
-        if (!Number.isFinite(quantity) || quantity <= 0) {
+    function updatePriceLabel() {
+        const priceUnit = getPriceUnit(selectedUnit);
+
+        unitPriceLabel.textContent = `Price per ${priceUnit} (₹)`;
+
+        if (priceUnit === "kg") {
+            unitPriceHint.textContent =
+                "Enter the price for 1 kilogram. This rate will not change when you select grams.";
+        } else if (priceUnit === "litre") {
+            unitPriceHint.textContent =
+                "Enter the price for 1 litre. This rate will not change when you select millilitres.";
+        } else {
+            unitPriceHint.textContent =
+                "Enter the price for one individual piece, packet or bottle.";
+        }
+    }
+
+    function calculateTotal() {
+        const quantity = Number(quantityInput.value);
+        const rate = Number(priceInput.value);
+
+        if (
+            !Number.isFinite(quantity) || quantity <= 0 ||
+            !Number.isFinite(rate) || rate < 0 ||
+            priceInput.value.trim() === ""
+        ) {
             return null;
         }
 
-        if (!databaseItem?.id) return null;
-
-        return calculateSuggestedPrice(
-            databaseItem.id,
-            quantity,
-            selectedUnit
-        );
+        return quantity * rate * getMultiplier(selectedUnit);
     }
 
-    function getExistingTotal() {
-        if (!existingItem) return null;
+    function calculateBudget() {
+        const budget = Number(budgetInput.value);
+        const rate = Number(priceInput.value);
 
-        return Number(existingItem.currentPrice) *
-            Number(quantityInput.value) *
-            getMultiplier(selectedUnit);
-    }
-
-    function updateSuggestedPrice() {
-        const suggested = getSuggestedTotal();
-
-        if (suggested === null) {
-            suggestedDisplay.textContent = "—";
-            suggestedHint.textContent = labels.noSuggestion;
+        if (
+            !Number.isFinite(budget) || budget <= 0 ||
+            !Number.isFinite(rate) || rate <= 0 ||
+            priceInput.value.trim() === ""
+        ) {
+            budgetResult.textContent =
+                "Enter a valid budget and unit price.";
             return;
         }
 
-        suggestedDisplay.textContent = formatCurrency(suggested);
+        const baseQuantity = budget / rate;
 
-        const rates = suggestedPriceRates[databaseItem.id];
-        let unitRate;
+        let result;
 
         if (selectedUnit === "kg" || selectedUnit === "g") {
-            unitRate = rates?.kg;
+            const grams = baseQuantity * 1000;
+            result = `${grams.toFixed(2)} grams`;
         } else if (selectedUnit === "L" || selectedUnit === "ml") {
-            unitRate = rates?.L ?? rates?.kg;
+            const millilitres = baseQuantity * 1000;
+            result = `${millilitres.toFixed(2)} ml`;
+        } else if (selectedUnit === "Dozen") {
+            result = `${(baseQuantity).toFixed(2)} pieces`;
         } else {
-            unitRate = rates?.each;
+            result = `${baseQuantity.toFixed(2)} ${selectedUnit.toLowerCase()}`;
         }
 
-        suggestedHint.textContent =
-            labels.hint + (unitRate !== undefined
-                ? ` Reference rate: ${formatCurrency(unitRate)} / ${selectedUnit === "g" ? "kg" : selectedUnit === "ml" ? "L" : selectedUnit === "Dozen" ? "piece" : selectedUnit}.`
-                : "");
+        budgetResult.textContent =
+            `For ${formatCurrency(budget)}, you can get approximately ${result}.`;
     }
 
-    function updatePriceFromSuggestion() {
-        if (priceManuallyChanged) return;
+    function updateCalculations() {
+        const total = calculateTotal();
 
-        const suggested = getSuggestedTotal();
+        totalDisplay.textContent =
+            total === null ? "Enter quantity and price" : formatCurrency(total);
 
-        if (suggested !== null) {
-            priceInput.value = suggested.toFixed(2);
-        } else if (existingItem) {
-            const total = getExistingTotal();
-            priceInput.value = total !== null ? total.toFixed(2) : "";
-        } else {
-            priceInput.value = "";
-        }
-    }
-
-    function refreshPrice() {
-        updateSuggestedPrice();
-        updatePriceFromSuggestion();
+        calculateBudget();
     }
 
     function renderPresets() {
@@ -917,8 +887,7 @@ function openItemForm(databaseItem = null, existingItem = null) {
                     .forEach(btn => btn.classList.remove("active"));
 
                 button.classList.add("active");
-
-                refreshPrice();
+                updateCalculations();
             });
 
             presetsContainer.appendChild(button);
@@ -939,10 +908,9 @@ function openItemForm(databaseItem = null, existingItem = null) {
             quantityInput.value =
                 selectedUnit === "g" || selectedUnit === "ml" ? 500 : 1;
 
-            priceManuallyChanged = false;
-
+            updatePriceLabel();
             renderPresets();
-            refreshPrice();
+            updateCalculations();
         });
     });
 
@@ -954,33 +922,11 @@ function openItemForm(databaseItem = null, existingItem = null) {
             );
         });
 
-        refreshPrice();
+        updateCalculations();
     });
 
-    priceInput.addEventListener("input", () => {
-        priceManuallyChanged = true;
-    });
-
-    modal.querySelector("#increasePrice").addEventListener("click", () => {
-        const current = Number(priceInput.value) || 0;
-        priceInput.value = (current + 1).toFixed(2);
-        priceManuallyChanged = true;
-    });
-
-    modal.querySelector("#decreasePrice").addEventListener("click", () => {
-        const current = Number(priceInput.value) || 0;
-        priceInput.value = Math.max(0, current - 1).toFixed(2);
-        priceManuallyChanged = true;
-    });
-
-    renderPresets();
-
-    if (existingItem) {
-        const total = getExistingTotal();
-        priceInput.value = total !== null ? total.toFixed(2) : "";
-    } else {
-        refreshPrice();
-    }
+    priceInput.addEventListener("input", updateCalculations);
+    budgetInput.addEventListener("input", calculateBudget);
 
     modal.querySelector("#cancelGroceryItem")
         .addEventListener("click", () => modal.remove());
@@ -989,7 +935,7 @@ function openItemForm(databaseItem = null, existingItem = null) {
         .addEventListener("click", () => {
             const quantity = Number(quantityInput.value);
             const priceText = priceInput.value.trim();
-            const totalPrice = Number(priceText);
+            const unitPrice = Number(priceText);
 
             if (!Number.isFinite(quantity) || quantity <= 0) {
                 alert(t("invalidQuantity"));
@@ -999,19 +945,13 @@ function openItemForm(databaseItem = null, existingItem = null) {
 
             if (
                 priceText === "" ||
-                !Number.isFinite(totalPrice) ||
-                totalPrice < 0
+                !Number.isFinite(unitPrice) ||
+                unitPrice <= 0
             ) {
-                alert(t("invalidPrice"));
+                alert("Please enter a valid price per unit.");
                 priceInput.focus();
                 return;
             }
-
-            const multiplier = getMultiplier(selectedUnit);
-
-            // Store the price per kg, litre or piece.
-            // The input itself represents the total for selected quantity.
-            const unitPrice = totalPrice / (quantity * multiplier);
 
             if (isEditing) {
                 const index = groceryList.findIndex(
@@ -1043,6 +983,10 @@ function openItemForm(databaseItem = null, existingItem = null) {
             renderGroceryList();
             modal.remove();
         });
+
+    updatePriceLabel();
+    renderPresets();
+    updateCalculations();
 }
 
 
@@ -1473,7 +1417,7 @@ if (languageSelect) {
 /* ===================== 27. INITIALIZE ===================== */
 
 
-async function initializeApp() {
+function initializeApp() {
     loadData();
 
     if (languageSelect) {
@@ -1484,12 +1428,7 @@ async function initializeApp() {
 
     selectedLetter = alphabetDatabase[selectedLanguage][0];
 
-    // Load Assam reference prices before displaying the app.
-    await loadPriceReference();
-
-updatePriceReferenceDisplay();
-
-updatePageLanguage();
+    updatePageLanguage();
 }
 
 initializeApp();
