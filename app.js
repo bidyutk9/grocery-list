@@ -12,7 +12,7 @@
 
 const builtInGroceryDatabase = [
     ["atta","Atta","আটা","आटा"],
-    ["arhar-dal","Arhar Dal","ৰহৰ দাইল","अरहर दाल"],
+    ["arhar-dal","Arhar Dal","অৰহৰ দাইল","अरहर दाल"],
     ["apple","Apple","আপেল","सेब"],
     ["banana","Banana","কল","केला"],
     ["besan","Besan","বেচন","बेसन"],
