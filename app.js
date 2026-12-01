@@ -1128,11 +1128,12 @@ function getPriceMultiplier(unit) {
 }
 
 function calculateItemTotal(item) {
-    return (
+    const total =
         Number(item.quantity) *
         Number(item.currentPrice) *
-        getPriceMultiplier(item.unit)
-    );
+        getPriceMultiplier(item.unit);
+
+    return Math.round((total + Number.EPSILON) * 100) / 100;
 }
 
 
