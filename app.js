@@ -57,6 +57,7 @@ const builtInGroceryDatabase = [
     ["poha","Poha","চিৰা","पोहा"],
     ["rice","Rice","চাউল","चावल"],
     ["rajma","Rajma","ৰাজমাহ","राजमा"],
+    ["refined-oil","Refined Oil","ৰিফাইন তেল","रिफाइंड तेल"]
     ["salt","Salt","নিমখ","नमक"],
     ["sugar","Sugar","চেনি","चीनी"],
     ["semolina","Suji","চুজি","सूजी"],
@@ -72,6 +73,15 @@ const builtInGroceryDatabase = [
     ["wheat","Wheat","ঘেঁহু","गेहूं"],
     ["water-bottle","Water Bottle","পানীৰ বটল","पानी की बोतल"],
     ["yogurt","Yogurt","যোগাৰ্ট","योगर्ट"]
+    ["badam","Badam","বাদাম","बादाम"],
+    ["colgate","Colgate Toothpaste","কলগেট","कोलगेट"],
+    ["purobi-milk","Purobi Milk","পূৰবী গাখীৰ","पूरबी दूध"],
+    ["purobi-curd","Purobi Curd","পূৰবী দৈ","पूरबी दही"],
+    ["coca-cola","Coca-Cola","কোকা-কোলা","कोका-कोला"],
+    ["pepsi","Pepsi","পেপচি","पेप्सी"],
+    ["sira","Chira (Flattened Rice)","চিৰা","चिउड़ा"],
+    ["doi","Curd","দৈ","दही"],
+    ["gur","Jaggery","গুৰ","गुड़"],
 ].map(([id,en,as,hi]) => ({
     id,
     names: {en,as,hi},
