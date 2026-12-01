@@ -10,175 +10,178 @@
 
 /* ===================== 1. BUILT-IN DATABASE ===================== */
 
+// Format: [unique ID, English, Assamese, Hindi]
+
 const builtInGroceryDatabase = [
+
     // BASIC GROCERY
     ["atta","Atta","আটা","आटा"],
     ["arhar-dal","Arhar Dal","ৰহৰ দাইল","अरहर दाल"],
-    ["apple","Apple","আপেল","सेब"],
-    ["banana","Banana","কল","केला"],
     ["besan","Besan","বেচন","बेसन"],
-    ["beans","Beans","বীন","बीन्स"],
-    ["bread","Bread","পাউৰুটি","ब्रेड"],
-    ["butter","Butter","মাখন","मक्खन"],
+    ["black-chana","Black Chana","ক'লা বুট","काला चना"],
+    ["white-chana","White Chana","বগা বুট","काबुली चना"],
     ["chana-dal","Chana Dal","বুটৰ দাইল","चना दाल"],
+    ["corn-flour","Corn Flour","কৰ্ণ ফ্ল'ৰ","कॉर्न फ्लोर"],
+    ["cornflakes","Cornflakes","কৰ্ণফ্লেক্স","कॉर्नफ्लेक्स"],
     ["flour","Maida","ময়দা","मैदा"],
     ["idli-rice","Idli Rice","ইডলি চাউল","इडली चावल"],
     ["lentils","Masoor Dal","মচুৰ দাইল","मसूर दाल"],
+    ["masoor-whole","Whole Masoor","গোটা মচুৰ","साबुत मसूर"],
     ["moong-dal","Moong Dal","মগু দাইল","मूंग दाल"],
     ["oats","Oats","ওটছ","ओट्स"],
     ["poha","Poha","চিৰা","पोहा"],
     ["rice","Rice","চাউল","चावल"],
+    ["sattu","Sattu","সত্তু","सत्तू"],
     ["semolina","Suji","চুজি","सूजी"],
     ["soybean","Soybean","ছয়াবিন","सोयाबीन"],
     ["toor-dal","Toor Dal","তুৰ দাইল","तूर दाल"],
     ["urad-dal","Urad Dal","মাটি মাহৰ দাইল","उड़द दाल"],
     ["wheat","Wheat","ঘেঁহু","गेहूं"],
-    ["corn-flour","Corn Flour","কৰ্ণ ফ্ল'ৰ","कॉर्न फ्लोर"],
-    ["cornflakes","Cornflakes","কৰ্ণফ্লেক্স","कॉर्नफ्लेक्स"],
-    ["sattu","Sattu","সত্তু","सत्तू"],
-    ["black-chana","Black Chana","ক'লা বুট","काला चना"],
-    ["white-chana","White Chana","বগা বুট","काबुली चना"],
-    ["masoor-whole","Whole Masoor","গোটা মচুৰ","साबुत मसूर"],
+    ["rajma","Rajma","ৰাজমাহ","राजमा"],
+    ["kidney-beans","Kidney Beans","ৰাজমাহ","राजमा"],
 
     // VEGETABLES
+    ["beans","Beans","বীন","बीन्स"],
+    ["beetroot","Beetroot","বীট","चुकंदर"],
+    ["bitter-gourd","Bitter Gourd","কেৰেলা","करेला"],
+    ["bottle-gourd","Bottle Gourd","জাতিলাও","लौकी"],
+    ["brinjal","Brinjal","বেঙেনা","बैंगन"],
+    ["broccoli","Broccoli","ব্ৰকলি","ब्रोकली"],
     ["cabbage","Cabbage","বন্ধাকবি","पत्तागोभी"],
+    ["capsicum","Capsicum","কেপচিকাম","शिमला मिर्च"],
     ["carrot","Carrot","গাজৰ","गाजर"],
     ["cauliflower","Cauliflower","ফুলকবি","फूलगोभी"],
     ["chilli","Green Chilli","কেঁচা জলকীয়া","हरी मिर्च"],
     ["cucumber","Cucumber","তিয়ঁহ","खीरा"],
-    ["brinjal","Brinjal","বেঙেনা","बैंगन"],
-    ["bitter-gourd","Bitter Gourd","কেৰেলা","करेला"],
-    ["bottle-gourd","Bottle Gourd","জাতিলাও","लौकी"],
-    ["broccoli","Broccoli","ব্ৰকলি","ब्रोकली"],
-    ["capsicum","Capsicum","কেপচিকাম","शिमला मिर्च"],
     ["drumstick","Drumstick","মৰিঙা","सहजन"],
+    ["garlic","Garlic","নহৰু","लहसुन"],
+    ["ginger","Ginger","আদা","अदरक"],
+    ["green-peas","Green Peas","সেউজীয়া মটৰ","हरी मटर"],
     ["ladies-finger","Ladies Finger","ভেণ্ডি","भिंडी"],
     ["mushroom","Mushroom","ভেঁকুৰ","मशरूम"],
+    ["onion","Onion","পিয়াঁজ","प्याज"],
+    ["potato","Potato","আলু","आलू"],
     ["pumpkin","Pumpkin","ৰঙালাও","कद्दू"],
     ["radish","Radish","মূলা","मूली"],
     ["ridge-gourd","Ridge Gourd","জিকা","तुरई"],
-    ["sweet-potato","Sweet Potato","মিঠা আলু","शकरकंद"],
-    ["beetroot","Beetroot","বীট","चुकंदर"],
-    ["coriander-leaves","Coriander Leaves","ধনীয়া পাত","हरा धनिया"],
-    ["curry-leaves","Curry Leaves","নিমখীয়া পাত","करी पत्ता"],
-    ["mint","Mint Leaves","পদিনা পাত","पुदीना"],
-    ["spring-onion","Spring Onion","পিয়াঁজৰ পাত","हरा प्याज"],
-    ["potato","Potato","আলু","आलू"],
-    ["onion","Onion","পিয়াঁজ","प्याज"],
-    ["tomato","Tomato","বিলাহী","टमाटर"],
     ["spinach","Spinach","পালেং শাক","पालक"],
-    ["green-peas","Green Peas","সেউজীয়া মটৰ","हरी मटर"],
+    ["spring-onion","Spring Onion","পিয়াঁজৰ পাত","हरा प्याज"],
+    ["sweet-potato","Sweet Potato","মিঠা আলু","शकरकंद"],
+    ["tomato","Tomato","বিলাহী","टमाटर"],
+    ["coriander-leaves","Coriander Leaves","ধনীয়া পাত","हरा धनिया"],
+    ["curry-leaves","Curry Leaves","তেজপাত","करी पत्ता"],
+    ["mint","Mint Leaves","পদিনা পাত","पुदीना"],
     ["peas","Peas","মটৰ","मटर"],
-    ["garlic","Garlic","নহৰু","लहसुन"],
-    ["ginger","Ginger","আদা","अदरक"],
 
     // FRUITS
     ["apple","Apple","আপেল","सेब"],
     ["banana","Banana","কল","केला"],
+    ["coconut","Coconut","নাৰিকল","नारियल"],
     ["dates","Dates","খেজুৰ","खजूर"],
     ["grapes","Grapes","আঙুৰ","अंगूर"],
     ["guava","Guava","মধুৰিআম","अमरूद"],
     ["jackfruit","Jackfruit","কঁঠাল","कटहल"],
+    ["lemon","Lemon","নেমু","नींबू"],
     ["litchi","Litchi","লিচু","लीची"],
     ["mango","Mango","আম","आम"],
+    ["muskmelon","Muskmelon","খৰমুজ","खरबूजा"],
     ["orange","Orange","কমলা","संतरा"],
     ["papaya","Papaya","অমিতা","पपीता"],
     ["pineapple","Pineapple","মাটিকঁঠাল","अनानास"],
     ["pomegranate","Pomegranate","ডালিম","अनार"],
     ["watermelon","Watermelon","তৰমুজ","तरबूज"],
-    ["muskmelon","Muskmelon","খৰমুজ","खरबूजा"],
-    ["coconut","Coconut","নাৰিকল","नारियल"],
-    ["lemon","Lemon","নেমু","नींबू"],
 
     // SPICES AND MASALA
-    ["turmeric","Turmeric","হালধি","हल्दी"],
-    ["cumin","Cumin Seeds","জিৰা","जीरा"],
-    ["coriander-seeds","Coriander Seeds","ধনীয়া","धनिया"],
-    ["mustard-seeds","Mustard Seeds","সৰিয়হ","सरसों"],
-    ["fenugreek","Fenugreek Seeds","মেথি","मेथी"],
+    ["bay-leaf","Bay Leaf","তেজপাত","तेज पत्ता"],
     ["black-pepper","Black Pepper","জালুক","काली मिर्च"],
     ["cardamom","Cardamom","ইলাচি","इलायची"],
     ["cinnamon","Cinnamon","ডালচেনি","दालचीनी"],
     ["cloves","Cloves","লং","लौंग"],
-    ["bay-leaf","Bay Leaf","তেজপাত","तेज पत्ता"],
-    ["red-chilli-powder","Red Chilli Powder","জলকীয়া গুড়ি","लाल मिर्च पाउडर"],
+    ["coriander-seeds","Coriander Seeds","ধনীয়া","धनिया"],
     ["coriander-powder","Coriander Powder","ধনীয়া গুড়ি","धनिया पाउडर"],
+    ["cumin","Cumin Seeds","জিৰা","जीरा"],
     ["cumin-powder","Cumin Powder","জিৰা গুড়ি","जीरा पाउडर"],
+    ["fenugreek","Fenugreek Seeds","মেথি","मेथी"],
     ["garam-masala","Garam Masala","গৰম মচলা","गरम मसाला"],
+    ["mustard-seeds","Mustard Seeds","সৰিয়হ","सरसों"],
+    ["red-chilli-powder","Red Chilli Powder","জলকীয়া গুড়ি","लाल मिर्च पाउडर"],
+    ["turmeric","Turmeric","হালধি","हल्दी"],
 
     // DAIRY AND FOOD PRODUCTS
-    ["milk","Milk","গাখীৰ","दूध"],
-    ["curd","Curd","দৈ","दही"],
-    ["yogurt","Yogurt","যোগাৰ্ট","योगर्ट"],
-    ["paneer","Paneer","পনীৰ","पनीर"],
+    ["butter","Butter","মাখন","मक्खन"],
     ["cheese","Cheese","চীজ","चीज"],
-    ["cream","Cream","ক্ৰীম","क्रीम"],
-    ["ghee","Ghee","ঘিউ","घी"],
     ["condensed-milk","Condensed Milk","ঘন গাখীৰ","कंडेंस्ड मिल्क"],
-    ["purobi-milk","Purobi Milk","পূৰবী গাখীৰ","पूरबी दूध"],
-    ["purobi-curd","Purobi Curd","পূৰবী দৈ","पूरबी दही"],
+    ["cream","Cream","ক্ৰীম","क्रीम"],
+    ["curd","Curd","দৈ","दही"],
     ["egg","Egg","কণী","अंडा"],
     ["fish","Fish","মাছ","मछली"],
+    ["ghee","Ghee","ঘিউ","घी"],
     ["meat","Meat","মাংস","मांस"],
+    ["milk","Milk","গাখীৰ","दूध"],
+    ["paneer","Paneer","পনীৰ","पनीर"],
+    ["purobi-curd","Purobi Curd","পূৰবী দৈ","पूरबी दही"],
+    ["purobi-milk","Purobi Milk","পূৰবী গাখীৰ","पूरबी दूध"],
     ["tofu","Tofu","টোফু","टोफू"],
     ["soy-milk","Soy Milk","ছয়াবিনৰ গাখীৰ","सोया दूध"],
+    ["yogurt","Yogurt","যোগাৰ্ট","योगर्ट"],
 
     // OIL, SUGAR AND OTHER ITEMS
-    ["oil","Cooking Oil","ৰন্ধন তেল","खाने का तेल"],
+    ["badam","Badam","বাদাম","बादाम"],
+    ["badam-papor","Badam Papad","বাদাম পাপৰ","बादाम पापड़"],
+    ["honey","Honey","মৌ","शहद"],
+    ["jaggery","Jaggery","গুৰ","गुड़"],
     ["mustard-oil","Mustard Oil","সৰিয়হৰ তেল","सरसों का तेल"],
+    ["namkeen","Namkeen","নমকিন","नमकीन"],
+    ["noodles","Noodles","নুডলছ","नूडल्स"],
+    ["oil","Cooking Oil","ৰন্ধন তেল","खाने का तेल"],
+    ["peanuts","Peanuts","বাদাম","मूंगफली"],
     ["refined-oil","Refined Oil","মিঠা তেল","रिफाइंड तेल"],
     ["salt","Salt","নিমখ","नमक"],
     ["sugar","Sugar","চেনি","चीनी"],
-    ["jaggery","Jaggery","গুৰ","गुड़"],
-    ["honey","Honey","মৌ","शहद"],
-    ["peanuts","Peanuts","বাদাম","मूंगफली"],
-    ["badam","Badam","বাদাম","बादाम"],
-    ["badam-papor","Badam Papad","বাদাম পাপৰ","बादाम पापड़"],
-    ["namkeen","Namkeen","নমকিন","नमकीन"],
-    ["noodles","Noodles","নুডলছ","नूडल्स"],
     ["vermicelli","Vermicelli","চেৱৈ","सेवई"],
-    ["bread","Bread","পাউৰুটি","ब्रेड"],
+    ["chira-gur","Chira and Gur","চিৰা-গুৰ","चिउड़ा-गुड़"],
 
     // BEVERAGES
-    ["tea","Tea","চাহ","चाय"],
     ["coffee","Coffee","কফি","कॉफी"],
     ["coca-cola","Coca-Cola","কোকা-কোলা","कोका-कोला"],
     ["pepsi","Pepsi","পেপচি","पेप्सी"],
+    ["tea","Tea","চাহ","चाय"],
     ["water-bottle","Water Bottle","পানীৰ বটল","पानी की बोतल"],
 
     // ASSAMESE AND REGIONAL ITEMS
-    ["sira","Chira","চিৰা","चिउड़ा"],
+    ["akhoi","Popped Rice","আখৈ","लाई"],
     ["doi","Doi","দৈ","दही"],
     ["gur","Gur","গুৰ","गुड़"],
-    ["pitha","Pitha","পিঠা","पीठा"],
-    ["til","Sesame Seeds","তিল","तिल"],
     ["muri","Puffed Rice","মুড়ি","मुरमुरा"],
-    ["akhoi","Popped Rice","আখৈ","लाई"],
-    ["chira-gur","Chira and Gur","চিৰা-গুৰ","चिउड़ा-गुड़"],
+    ["pitha","Pitha","পিঠা","पीठा"],
+    ["sira","Chira","চিৰা","चिउड़ा"],
+    ["til","Sesame Seeds","তিল","तिल"],
 
     // HOUSEHOLD ITEMS
-    ["detergent","Detergent","ডিটাৰজেণ্ট","डिटर्जेंट"],
-    ["washing-powder","Washing Powder","কাপোৰ ধোৱা পাউডাৰ","कपड़े धोने का पाउडर"],
-    ["soap","Bath Soap","গা ধোৱা চাবোন","नहाने का साबुन"],
-    ["shampoo","Shampoo","চেম্পু","शैम्पू"],
     ["colgate","Colgate Toothpaste","কলগেট","कोलगेट"],
-    ["toothbrush","Toothbrush","দাঁত ঘঁহা ব্ৰাছ","टूथब्रश"],
+    ["detergent","Detergent","ডিটাৰজেণ্ট","डिटर्जेंट"],
     ["dishwash-liquid","Dishwash Liquid","বাচন ধোৱা তৰল","बर्तन धोने का लिक्विड"],
     ["floor-cleaner","Floor Cleaner","মজিয়া চাফা কৰা তৰল","फ्लोर क्लीनर"],
+    ["shampoo","Shampoo","চেম্পু","शैम्पू"],
+    ["soap","Bath Soap","গা ধোৱা চাবোন","नहाने का साबुन"],
     ["tissue-paper","Tissue Paper","টিছ্যু পেপাৰ","टिश्यू पेपर"],
     ["toilet-cleaner","Toilet Cleaner","টয়লেট ক্লিনাৰ","टॉयलेट क्लीनर"],
+    ["toothbrush","Toothbrush","দাঁত ঘঁহা ব্ৰাছ","टूथब्रश"],
+    ["washing-powder","Washing Powder","কাপোৰ ধোৱা পাউডাৰ","कपड़े धोने का पाउडर"]
 
-    // EXISTING ADDITIONAL ITEMS
-    ["rajma","Rajma","ৰাজমাহ","राजमा"],
-    ["kidney-beans","Kidney Beans","ৰাজমাহ","राजमा"],
-    ["flour","Maida","ময়দা","मैदा"],
-    ["water-bottle","Water Bottle","পানীৰ বটল","पानी की बोतल"]
 ].map(([id,en,as,hi]) => ({
     id,
     names: {en,as,hi},
     defaultUnit: "kg",
     isCustom: false
 }));
+
+// Check for duplicate IDs during development.
+const groceryIds = builtInGroceryDatabase.map(item => item.id);
+
+if (new Set(groceryIds).size !== groceryIds.length) {
+    console.error("Duplicate grocery database IDs detected.");
+}
 
 const groceryDatabase = [...builtInGroceryDatabase];
 
@@ -407,13 +410,15 @@ const voiceStatus = document.getElementById("voiceStatus");
 
 function t(key) {
     return translations[selectedLanguage]?.[key]
-        || translations.en[key]
-        || key;
+        ?? translations.en[key]
+        ?? key;
 }
 
 function getItemName(item) {
-    if (item.names) {
-        return item.names[selectedLanguage] || item.names.en || "";
+    if (item.names && typeof item.names === "object") {
+        return item.names[selectedLanguage]
+            || item.names.en
+            || "";
     }
 
     return item.name || "";
@@ -430,16 +435,15 @@ function escapeHTML(value) {
 }
 
 function formatCurrency(value) {
-    const amount = Math.round(
-        (Number(value) + Number.EPSILON) * 100
-    ) / 100;
+    const number = Number(value);
+    const amount = Number.isFinite(number) ? number : 0;
 
     return new Intl.NumberFormat("en-IN", {
         style:"currency",
         currency:"INR",
         minimumFractionDigits:2,
         maximumFractionDigits:2
-    }).format(Number.isFinite(amount) ? amount : 0);
+    }).format(amount);
 }
 
 function generateId() {
@@ -458,7 +462,7 @@ function saveData() {
     try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(groceryList));
     } catch (error) {
-        console.error("Grocery list storage error:", error);
+        console.error("Storage error:", error);
         alert("Unable to save your grocery list in this browser.");
     }
 }
@@ -471,16 +475,16 @@ function loadData() {
         groceryList = Array.isArray(parsedList)
             ? parsedList.map(item => ({
                 ...item,
-                id: item.id || generateId(),
-                quantity: Number(item.quantity) || 1,
-                unit: item.unit || "kg",
-                currentPrice: Number(item.currentPrice) || 0,
-                purchased: Boolean(item.purchased)
+                id:item.id || generateId(),
+                quantity:Number(item.quantity) || 1,
+                unit:unitOptions.includes(item.unit) ? item.unit : "kg",
+                currentPrice:Number(item.currentPrice) || 0,
+                purchased:Boolean(item.purchased)
             }))
             : [];
 
     } catch (error) {
-        console.error("Grocery list loading error:", error);
+        console.error("Loading error:", error);
         groceryList = [];
     }
 }
@@ -489,6 +493,7 @@ function loadData() {
 /* ===================== 9. PAGE LANGUAGE ===================== */
 
 function updatePageLanguage() {
+
     const pageText = {
         appTitle:"appTitle",
         appSubtitle:"appSubtitle",
@@ -521,13 +526,18 @@ function updatePageLanguage() {
 /* ===================== 10. ALPHABET ===================== */
 
 function renderAlphabet() {
-    if (!alphabetContainer) return;
+
+    if (!alphabetContainer) {
+        console.error("HTML element #alphabet was not found.");
+        return;
+    }
 
     alphabetContainer.innerHTML = "";
 
     const letters = alphabetDatabase[selectedLanguage];
 
     letters.forEach(letter => {
+
         const button = document.createElement("button");
 
         button.type = "button";
@@ -539,7 +549,9 @@ function renderAlphabet() {
         }
 
         button.addEventListener("click", () => {
+
             selectedLetter = letter;
+
             renderAlphabet();
             renderGroceryItems();
         });
@@ -552,21 +564,31 @@ function renderAlphabet() {
 /* ===================== 11. GROCERY ITEMS ===================== */
 
 function renderGroceryItems() {
-    if (!groceryItemsContainer) return;
+
+    if (!groceryItemsContainer) {
+        console.error("HTML element #groceryItems was not found.");
+        return;
+    }
 
     groceryItemsContainer.innerHTML = "";
 
-    const items = groceryDatabase.filter(item =>
-        getItemName(item).startsWith(selectedLetter)
-    );
+    const items = groceryDatabase.filter(item => {
+        const name = getItemName(item);
+        return name.toLocaleLowerCase().startsWith(
+            selectedLetter.toLocaleLowerCase()
+        );
+    });
 
     if (!items.length) {
+
         groceryItemsContainer.innerHTML =
             `<p class="no-items">${escapeHTML(t("noItems"))}</p>`;
+
         return;
     }
 
     items.forEach(item => {
+
         const button = document.createElement("button");
 
         button.type = "button";
@@ -584,17 +606,27 @@ function renderGroceryItems() {
 
 /* ===================== 12. PRICE MULTIPLIERS ===================== */
 
+// Prices for kg/g are entered per kg.
+// Prices for L/ml are entered per litre.
+// Pieces, Packets, Bottles are entered per item.
+// Dozen uses 12 items.
+
 function getPriceMultiplier(unit) {
+
     if (unit === "g" || unit === "ml") return 0.001;
+
     if (unit === "Dozen") return 12;
+
     return 1;
 }
 
 function calculateItemTotal(item) {
+
     const quantity = Number(item.quantity);
     const price = Number(item.currentPrice);
 
-    const total = quantity * price * getPriceMultiplier(item.unit);
+    const total =
+        quantity * price * getPriceMultiplier(item.unit);
 
     return Math.round((total + Number.EPSILON) * 100) / 100;
 }
@@ -640,6 +672,7 @@ function openItemForm(databaseItem = null, existingItem = null) {
             <label>${escapeHTML(t("unit"))}</label>
 
             <div class="unit-options" id="unitChoices">
+
                 ${unitOptions.map(unit => `
                     <button
                         type="button"
@@ -649,6 +682,7 @@ function openItemForm(databaseItem = null, existingItem = null) {
                         ${escapeHTML(t(unit))}
                     </button>
                 `).join("")}
+
             </div>
 
             <label>${escapeHTML(t("quantity"))}</label>
@@ -678,9 +712,7 @@ function openItemForm(databaseItem = null, existingItem = null) {
 
                 <strong>${escapeHTML(t("calculatedCost"))}:</strong>
 
-                <div id="calculatedItemTotal">
-                    ₹0.00
-                </div>
+                <div id="calculatedItemTotal">₹0.00</div>
 
             </div>
 
@@ -714,38 +746,50 @@ function openItemForm(databaseItem = null, existingItem = null) {
     let selectedUnit = currentUnit;
 
 
-    /* ---------- PRICE LABEL ---------- */
+    function getUnitCategory(unit) {
+
+        if (["kg","g"].includes(unit)) return "weight";
+
+        if (["L","ml"].includes(unit)) return "liquid";
+
+        return "each";
+    }
+
 
     function updatePriceLabel() {
 
-        if (selectedUnit === "kg" || selectedUnit === "g") {
+        const category = getUnitCategory(selectedUnit);
+
+        if (category === "weight") {
+
             unitPriceLabel.textContent = t("priceKg");
             unitPriceHint.textContent = t("hintKg");
 
-        } else if (selectedUnit === "L" || selectedUnit === "ml") {
+        } else if (category === "liquid") {
+
             unitPriceLabel.textContent = t("priceLitre");
             unitPriceHint.textContent = t("hintLitre");
 
         } else {
+
             unitPriceLabel.textContent = t("priceEach");
             unitPriceHint.textContent = t("hintEach");
         }
     }
 
 
-    /* ---------- CALCULATE ITEM COST ---------- */
-
     function calculateTotal() {
 
         const quantity = Number(quantityInput.value);
-        const rate = Number(priceInput.value);
+        const priceText = priceInput.value.trim();
+        const rate = Number(priceText);
 
         if (
             !Number.isFinite(quantity) ||
             quantity <= 0 ||
+            priceText === "" ||
             !Number.isFinite(rate) ||
-            rate < 0 ||
-            priceInput.value.trim() === ""
+            rate < 0
         ) {
             return null;
         }
@@ -767,8 +811,6 @@ function openItemForm(databaseItem = null, existingItem = null) {
                 : formatCurrency(total);
     }
 
-
-    /* ---------- QUANTITY PRESETS ---------- */
 
     function renderPresets() {
 
@@ -805,14 +847,15 @@ function openItemForm(databaseItem = null, existingItem = null) {
     }
 
 
-    /* ---------- UNIT SELECTION ---------- */
-
     unitButtons.forEach(button => {
 
         button.addEventListener("click", () => {
 
-            const previousUnit = selectedUnit;
+            const previousCategory = getUnitCategory(selectedUnit);
+
             selectedUnit = button.dataset.unit;
+
+            const newCategory = getUnitCategory(selectedUnit);
 
             unitButtons.forEach(btn => {
                 btn.classList.toggle(
@@ -821,26 +864,11 @@ function openItemForm(databaseItem = null, existingItem = null) {
                 );
             });
 
-            // Set a suitable starting quantity for the selected unit.
-            if (
-                selectedUnit === "g" ||
-                selectedUnit === "ml"
-            ) {
+            if (selectedUnit === "g" || selectedUnit === "ml") {
                 quantityInput.value = 500;
             } else {
                 quantityInput.value = 1;
             }
-
-            // Keep the entered price when switching between
-            // kg and g, or between litres and millilitres.
-            // Clear it when changing to a different price category.
-            const previousCategory =
-                ["kg","g"].includes(previousUnit) ? "weight" :
-                ["L","ml"].includes(previousUnit) ? "liquid" : "each";
-
-            const newCategory =
-                ["kg","g"].includes(selectedUnit) ? "weight" :
-                ["L","ml"].includes(selectedUnit) ? "liquid" : "each";
 
             if (previousCategory !== newCategory) {
                 priceInput.value = "";
@@ -852,8 +880,6 @@ function openItemForm(databaseItem = null, existingItem = null) {
         });
     });
 
-
-    /* ---------- INPUT EVENTS ---------- */
 
     quantityInput.addEventListener("input", () => {
 
@@ -869,18 +895,15 @@ function openItemForm(databaseItem = null, existingItem = null) {
         updateCalculations();
     });
 
+
     priceInput.addEventListener("input", updateCalculations);
 
-
-    /* ---------- CANCEL ---------- */
 
     modal.querySelector("#cancelGroceryItem")
         .addEventListener("click", () => {
             modal.remove();
         });
 
-
-    /* ---------- SAVE ITEM ---------- */
 
     modal.querySelector("#saveGroceryItem")
         .addEventListener("click", () => {
@@ -916,24 +939,23 @@ function openItemForm(databaseItem = null, existingItem = null) {
                     groceryList[index] = {
                         ...groceryList[index],
                         quantity,
-                        unit: selectedUnit,
-                        currentPrice: unitPrice
+                        unit:selectedUnit,
+                        currentPrice:unitPrice
                     };
                 }
 
             } else {
 
                 groceryList.push({
-                    id: generateId(),
-                    databaseId: databaseItem?.id || null,
-                    names: databaseItem?.names || null,
-                    name: databaseItem ? null : itemName,
+                    id:generateId(),
+                    databaseId:databaseItem?.id || null,
+                    names:databaseItem?.names || null,
+                    name:databaseItem ? null : itemName,
                     quantity,
-                    unit: selectedUnit,
-                    currentPrice: unitPrice,
-                    purchased: false
+                    unit:selectedUnit,
+                    currentPrice:unitPrice,
+                    purchased:false
                 });
-
             }
 
             saveData();
@@ -942,15 +964,13 @@ function openItemForm(databaseItem = null, existingItem = null) {
         });
 
 
-    /* ---------- INITIAL MODAL DISPLAY ---------- */
-
     updatePriceLabel();
     renderPresets();
     updateCalculations();
 }
 
 
-/* ===================== 14. QUICK CUSTOM ITEM ===================== */
+/* ===================== 14. CUSTOM ITEM ===================== */
 
 function addCustomItem() {
 
@@ -968,10 +988,10 @@ function addCustomItem() {
 
     openItemForm(null, {
         name,
-        names: null,
-        unit: "kg",
-        quantity: 1,
-        currentPrice: ""
+        names:null,
+        unit:"kg",
+        quantity:1,
+        currentPrice:""
     });
 }
 
@@ -982,6 +1002,7 @@ if (addCustomItemButton) {
 if (customItemInput) {
     customItemInput.addEventListener("keydown", event => {
         if (event.key === "Enter") {
+            event.preventDefault();
             addCustomItem();
         }
     });
@@ -1011,9 +1032,11 @@ function setVoiceStatus(message) {
 function startVoiceInput() {
 
     if (!SpeechRecognition) {
+
         setVoiceStatus(
             "Voice input is not supported in this browser. Please use Google Chrome."
         );
+
         return;
     }
 
@@ -1070,23 +1093,18 @@ function startVoiceInput() {
         const messages = {
             "not-allowed":
                 "Microphone permission was denied. Please allow microphone access.",
-
             "service-not-allowed":
                 "Speech recognition service is unavailable.",
-
             "no-speech":
                 "No speech detected. Please try again.",
-
             "audio-capture":
                 "No microphone was detected.",
-
             "network":
                 "A network error occurred during voice recognition."
         };
 
         setVoiceStatus(
-            messages[event.error] ||
-            "Voice input failed. Please try again."
+            messages[event.error] || "Voice input failed. Please try again."
         );
     };
 
@@ -1108,9 +1126,7 @@ function startVoiceInput() {
 
         isListening = false;
 
-        setVoiceStatus(
-            "Unable to start voice input. Please try again."
-        );
+        setVoiceStatus("Unable to start voice input. Please try again.");
 
         console.error("Voice recognition error:", error);
     }
@@ -1125,7 +1141,10 @@ if (voiceInputButton) {
 
 function renderGroceryList() {
 
-    if (!groceryListContainer) return;
+    if (!groceryListContainer) {
+        console.error("HTML element #groceryList was not found.");
+        return;
+    }
 
     groceryListContainer.innerHTML = "";
 
@@ -1133,7 +1152,6 @@ function renderGroceryList() {
 
         groceryListContainer.innerHTML =
             `<p class="empty-list">${escapeHTML(t("emptyList"))}</p>`;
-
     }
 
     groceryList.forEach(item => {
@@ -1166,7 +1184,7 @@ function renderGroceryList() {
 
                 <div class="grocery-item-details">
                     ${escapeHTML(item.quantity)}
-                    ${escapeHTML(t(item.unit) || item.unit)}
+                    ${escapeHTML(t(item.unit))}
                     × ${formatCurrency(item.currentPrice)}
                 </div>
 
@@ -1326,7 +1344,7 @@ function generateShareText() {
         );
 
         lines.push(
-            `   ${item.quantity} ${t(item.unit) || item.unit} | ${formatCurrency(calculateItemTotal(item))}`
+            `   ${item.quantity} ${t(item.unit)} | ${formatCurrency(calculateItemTotal(item))}`
         );
     });
 
@@ -1471,4 +1489,5 @@ initializeApp();
 /* ============================================================
    END OF APP.JS
    BIDYUTSCREATIONS
+   Create • Inspire • Grow
 ============================================================ */
