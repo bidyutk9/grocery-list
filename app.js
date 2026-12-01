@@ -4,7 +4,7 @@
    BIDYUTSCREATIONS
    Create • Inspire • Grow
    English | Assamese | Hindi
-   Voice Input
+   Phonetic Typing | Voice Input
 ============================================================ */
 
 
@@ -172,8 +172,7 @@ const builtInGroceryDatabase = [
 }));
 
 
-// Create a clean database using unique IDs.
-// This does not modify the original database entries.
+// Keep one database entry per unique ID.
 
 const groceryDatabase = Array.from(
     new Map(
@@ -236,7 +235,8 @@ const translations = {
         voiceUnsupported:"Voice input is not supported. Please use Google Chrome.",
         voiceRecognised:"Recognised",
         voiceFailed:"Voice input failed. Please try again.",
-        copied:"List copied. You can paste it anywhere."
+        copied:"List copied. You can paste it anywhere.",
+        phoneticHint:"Type using English letters to write in Assamese or Hindi."
     },
 
     as:{
@@ -290,7 +290,8 @@ const translations = {
         voiceUnsupported:"এই ব্ৰাউজাৰত Voice Input উপলব্ধ নহয়। Google Chrome ব্যৱহাৰ কৰক।",
         voiceRecognised:"চিনাক্ত কৰা হৈছে",
         voiceFailed:"Voice Input-ত সমস্যা হৈছে। পুনৰ চেষ্টা কৰক।",
-        copied:"তালিকাখন কপি কৰা হৈছে। এতিয়া যিকোনো ঠাইত পেষ্ট কৰিব পাৰিব।"
+        copied:"তালিকাখন কপি কৰা হৈছে। এতিয়া যিকোনো ঠাইত পেষ্ট কৰিব পাৰিব।",
+        phoneticHint:"ইংৰাজী আখৰেৰে টাইপ কৰি অসমীয়াত বা হিন্দীত লিখক।"
     },
 
     hi:{
@@ -344,7 +345,8 @@ const translations = {
         voiceUnsupported:"इस ब्राउज़र में Voice Input उपलब्ध नहीं है। Google Chrome का उपयोग करें।",
         voiceRecognised:"पहचाना गया",
         voiceFailed:"Voice Input काम नहीं कर रहा है। कृपया फिर कोशिश करें।",
-        copied:"सूची कॉपी हो गई है। अब आप इसे कहीं भी पेस्ट कर सकते हैं।"
+        copied:"सूची कॉपी हो गई है। अब आप इसे कहीं भी पेस्ट कर सकते हैं।",
+        phoneticHint:"अंग्रेज़ी अक्षरों में टाइप करके हिन्दी या असमिया लिखें।"
     }
 };
 
@@ -412,6 +414,8 @@ let whatsappButton;
 let voiceInputButton;
 let voiceStatus;
 
+let sanscriptPromise = null;
+
 
 /* ===================== 6. HELPERS ===================== */
 
@@ -422,13 +426,19 @@ function t(key) {
 }
 
 function getItemName(item) {
+
+    // A manually edited name takes priority over database translations.
+    if (item?.name) {
+        return item.name;
+    }
+
     if (item?.names && typeof item.names === "object") {
         return item.names[selectedLanguage]
             || item.names.en
             || "";
     }
 
-    return item?.name || "";
+    return "";
 }
 
 function escapeHTML(value) {
@@ -442,6 +452,7 @@ function escapeHTML(value) {
 }
 
 function formatCurrency(value) {
+
     const number = Number(value);
     const amount = Number.isFinite(number) ? number : 0;
 
@@ -463,40 +474,307 @@ function normalizeName(value) {
 }
 
 
-/* ===================== 7. STORAGE ===================== */
+/* ===================== 7. PHONETIC TYPING ENGINE ===================== */
+
+// Load Sanscript automatically. No extra HTML script tag is required.
+
+function loadSanscript() {
+
+    if (window.Sanscript && typeof window.Sanscript.t === "function") {
+        return Promise.resolve(window.Sanscript);
+    }
+
+    if (sanscriptPromise) {
+        return sanscriptPromise;
+    }
+
+    sanscriptPromise = new Promise((resolve, reject) => {
+
+        const script = document.createElement("script");
+
+        script.src =
+            "https://cdn.jsdelivr.net/npm/@indic-transliteration/sanscript@1.3.3/sanscript.js";
+
+        script.async = true;
+
+        script.onload = () => {
+
+            if (window.Sanscript && typeof window.Sanscript.t === "function") {
+                resolve(window.Sanscript);
+            } else {
+                reject(new Error("Sanscript loaded but its API was not found."));
+            }
+        };
+
+        script.onerror = () => {
+            reject(new Error("Unable to load the transliteration library."));
+        };
+
+        document.head.appendChild(script);
+    });
+
+    return sanscriptPromise;
+}
+
+
+function transliterateText(romanText) {
+
+    if (selectedLanguage === "en") {
+        return romanText;
+    }
+
+    if (!window.Sanscript || typeof window.Sanscript.t !== "function") {
+        return romanText;
+    }
+
+    const targetScript =
+        selectedLanguage === "as" ? "assamese" : "devanagari";
+
+    try {
+
+        return window.Sanscript.t(
+            romanText,
+            "itrans",
+            targetScript,
+            {
+                syncope:selectedLanguage === "hi"
+            }
+        );
+
+    } catch (error) {
+
+        console.error("Transliteration error:", error);
+
+        return romanText;
+    }
+}
+
+
+// Attach phonetic typing to an input field.
+
+function enablePhoneticTyping(input) {
+
+    if (!input || input.dataset.phoneticReady === "true") {
+        return;
+    }
+
+    input.dataset.phoneticReady = "true";
+
+    let romanBuffer = "";
+    let lastRenderedValue = "";
+
+
+    input.addEventListener("focus", () => {
+
+        // Keep existing Roman text if it is already present.
+        const currentValue = input.value;
+
+        romanBuffer = /^[\x00-\x7F]*$/.test(currentValue)
+            ? currentValue
+            : "";
+
+        lastRenderedValue = currentValue;
+    });
+
+
+    function renderPhoneticText() {
+
+        // Do not convert English typing.
+        if (selectedLanguage === "en") {
+            input.value = romanBuffer;
+            lastRenderedValue = input.value;
+            return;
+        }
+
+        const converted = transliterateText(romanBuffer);
+
+        input.value = converted;
+        lastRenderedValue = converted;
+
+        input.setSelectionRange(
+            input.value.length,
+            input.value.length
+        );
+    }
+
+
+    function prepareRomanBuffer() {
+
+        // If the user selected all text, start a new word.
+        if (
+            input.selectionStart === 0 &&
+            input.selectionEnd === input.value.length
+        ) {
+            romanBuffer = "";
+            return;
+        }
+
+        // If the input was changed externally, rebuild the buffer
+        // only when the current value is ordinary Roman text.
+        if (input.value !== lastRenderedValue) {
+
+            if (/^[\x00-\x7F]*$/.test(input.value)) {
+                romanBuffer = input.value;
+            } else {
+                romanBuffer = "";
+            }
+        }
+    }
+
+
+    input.addEventListener("keydown", event => {
+
+        if (selectedLanguage === "en") {
+            return;
+        }
+
+        // Allow browser shortcuts and navigation keys.
+        if (
+            event.ctrlKey ||
+            event.metaKey ||
+            event.altKey ||
+            event.key === "Tab" ||
+            event.key === "Enter" ||
+            event.key.startsWith("Arrow") ||
+            event.key === "Home" ||
+            event.key === "End"
+        ) {
+            return;
+        }
+
+        if (event.key === "Backspace" || event.key === "Delete") {
+
+            event.preventDefault();
+
+            prepareRomanBuffer();
+
+            if (
+                input.selectionStart === 0 &&
+                input.selectionEnd === input.value.length
+            ) {
+                romanBuffer = "";
+            } else {
+                romanBuffer = romanBuffer.slice(
+                    0,
+                    event.key === "Backspace"
+                        ? -1
+                        : Math.max(0, romanBuffer.length - 1)
+                );
+            }
+
+            renderPhoneticText();
+            return;
+        }
+
+        // Accept English letters, numbers, spaces and common punctuation.
+        if (
+            event.key.length === 1 &&
+            /^[a-zA-Z0-9 .,!?'-]$/.test(event.key)
+        ) {
+
+            event.preventDefault();
+
+            prepareRomanBuffer();
+
+            romanBuffer += event.key;
+
+            // Wait for the library if it has not loaded yet.
+            loadSanscript()
+                .then(renderPhoneticText)
+                .catch(error => {
+                    console.error("Phonetic typing unavailable:", error);
+                    setVoiceStatus(
+                        "Phonetic typing could not load. Check your internet connection."
+                    );
+                });
+        }
+    });
+
+
+    input.addEventListener("paste", event => {
+
+        if (selectedLanguage === "en") {
+            return;
+        }
+
+        event.preventDefault();
+
+        const pastedText =
+            event.clipboardData.getData("text");
+
+        prepareRomanBuffer();
+
+        romanBuffer += pastedText;
+
+        loadSanscript()
+            .then(renderPhoneticText)
+            .catch(error => {
+                console.error("Paste transliteration error:", error);
+            });
+    });
+
+
+    // Start loading the library when the input is first prepared.
+    loadSanscript().catch(error => {
+        console.error("Sanscript loading error:", error);
+    });
+}
+
+
+/* ===================== 8. STORAGE ===================== */
 
 function saveData() {
+
     try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(groceryList));
+
+        localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify(groceryList)
+        );
+
     } catch (error) {
+
         console.error("Storage error:", error);
+
         alert("Unable to save your grocery list in this browser.");
     }
 }
 
+
 function loadData() {
+
     try {
+
         const savedList = localStorage.getItem(STORAGE_KEY);
-        const parsedList = savedList ? JSON.parse(savedList) : [];
+
+        const parsedList = savedList
+            ? JSON.parse(savedList)
+            : [];
 
         groceryList = Array.isArray(parsedList)
             ? parsedList
                 .filter(item => item && typeof item === "object")
                 .map(item => ({
+
                     ...item,
+
                     id:item.id || generateId(),
+
                     quantity:
                         Number.isFinite(Number(item.quantity)) &&
                         Number(item.quantity) > 0
                             ? Number(item.quantity)
                             : 1,
+
                     unit:unitOptions.includes(item.unit)
                         ? item.unit
                         : "kg",
+
                     currentPrice:
                         Number.isFinite(Number(item.currentPrice))
                             ? Number(item.currentPrice)
                             : 0,
+
                     purchased:Boolean(item.purchased)
                 }))
             : [];
@@ -504,13 +782,15 @@ function loadData() {
         saveData();
 
     } catch (error) {
+
         console.error("Loading error:", error);
+
         groceryList = [];
     }
 }
 
 
-/* ===================== 8. PAGE LANGUAGE ===================== */
+/* ===================== 9. PAGE LANGUAGE ===================== */
 
 function updatePageLanguage() {
 
@@ -525,11 +805,14 @@ function updatePageLanguage() {
     };
 
     Object.entries(pageText).forEach(([id,key]) => {
+
         const element = document.getElementById(id);
+
         if (element) {
             element.textContent = t(key);
         }
     });
+
 
     const customLabel = document.getElementById("customLabel");
 
@@ -537,13 +820,16 @@ function updatePageLanguage() {
         customLabel.textContent = t("customLabel");
     }
 
+
     if (customItemInput) {
         customItemInput.placeholder = t("customPlaceholder");
     }
 
+
     if (addCustomItemButton) {
         addCustomItemButton.textContent = t("addCustom");
     }
+
 
     renderAlphabet();
     renderGroceryItems();
@@ -551,7 +837,7 @@ function updatePageLanguage() {
 }
 
 
-/* ===================== 9. ALPHABET ===================== */
+/* ===================== 10. ALPHABET ===================== */
 
 function renderAlphabet() {
 
@@ -559,7 +845,8 @@ function renderAlphabet() {
 
     alphabetContainer.innerHTML = "";
 
-    const letters = alphabetDatabase[selectedLanguage] || alphabetDatabase.en;
+    const letters =
+        alphabetDatabase[selectedLanguage] || alphabetDatabase.en;
 
     letters.forEach(letter => {
 
@@ -586,7 +873,7 @@ function renderAlphabet() {
 }
 
 
-/* ===================== 10. GROCERY ITEMS ===================== */
+/* ===================== 11. GROCERY ITEMS ===================== */
 
 function renderGroceryItems() {
 
@@ -603,6 +890,7 @@ function renderGroceryItems() {
         );
     });
 
+
     if (!items.length) {
 
         groceryItemsContainer.innerHTML =
@@ -610,6 +898,7 @@ function renderGroceryItems() {
 
         return;
     }
+
 
     items.forEach(item => {
 
@@ -628,7 +917,7 @@ function renderGroceryItems() {
 }
 
 
-/* ===================== 11. PRICE CALCULATIONS ===================== */
+/* ===================== 12. PRICE CALCULATIONS ===================== */
 
 // kg and g prices are entered per kilogram.
 // L and ml prices are entered per litre.
@@ -643,6 +932,7 @@ function getPriceMultiplier(unit) {
 
     return 1;
 }
+
 
 function calculateItemTotal(item) {
 
@@ -663,9 +953,13 @@ function calculateItemTotal(item) {
 }
 
 
-/* ===================== 12. ITEM POPUP ===================== */
+/* ===================== 13. ITEM POPUP ===================== */
 
-function openItemForm(databaseItem = null, existingItem = null, customName = "") {
+function openItemForm(
+    databaseItem = null,
+    existingItem = null,
+    customName = ""
+) {
 
     const isEditing = Boolean(existingItem?.id);
 
@@ -675,21 +969,33 @@ function openItemForm(databaseItem = null, existingItem = null, customName = "")
             ? getItemName(databaseItem)
             : customName;
 
+
     const currentUnit = unitOptions.includes(existingItem?.unit)
         ? existingItem.unit
         : databaseItem?.defaultUnit || "kg";
 
+
     document.getElementById("groceryItemModal")?.remove();
+
 
     const modal = document.createElement("div");
 
     modal.id = "groceryItemModal";
     modal.className = "grocery-modal";
 
+
     modal.innerHTML = `
+
         <div class="grocery-modal-content">
 
-            <h2>${escapeHTML(itemName)}</h2>
+            <label for="itemNameInput">Item Name</label>
+
+            <input
+                type="text"
+                id="itemNameInput"
+                value="${escapeHTML(itemName)}"
+                autocomplete="off"
+            >
 
             <label>${escapeHTML(t("quantity"))}</label>
 
@@ -706,6 +1012,7 @@ function openItemForm(databaseItem = null, existingItem = null, customName = "")
             <div class="unit-options" id="unitChoices">
 
                 ${unitOptions.map(unit => `
+
                     <button
                         type="button"
                         class="unit-choice ${unit === currentUnit ? "active" : ""}"
@@ -713,13 +1020,16 @@ function openItemForm(databaseItem = null, existingItem = null, customName = "")
                     >
                         ${escapeHTML(t(unit))}
                     </button>
+
                 `).join("")}
 
             </div>
 
+
             <label>${escapeHTML(t("quantity"))}</label>
 
             <div class="quantity-presets" id="quantityPresets"></div>
+
 
             <div class="price-entry-box">
 
@@ -731,14 +1041,17 @@ function openItemForm(databaseItem = null, existingItem = null, customName = "")
                     min="0"
                     step="any"
                     placeholder="${escapeHTML(t("currentPrice"))}"
-                    value="${existingItem && Number(existingItem.currentPrice) > 0
-                        ? escapeHTML(existingItem.currentPrice)
-                        : ""}"
+                    value="${
+                        existingItem && Number(existingItem.currentPrice) > 0
+                            ? escapeHTML(existingItem.currentPrice)
+                            : ""
+                    }"
                 >
 
                 <small id="unitPriceHint"></small>
 
             </div>
+
 
             <div class="price-summary">
 
@@ -747,6 +1060,7 @@ function openItemForm(databaseItem = null, existingItem = null, customName = "")
                 <div id="calculatedItemTotal">₹0.00</div>
 
             </div>
+
 
             <div class="modal-actions">
 
@@ -763,10 +1077,14 @@ function openItemForm(databaseItem = null, existingItem = null, customName = "")
         </div>
     `;
 
+
     document.body.appendChild(modal);
 
+
+    const itemNameInput = modal.querySelector("#itemNameInput");
     const quantityInput = modal.querySelector("#itemQuantity");
     const priceInput = modal.querySelector("#currentPrice");
+
     const presetsContainer = modal.querySelector("#quantityPresets");
 
     const unitPriceLabel = modal.querySelector("#unitPriceLabel");
@@ -774,6 +1092,11 @@ function openItemForm(databaseItem = null, existingItem = null, customName = "")
     const totalDisplay = modal.querySelector("#calculatedItemTotal");
 
     const unitButtons = modal.querySelectorAll(".unit-choice");
+
+
+    // Enable Assamese and Hindi phonetic typing in the item-name field.
+    enablePhoneticTyping(itemNameInput);
+
 
     let selectedUnit = currentUnit;
 
@@ -848,7 +1171,9 @@ function openItemForm(databaseItem = null, existingItem = null, customName = "")
 
         presetsContainer.innerHTML = "";
 
-        const presets = quantityPresets[selectedUnit] || [1,2,3,5];
+        const presets =
+            quantityPresets[selectedUnit] || [1,2,3,5];
+
 
         presets.forEach(quantity => {
 
@@ -862,6 +1187,7 @@ function openItemForm(databaseItem = null, existingItem = null, customName = "")
                 button.classList.add("active");
             }
 
+
             button.addEventListener("click", () => {
 
                 quantityInput.value = quantity;
@@ -873,6 +1199,7 @@ function openItemForm(databaseItem = null, existingItem = null, customName = "")
 
                 updateCalculations();
             });
+
 
             presetsContainer.appendChild(button);
         });
@@ -889,21 +1216,26 @@ function openItemForm(databaseItem = null, existingItem = null, customName = "")
 
             const newCategory = getUnitCategory(selectedUnit);
 
+
             unitButtons.forEach(btn => {
+
                 btn.classList.toggle(
                     "active",
                     btn.dataset.unit === selectedUnit
                 );
             });
 
+
             quantityInput.value =
                 selectedUnit === "g" || selectedUnit === "ml"
                     ? 500
                     : 1;
 
+
             if (previousCategory !== newCategory) {
                 priceInput.value = "";
             }
+
 
             updatePriceLabel();
             renderPresets();
@@ -914,14 +1246,15 @@ function openItemForm(databaseItem = null, existingItem = null, customName = "")
 
     quantityInput.addEventListener("input", () => {
 
-        presetsContainer.querySelectorAll("button").forEach(button => {
+        presetsContainer.querySelectorAll("button")
+            .forEach(button => {
 
-            button.classList.toggle(
-                "active",
-                Number(button.textContent) === Number(quantityInput.value)
-            );
-
-        });
+                button.classList.toggle(
+                    "active",
+                    Number(button.textContent) ===
+                    Number(quantityInput.value)
+                );
+            });
 
         updateCalculations();
     });
@@ -939,28 +1272,67 @@ function openItemForm(databaseItem = null, existingItem = null, customName = "")
     modal.querySelector("#saveGroceryItem")
         .addEventListener("click", () => {
 
+            const finalName = itemNameInput.value.trim();
+
             const quantity = Number(quantityInput.value);
+
             const priceText = priceInput.value.trim();
+
             const unitPrice = Number(priceText);
+
+
+            if (!finalName) {
+
+                alert(t("enterName"));
+
+                itemNameInput.focus();
+
+                return;
+            }
+
 
             if (
                 !Number.isFinite(quantity) ||
                 quantity <= 0
             ) {
+
                 alert(t("invalidQuantity"));
+
                 quantityInput.focus();
+
                 return;
             }
+
 
             if (
                 priceText === "" ||
                 !Number.isFinite(unitPrice) ||
                 unitPrice <= 0
             ) {
+
                 alert(t("invalidPrice"));
+
                 priceInput.focus();
+
                 return;
             }
+
+
+            // Preserve database translations when the name is unchanged.
+            const originalNames =
+                existingItem?.names ||
+                databaseItem?.names ||
+                null;
+
+            const nameChanged =
+                normalizeName(finalName) !== normalizeName(itemName);
+
+            const savedNames =
+                nameChanged ? null : originalNames;
+
+            const savedName =
+                savedNames ? null : finalName;
+
 
             if (isEditing) {
 
@@ -971,7 +1343,12 @@ function openItemForm(databaseItem = null, existingItem = null, customName = "")
                 if (index !== -1) {
 
                     groceryList[index] = {
+
                         ...groceryList[index],
+
+                        names:savedNames,
+                        name:savedName,
+
                         quantity,
                         unit:selectedUnit,
                         currentPrice:unitPrice
@@ -981,30 +1358,40 @@ function openItemForm(databaseItem = null, existingItem = null, customName = "")
             } else {
 
                 groceryList.push({
+
                     id:generateId(),
+
                     databaseId:databaseItem?.id || null,
-                    names:databaseItem?.names || null,
-                    name:databaseItem ? null : itemName,
+
+                    names:savedNames,
+                    name:savedName,
+
                     quantity,
                     unit:selectedUnit,
                     currentPrice:unitPrice,
+
                     purchased:false
                 });
             }
 
+
             saveData();
+
             renderGroceryList();
+
             modal.remove();
         });
 
 
     updatePriceLabel();
+
     renderPresets();
+
     updateCalculations();
 }
 
 
-/* ===================== 13. CUSTOM ITEM ===================== */
+/* ===================== 14. CUSTOM ITEM ===================== */
 
 function addCustomItem() {
 
@@ -1012,11 +1399,16 @@ function addCustomItem() {
 
     const name = customItemInput.value.trim();
 
+
     if (!name) {
+
         alert(t("enterName"));
+
         customItemInput.focus();
+
         return;
     }
+
 
     customItemInput.value = "";
 
@@ -1024,7 +1416,7 @@ function addCustomItem() {
 }
 
 
-/* ===================== 14. VOICE INPUT ===================== */
+/* ===================== 15. VOICE INPUT ===================== */
 
 const SpeechRecognitionAPI =
     window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -1032,11 +1424,13 @@ const SpeechRecognitionAPI =
 let speechRecognition = null;
 let isListening = false;
 
+
 const speechLanguages = {
     en:"en-IN",
     as:"as-IN",
     hi:"hi-IN"
 };
+
 
 function setVoiceStatus(message) {
 
@@ -1044,6 +1438,7 @@ function setVoiceStatus(message) {
         voiceStatus.textContent = message;
     }
 }
+
 
 function startVoiceInput() {
 
@@ -1054,12 +1449,14 @@ function startVoiceInput() {
         return;
     }
 
+
     if (isListening && speechRecognition) {
 
         speechRecognition.stop();
 
         return;
     }
+
 
     speechRecognition = new SpeechRecognitionAPI();
 
@@ -1070,29 +1467,38 @@ function startVoiceInput() {
     speechRecognition.interimResults = false;
     speechRecognition.maxAlternatives = 1;
 
+
     speechRecognition.onstart = () => {
 
         isListening = true;
 
         if (voiceInputButton) {
+
             voiceInputButton.classList.add("listening");
-            voiceInputButton.textContent = "🔴 " + t("listening");
+
+            voiceInputButton.textContent =
+                "🔴 " + t("listening");
         }
 
         setVoiceStatus(t("voiceReady"));
     };
+
 
     speechRecognition.onresult = resultEvent => {
 
         const transcript =
             resultEvent.results?.[0]?.[0]?.transcript?.trim();
 
+
         if (transcript && customItemInput) {
 
             customItemInput.value = transcript;
+
             customItemInput.focus();
 
-            setVoiceStatus(t("voiceRecognised") + ": " + transcript);
+            setVoiceStatus(
+                t("voiceRecognised") + ": " + transcript
+            );
 
         } else {
 
@@ -1100,30 +1506,46 @@ function startVoiceInput() {
         }
     };
 
+
     speechRecognition.onerror = errorEvent => {
 
         const messages = {
-            "not-allowed":"Microphone permission was denied. Please allow microphone access.",
-            "service-not-allowed":"Speech recognition service is unavailable.",
-            "no-speech":"No speech detected. Please try again.",
-            "audio-capture":"No microphone was detected.",
-            "network":"A network error occurred during voice recognition."
+
+            "not-allowed":
+                "Microphone permission was denied. Please allow microphone access.",
+
+            "service-not-allowed":
+                "Speech recognition service is unavailable.",
+
+            "no-speech":
+                "No speech detected. Please try again.",
+
+            "audio-capture":
+                "No microphone was detected.",
+
+            "network":
+                "A network error occurred during voice recognition."
         };
+
 
         setVoiceStatus(
             messages[errorEvent.error] || t("voiceFailed")
         );
     };
 
+
     speechRecognition.onend = () => {
 
         isListening = false;
 
         if (voiceInputButton) {
+
             voiceInputButton.classList.remove("listening");
+
             voiceInputButton.textContent = "🎤 Voice";
         }
     };
+
 
     try {
 
@@ -1140,7 +1562,7 @@ function startVoiceInput() {
 }
 
 
-/* ===================== 15. RENDER SHOPPING LIST ===================== */
+/* ===================== 16. RENDER SHOPPING LIST ===================== */
 
 function renderGroceryList() {
 
@@ -1148,12 +1570,13 @@ function renderGroceryList() {
 
     groceryListContainer.innerHTML = "";
 
+
     if (!groceryList.length) {
 
         groceryListContainer.innerHTML =
             `<p class="empty-list">${escapeHTML(t("emptyList"))}</p>`;
-
     }
+
 
     groceryList.forEach(item => {
 
@@ -1161,8 +1584,11 @@ function renderGroceryList() {
 
         row.className = "grocery-list-item";
 
+
         const name = getItemName(item);
+
         const total = calculateItemTotal(item);
+
 
         row.innerHTML = `
 
@@ -1183,17 +1609,24 @@ function renderGroceryList() {
 
                 </label>
 
+
                 <div class="grocery-item-details">
+
                     ${escapeHTML(item.quantity)}
                     ${escapeHTML(t(item.unit))}
                     × ${formatCurrency(item.currentPrice)}
+
                 </div>
 
+
                 <div class="grocery-item-total">
+
                     ${formatCurrency(total)}
+
                 </div>
 
             </div>
+
 
             <div class="grocery-item-actions">
 
@@ -1204,6 +1637,7 @@ function renderGroceryList() {
                 >
                     ✏️ ${escapeHTML(t("edit"))}
                 </button>
+
 
                 <button
                     type="button"
@@ -1216,15 +1650,18 @@ function renderGroceryList() {
             </div>
         `;
 
+
         groceryListContainer.appendChild(row);
     });
 
+
     attachListEvents();
+
     updateTotals();
 }
 
 
-/* ===================== 16. LIST EVENTS ===================== */
+/* ===================== 17. LIST EVENTS ===================== */
 
 function attachListEvents() {
 
@@ -1243,6 +1680,7 @@ function attachListEvents() {
                     item.purchased = checkbox.checked;
 
                     saveData();
+
                     renderGroceryList();
                 }
             });
@@ -1277,13 +1715,14 @@ function attachListEvents() {
                 );
 
                 saveData();
+
                 renderGroceryList();
             });
         });
 }
 
 
-/* ===================== 17. TOTALS ===================== */
+/* ===================== 18. TOTALS ===================== */
 
 function updateTotals() {
 
@@ -1292,17 +1731,21 @@ function updateTotals() {
         0
     );
 
+
     const purchasedCount = groceryList.filter(
         item => item.purchased
     ).length;
+
 
     if (grandTotalElement) {
         grandTotalElement.textContent = formatCurrency(total);
     }
 
+
     if (totalItemsElement) {
         totalItemsElement.textContent = groceryList.length;
     }
+
 
     if (purchasedItemsElement) {
         purchasedItemsElement.textContent = purchasedCount;
@@ -1310,30 +1753,35 @@ function updateTotals() {
 }
 
 
-/* ===================== 18. CLEAR LIST ===================== */
+/* ===================== 19. CLEAR LIST ===================== */
 
 function clearGroceryList() {
 
     if (!groceryList.length) return;
+
 
     if (confirm(t("confirmClear"))) {
 
         groceryList = [];
 
         saveData();
+
         renderGroceryList();
     }
 }
 
 
-/* ===================== 19. SHARE TEXT ===================== */
+/* ===================== 20. SHARE TEXT ===================== */
 
 function generateShareText() {
 
     const lines = [];
 
+
     lines.push(t("myListTitle"));
+
     lines.push("------------------------");
+
 
     groceryList.forEach((item,index) => {
 
@@ -1346,38 +1794,53 @@ function generateShareText() {
         );
     });
 
+
     const total = groceryList.reduce(
         (sum,item) => sum + calculateItemTotal(item),
         0
     );
 
+
     lines.push("------------------------");
-    lines.push(`${t("total")}: ${formatCurrency(total)}`);
+
+    lines.push(
+        `${t("total")}: ${formatCurrency(total)}`
+    );
+
     lines.push("");
+
     lines.push("BIDYUTSCREATIONS");
+
     lines.push("Create • Inspire • Grow");
+
 
     return lines.join("\n");
 }
 
 
-/* ===================== 20. MOBILE SHARE ===================== */
+/* ===================== 21. MOBILE SHARE ===================== */
 
 async function shareGroceryList() {
 
     if (!groceryList.length) {
+
         alert(t("emptyList"));
+
         return;
     }
 
+
     const shareText = generateShareText();
+
 
     if (navigator.share) {
 
         try {
 
             await navigator.share({
+
                 title:t("myListTitle"),
+
                 text:shareText
             });
 
@@ -1398,22 +1861,29 @@ async function shareGroceryList() {
 
         } catch (error) {
 
-            window.prompt("Copy your grocery list:", shareText);
+            window.prompt(
+                "Copy your grocery list:",
+                shareText
+            );
         }
     }
 }
 
 
-/* ===================== 21. WHATSAPP ===================== */
+/* ===================== 22. WHATSAPP ===================== */
 
 function sendWhatsAppList() {
 
     if (!groceryList.length) {
+
         alert(t("emptyList"));
+
         return;
     }
 
+
     const text = encodeURIComponent(generateShareText());
+
 
     window.open(
         "https://wa.me/?text=" + text,
@@ -1423,56 +1893,96 @@ function sendWhatsAppList() {
 }
 
 
-/* ===================== 22. PRINT / PDF ===================== */
+/* ===================== 23. PRINT / PDF ===================== */
 
 function printGroceryList() {
 
     if (!groceryList.length) {
+
         alert(t("emptyList"));
+
         return;
     }
+
 
     window.print();
 }
 
 
-/* ===================== 23. EVENT INITIALIZATION ===================== */
+/* ===================== 24. EVENT INITIALIZATION ===================== */
 
 function attachApplicationEvents() {
 
     if (addCustomItemButton) {
-        addCustomItemButton.addEventListener("click", addCustomItem);
+
+        addCustomItemButton.addEventListener(
+            "click",
+            addCustomItem
+        );
     }
 
+
     if (customItemInput) {
+
         customItemInput.addEventListener("keydown", keyEvent => {
 
             if (keyEvent.key === "Enter") {
+
                 keyEvent.preventDefault();
+
                 addCustomItem();
             }
         });
+
+        // Enable phonetic typing in the custom grocery input.
+        enablePhoneticTyping(customItemInput);
     }
+
 
     if (voiceInputButton) {
-        voiceInputButton.addEventListener("click", startVoiceInput);
+
+        voiceInputButton.addEventListener(
+            "click",
+            startVoiceInput
+        );
     }
+
 
     if (clearListButton) {
-        clearListButton.addEventListener("click", clearGroceryList);
+
+        clearListButton.addEventListener(
+            "click",
+            clearGroceryList
+        );
     }
+
 
     if (shareButton) {
-        shareButton.addEventListener("click", shareGroceryList);
+
+        shareButton.addEventListener(
+            "click",
+            shareGroceryList
+        );
     }
+
 
     if (whatsappButton) {
-        whatsappButton.addEventListener("click", sendWhatsAppList);
+
+        whatsappButton.addEventListener(
+            "click",
+            sendWhatsAppList
+        );
     }
 
+
     if (printButton) {
-        printButton.addEventListener("click", printGroceryList);
+
+        printButton.addEventListener(
+            "click",
+            printGroceryList
+        );
     }
+
 
     if (languageSelect) {
 
@@ -1482,8 +1992,10 @@ function attachApplicationEvents() {
                 ? languageSelect.value
                 : "en";
 
+
             selectedLetter =
                 alphabetDatabase[selectedLanguage][0];
+
 
             updatePageLanguage();
         });
@@ -1491,55 +2003,92 @@ function attachApplicationEvents() {
 }
 
 
-/* ===================== 24. INITIALIZATION ===================== */
+/* ===================== 25. INITIALIZATION ===================== */
 
 function initializeApp() {
 
     // Get HTML elements only after the page has loaded.
 
     languageSelect = document.getElementById("language");
+
     alphabetContainer = document.getElementById("alphabet");
+
     groceryItemsContainer = document.getElementById("groceryItems");
+
     groceryListContainer = document.getElementById("groceryList");
 
+
     customItemInput = document.getElementById("customItem");
+
     addCustomItemButton = document.getElementById("addCustomItem");
 
+
     grandTotalElement = document.getElementById("grandTotal");
+
     totalItemsElement = document.getElementById("totalItems");
+
     purchasedItemsElement = document.getElementById("purchasedItems");
 
+
     clearListButton = document.getElementById("clearList");
+
     printButton = document.getElementById("printList");
+
     shareButton = document.getElementById("shareList");
+
     whatsappButton = document.getElementById("whatsappList");
 
+
     voiceInputButton = document.getElementById("voiceInput");
+
     voiceStatus = document.getElementById("voiceStatus");
+
 
     // Load previously saved shopping list.
 
     loadData();
 
+
     // Read the selected language.
 
     if (languageSelect && translations[languageSelect.value]) {
+
         selectedLanguage = languageSelect.value;
+
     } else {
+
         selectedLanguage = "en";
     }
 
-    selectedLetter = alphabetDatabase[selectedLanguage][0];
+
+    selectedLetter =
+        alphabetDatabase[selectedLanguage][0];
+
 
     // Attach all application buttons and controls.
 
     attachApplicationEvents();
 
+
     // Display the application.
 
     updatePageLanguage();
 
-    console.log("BIDYUTSCREATIONS Grocery App initialized successfully.");
+
+    // Start loading the phonetic typing library.
+
+    loadSanscript()
+        .then(() => {
+            console.log("Phonetic typing library loaded successfully.");
+        })
+        .catch(error => {
+            console.error("Phonetic typing library could not load:", error);
+        });
+
+
+    console.log(
+        "BIDYUTSCREATIONS Grocery App initialized successfully."
+    );
 }
 
 
@@ -1547,7 +2096,10 @@ function initializeApp() {
 
 if (document.readyState === "loading") {
 
-    document.addEventListener("DOMContentLoaded", initializeApp);
+    document.addEventListener(
+        "DOMContentLoaded",
+        initializeApp
+    );
 
 } else {
 
